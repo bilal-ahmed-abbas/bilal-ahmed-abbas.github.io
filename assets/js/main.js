@@ -74,8 +74,15 @@
 					.each(function() {
 
 						var	$this = $(this),
-							id = $this.attr('href'),
-							$section = $(id);
+							id = $this.attr('href');
+
+						// Only in-page anchors have a matching section. Links that leave
+						// the page (e.g. the blog) have nothing to scroll to, and their
+						// href is not a usable selector.
+							if (id.charAt(0) != '#')
+								return;
+
+						var $section = $(id);
 
 						// No section for this link? Bail.
 							if ($section.length < 1)

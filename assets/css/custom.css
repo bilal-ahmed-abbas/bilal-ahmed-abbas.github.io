@@ -1,143 +1,843 @@
-/* Custom enhancements: dark mode, animations, improved typography & list wrapping */
-:root{
-  --bg:#0b2546; /* not used for full site, keep as accent */
-  --page-bg:#f6f9ff;
-  --panel:#ffffff;
-  --muted:#617089;
-  --accent:#0b5fff;
-  --text:#0b1b2b;
-  --glass: rgba(11,37,70,0.04);
+/* ==========================================================================
+   Custom enhancements for the Stellar template
+   --------------------------------------------------------------------------
+   1.  Design tokens and base
+   2.  Header and navigation
+   3.  Mobile navigation
+   4.  Sections, cards and buttons
+   5.  Selected work
+   6.  Blog
+   7.  Footer
+   8.  Accessibility
+   ========================================================================== */
+
+/* 1. Design tokens and base ---------------------------------------------- */
+
+:root {
+	--page-bg: #061324;
+	--panel: #071824;
+	--panel-2: #0b2033;
+	--muted: #9fb4c8;
+	--accent: #6ea8ff;
+	--accent-strong: #3b82f6;
+	--text: #e6f0ff;
+	--glass: rgba(255, 255, 255, 0.04);
+	--border: rgba(255, 255, 255, 0.10);
+	--shadow: 0 10px 30px rgba(2, 6, 15, 0.45);
 }
-html{scroll-behavior:smooth}
-body{background:var(--page-bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
 
-/* Theme states */
-body.is-dark{--page-bg:#061324;--panel:#071824;--muted:#9fb4c8;--accent:#6ea8ff;--text:#e6f0ff;--glass: rgba(255,255,255,0.03)}
+html {
+	scroll-behavior: smooth;
+}
 
-/* Ensure template header/nav/sections follow the theme variables */
-#header, #header h1, #header p, #nav, #main, #footer, #wrapper{background:transparent}
-#header h1, #header p{color:var(--text) !important}
-#nav a{color:var(--accent) !important}
-#nav a:hover{opacity:0.9}
+body {
+	background: var(--page-bg);
+	color: var(--text);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
 
-/* Light mode explicit overrides (to avoid template forcing unreadable colors) */
-body:not(.is-dark) #header h1, body:not(.is-dark) #header p, body:not(.is-dark) #footer, body:not(.is-dark) #nav a{color:var(--text) !important}
+/* The site ships dark-only. is-dark is set on <body> in the markup, so the
+   tokens above are the only ones that apply. */
+body.is-dark {
+	color-scheme: dark;
+}
 
-/* Dark mode specifics */
-body.is-dark #header h1, body.is-dark #header p, body.is-dark #nav a, body.is-dark #footer{color:var(--text) !important}
+/* The template paints a purple gradient on the body; the flat panel colour
+   above replaces it. */
+#header, #header h1, #header p, #nav, #main, #footer, #wrapper {
+	background: transparent;
+}
 
-#theme-toggle{background:transparent;display:none !important}
-/* Header / Nav theme toggle */
-.theme-toggle{background:rgba(255,255,255,0.06);border:0;font-size:15px;cursor:pointer;padding:8px 10px;border-radius:10px;margin-left:12px;display:inline-flex;align-items:center;gap:8px}
-.theme-toggle:hover{transform:translateY(-1px)}
-.theme-toggle .theme-label{font-size:13px;color:var(--muted)}
+#header h1, #header p, #footer {
+	color: var(--text) !important;
+}
 
-/* Place toggle top-right inside nav (toggle is inside #nav in index.html) */
-#nav{position:relative}
-.theme-toggle{position:absolute;top:10px;right:16px;z-index:30}
+/* The template fades the header in over 3s after a 0.5s delay. For a
+   portfolio that is a long time to wait for someone's name, so this trims
+   it back while keeping the effect. */
+#header.alt > * {
+	transition: opacity 1s ease;
+	transition-delay: 0.15s;
+}
 
-/* Ensure toggle contrast in dark mode */
-body.is-dark .theme-toggle{background:rgba(255,255,255,0.04)}
-body.is-dark .theme-toggle .theme-label{color:var(--muted)}
+/* Keep the long word-wrapping fix the site relies on. */
+* {
+	word-spacing: normal;
+	letter-spacing: normal;
+}
 
-/* Improve layout spacing and wrapping for features/lists */
-.features, .statistics{display:flex;flex-direction:column;gap:14px}
-.features li, .features > li{list-style:none}
-.features h3{margin:0 0 6px}
-.features p, .features ul li{margin:6px 0;color:var(--muted);line-height:1.45}
+li, p, h2, h3 {
+	word-wrap: break-word;
+}
+
+/* Hyphenation is applied to body copy only. It is an inherited property, so
+   headings have to opt out explicitly - otherwise a narrow card renders
+   "neural net-work". */
+p, li {
+	hyphens: auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	hyphens: none;
+}
+
+/* 2. Header and navigation ----------------------------------------------- */
+
+#nav {
+	position: relative;
+}
+
+#nav a {
+	color: var(--accent) !important;
+}
+
+#nav a:hover {
+	opacity: 0.9;
+}
+
+#nav ul li a {
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#nav ul li a:hover {
+	background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* The active section marker. The template paints this white and outlines it
+   in its own accent; on the dark background that reads as a bright blob, so
+   it is filled with the site accent instead. */
+#nav ul li a.active {
+	background-color: var(--accent);
+	border-color: var(--accent);
+	color: #04101f !important;
+	opacity: 1;
+}
+
+/* The Blog link leaves the page, so it gets its own treatment. */
+#nav ul li a.nav-external {
+	font-weight: 600;
+}
+
+#nav ul li a.nav-external::after {
+	content: "\2197";
+	margin-left: 0.45em;
+	font-size: 0.8em;
+	opacity: 0.75;
+}
+
+/* 3. Mobile navigation ---------------------------------------------------- */
+
+/* The template hides #nav below 736px, which left phone visitors with no
+   navigation at all. This restores it as a compact bar with a toggle. */
+
+.nav-brand,
+.nav-toggle {
+	display: none;
+}
+
+@media screen and (max-width: 736px) {
+
+	#nav,
+	#nav.alt {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		width: auto;
+		max-width: none;
+		margin: 0;
+		padding: 0.75rem 1rem;
+		text-align: left;
+		background: var(--panel);
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
+		border-bottom: 1px solid var(--border);
+		box-shadow: 0 10px 30px rgba(2, 6, 15, 0.55);
+		z-index: 10000;
+	}
+
+	#nav + #main {
+		padding-top: 3.6rem;
+	}
+
+	.nav-brand {
+		display: inline-block;
+		font-weight: 700;
+		letter-spacing: 0.01em;
+		color: var(--text) !important;
+		border-bottom: 0;
+		text-decoration: none;
+	}
+
+	.nav-toggle {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.45rem 0.7rem;
+		background: var(--glass);
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		color: var(--text);
+		font: inherit;
+		font-size: 0.85rem;
+		cursor: pointer;
+	}
+
+	.nav-toggle-icon {
+		display: inline-flex;
+		flex-direction: column;
+		justify-content: space-between;
+		width: 18px;
+		height: 12px;
+	}
+
+	.nav-toggle-icon span {
+		display: block;
+		height: 2px;
+		background: var(--accent);
+		border-radius: 2px;
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+
+	#nav.open .nav-toggle-icon span:nth-child(1) {
+		transform: translateY(5px) rotate(45deg);
+	}
+
+	#nav.open .nav-toggle-icon span:nth-child(2) {
+		opacity: 0;
+	}
+
+	#nav.open .nav-toggle-icon span:nth-child(3) {
+		transform: translateY(-5px) rotate(-45deg);
+	}
+
+	#nav ul {
+		flex-basis: 100%;
+		display: none;
+		margin: 0.75rem -1rem 0;
+		padding: 0 1rem;
+		border-top: 1px solid var(--border);
+	}
+
+	#nav.open ul {
+		display: block;
+	}
+
+	#nav ul li {
+		display: block;
+		margin: 0;
+	}
+
+	#nav ul li a {
+		display: block;
+		height: auto;
+		line-height: 1.5;
+		padding: 0.75rem 0;
+		border: 0;
+		border-bottom: 1px solid var(--border);
+		border-radius: 0;
+		font-size: 1rem;
+	}
+
+	#nav ul li:last-child a {
+		border-bottom: 0;
+	}
+
+	/* The active section is marked with an accent bar down the left edge
+	   rather than the desktop pill. */
+	#nav ul li a.active {
+		background-color: transparent;
+		border: 0;
+		border-bottom: 1px solid var(--border);
+		color: var(--accent) !important;
+		box-shadow: inset 3px 0 0 var(--accent);
+		padding-left: 0.75rem;
+	}
+
+	#nav ul li:last-child a.active {
+		border-bottom: 0;
+	}
+
+}
+
+/* Six nav items have to fit on a single line at every desktop width. The
+   body font in this template scales with the viewport (17pt / 14pt / 12pt),
+   so the nav is given its own fixed size instead of inheriting that. */
+@media screen and (min-width: 737px) {
+
+	#nav ul li {
+		margin: 0 0.1em;
+	}
+
+	#nav ul li a {
+		font-size: 14px;
+		padding: 0 0.8em;
+	}
+
+}
+
+@media screen and (min-width: 737px) and (max-width: 900px) {
+
+	#nav ul li {
+		margin: 0 0.05em;
+	}
+
+	#nav ul li a {
+		font-size: 12px;
+		padding: 0 0.5em;
+	}
+
+}
+
+/* 4. Sections, cards and buttons ----------------------------------------- */
+
+.major,
+.spotlight .content,
+.features article {
+	background: var(--panel);
+	border-radius: 12px;
+	padding: 18px;
+	box-shadow: var(--shadow);
+	transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.35s;
+}
+
+.major:hover,
+.features article:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 18px 40px rgba(2, 6, 15, 0.55);
+}
+
+.spotlight .image img {
+	border-radius: 10px;
+}
 
 /* Fix nested lists wrapping and width so list items don't become one-word lines */
-.features ul{margin:8px 0 0 18px;padding:0;display:block;white-space:normal}
-.features ul li{display:list-item;white-space:normal}
-
-
-/* Ensure long inline text wraps nicely */
-li, p, h2, h3{word-wrap:break-word;hyphens:auto}
-
-/* Cards & panels */
-.major, .spotlight .content, .features article{background:var(--panel);border-radius:12px;padding:18px;box-shadow:0 10px 30px var(--glass);transition:transform .45s cubic-bezier(.2,.9,.3,1),box-shadow .35s}
-.major:hover, .features article:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,37,70,0.08)}
-
-/* Image styling */
-.spotlight .image img{border-radius:10px}
-
-/* Buttons */
-.button{transition:transform .18s ease,box-shadow .18s ease}
-.button:hover{transform:translateY(-3px)}
-.button.primary{background:var(--accent);color:#fff}
-
-
-
-/* Responsive grid for features */
-@media(min-width:900px){
-  .features{flex-direction:row}
-  .features > li{flex:1}
+.features ul {
+	margin: 8px 0 0 18px;
+	padding: 0;
+	display: block;
+	white-space: normal;
 }
 
-/* Accordion styles (details/summary) */
-.accordion details{background:var(--panel);border-radius:8px;padding:12px;box-shadow:0 8px 20px var(--glass)}
-.accordion summary{cursor:pointer;font-weight:600}
-.accordion details[open]{transform:translateY(-3px)}
-.accordion details > div{margin-top:8px;color:var(--muted)}
+.features ul li {
+	display: list-item;
+	white-space: normal;
+}
 
-/* Showcase gallery */
-#showcase{padding:8px 0}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px;cursor:pointer;box-shadow:0 8px 24px var(--glass);transition:transform .18s}
-.gallery img:hover{transform:scale(1.03)}
+.features,
+.statistics {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
 
-/* Lightbox modal */
-.lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,8,15,0.6);z-index:1000}
-.lightbox.open{display:flex}
-.lightbox img{max-width:92%;max-height:86%;border-radius:8px;box-shadow:0 18px 60px rgba(2,6,15,0.6)}
+.features li,
+.features > li {
+	list-style: none;
+}
 
-/* Footer visibility fix */
-#footer{color:var(--text) !important}
+.features h3 {
+	margin: 0 0 6px;
+}
 
+.features p,
+.features ul li {
+	margin: 6px 0;
+	color: var(--muted);
+	line-height: 1.45;
+}
 
-/* Accessibility: focus styles */
-a:focus, button:focus{outline:3px solid rgba(11,95,255,0.18);outline-offset:3px}
+@media (min-width: 900px) {
+	.features {
+		flex-direction: row;
+	}
 
-/* Fix for the issue where long inline lists broke into one-word lines (caused by legacy word-spacing rules) */
-*{word-spacing:normal;letter-spacing:normal}
+	.features > li {
+		flex: 1;
+	}
+}
 
-/* Prevent layout jump on simple text hover - don't apply transforms to plain links */
-a{transition:color .18s ease, border-bottom .18s ease; transform:none}
-a:hover{text-decoration:none}
+.button {
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
 
-/* Hover lift for interactive elements (apply via class or rely on .button) */
-.hover-lift, .button{display:inline-block;transition:transform .18s ease,box-shadow .18s ease}
-.hover-lift:hover, .button:hover{transform:translateY(-3px)}
+.button:hover {
+	transform: translateY(-3px);
+}
 
-/* Soft corners utility */
-.soft{border-radius:12px;overflow:hidden}
+.button.primary {
+	background: var(--accent);
+	color: #04101f;
+}
 
-/* Carousel */
-.carousel{position:relative;overflow:hidden;border-radius:12px;background:var(--panel);padding:12px}
-.carousel .slides{display:flex;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
-.carousel .slide{min-width:100%;box-sizing:border-box;cursor:pointer;padding:6px;transform:translateX(0)}
-.carousel .slide img{width:100%;height:320px;object-fit:cover;border-radius:8px;display:block}
-.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.45);color:#fff;border:0;width:42px;height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,15,0.4)}
-.carousel-arrow.prev{left:12px}
-.carousel-arrow.next{right:12px}
-.carousel-arrow:focus{outline:3px solid rgba(11,95,255,0.18)}
-.carousel-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;display:flex;gap:8px}
-.carousel-dots .dot{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,0.35);border:0;cursor:pointer;padding:0}
-.carousel-dots .dot.active{background:var(--accent);box-shadow:0 6px 14px rgba(11,37,70,0.12)}
+/* 5. Selected work ------------------------------------------------------- */
 
-/* Lightbox enhancements */
-.lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,8,15,0.65);z-index:1000;padding:20px}
-.lightbox.open{display:flex}
-.lightbox-inner{position:relative;max-width:94%;max-height:90%}
-.lightbox-inner img{width:auto;height:auto;max-width:100%;max-height:86vh;border-radius:10px;box-shadow:0 18px 60px rgba(2,6,15,0.6);display:block}
-.lightbox-close{position:absolute;top:-12px;right:-12px;background:rgba(0,0,0,0.55);color:#fff;border:0;width:38px;height:38px;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px}
+.project-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: 1fr;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: left;
+}
 
-/* Testimonials */
-.testimonials{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:900px){.testimonials{grid-template-columns:repeat(3,1fr)}}
-.testimonial{background:var(--panel);padding:18px;border-radius:12px;box-shadow:0 10px 30px var(--glass)}
-.testimonial p{color:var(--muted);margin:8px 0 0}
-.testimonial cite{display:block;margin-top:12px;font-weight:600;color:var(--text)}
+@media (min-width: 780px) {
+	.project-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
 
-/* ensure footer remains readable */
-#footer{color:var(--text) !important}
+.project-card {
+	display: flex;
+	flex-direction: column;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 20px;
+	box-shadow: var(--shadow);
+	transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.35s;
+}
+
+.project-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 18px 40px rgba(2, 6, 15, 0.55);
+}
+
+.project-card h3 {
+	margin: 0 0 4px;
+	font-size: 1.1rem;
+}
+
+.project-card .project-role {
+	margin: 0 0 12px;
+	color: var(--accent);
+	font-size: 0.82rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.project-card p {
+	margin: 0 0 14px;
+	color: var(--muted);
+	line-height: 1.55;
+}
+
+.project-card .project-links {
+	margin-top: auto;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.project-links a {
+	display: inline-block;
+	padding: 0.4rem 0.85rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	color: var(--accent);
+	font-size: 0.85rem;
+	text-decoration: none;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-links a:hover {
+	background: var(--glass);
+	border-color: var(--accent);
+}
+
+.chip-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+}
+
+.chip {
+	display: inline-block;
+	padding: 0.2rem 0.65rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--glass);
+	color: var(--muted);
+	font-size: 0.75rem;
+	letter-spacing: 0.03em;
+}
+
+/* 6. Blog ---------------------------------------------------------------- */
+
+/* Blog pages do not load jQuery or the Stellar scroll scripts, so the nav
+   bar is pinned here rather than being switched by scrollex. */
+body.page-blog #nav {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	max-width: none;
+	background: var(--panel);
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+	border-bottom: 1px solid var(--border);
+	box-shadow: 0 10px 30px rgba(2, 6, 15, 0.45);
+}
+
+@media screen and (min-width: 737px) {
+
+	body.page-blog .nav-brand {
+		display: block;
+		position: absolute;
+		left: 1rem;
+		top: 50%;
+		transform: translateY(-50%);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+}
+
+/* The template gives every link a dotted underline and the accent colour.
+   The brand is a label rather than a link, so it is recoloured and the
+   underline removed. */
+#nav .nav-brand {
+	color: var(--text) !important;
+	border-bottom: 0;
+}
+
+#nav .nav-brand:hover {
+	opacity: 1;
+}
+
+.page-header {
+	margin: 0;
+	padding: 3.5rem 0 1rem;
+	text-align: center;
+}
+
+.page-header h1 {
+	margin: 0 0 0.4rem;
+	font-size: 2.5rem;
+	line-height: 1.15;
+}
+
+.page-header p {
+	margin: 0 auto;
+	max-width: 40rem;
+	color: var(--muted);
+	line-height: 1.6;
+}
+
+.post-list {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: 1fr;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: left;
+}
+
+/* The blog index reads best as a single column of full-width cards. The
+   homepage teaser uses the same cards in a tighter grid. */
+.post-grid {
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 620px) {
+	.post-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 980px) {
+	.post-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.post-card {
+	display: flex;
+	flex-direction: column;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 20px;
+	box-shadow: var(--shadow);
+	transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.35s;
+}
+
+.post-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 18px 40px rgba(2, 6, 15, 0.55);
+}
+
+.post-card h3 {
+	margin: 0 0 10px;
+	font-size: 1.15rem;
+	line-height: 1.35;
+}
+
+.post-card h3 a {
+	color: var(--text);
+	text-decoration: none;
+}
+
+.post-card h3 a:hover {
+	color: var(--accent);
+}
+
+.post-card p {
+	margin: 0;
+	color: var(--muted);
+	line-height: 1.6;
+}
+
+.post-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 12px;
+	color: var(--muted);
+	font-size: 0.82rem;
+}
+
+.post-meta time {
+	color: var(--muted);
+}
+
+.post-tag {
+	display: inline-block;
+	padding: 0.15rem 0.6rem;
+	border: 1px solid rgba(110, 168, 255, 0.3);
+	border-radius: 999px;
+	background: rgba(110, 168, 255, 0.08);
+	color: var(--accent);
+	font-size: 0.7rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.post-card .post-more {
+	margin-top: 14px;
+	color: var(--accent);
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+
+.post-card .post-more:hover {
+	text-decoration: underline;
+}
+
+/* Long-form article body. A 72ch measure keeps lines readable. The template
+   centres everything inside section.special, so this pulls it back left. */
+.prose {
+	max-width: 72ch;
+	text-align: left;
+}
+
+.prose > *:first-child {
+	margin-top: 0;
+}
+
+.prose h2 {
+	margin: 2.2em 0 0.6em;
+	font-size: 1.5rem;
+	color: var(--text);
+}
+
+.prose h3 {
+	margin: 1.8em 0 0.5em;
+	font-size: 1.2rem;
+	color: var(--text);
+}
+
+.prose p,
+.prose li {
+	line-height: 1.75;
+	color: var(--muted);
+}
+
+.prose strong {
+	color: var(--text);
+}
+
+.prose a {
+	color: var(--accent);
+}
+
+.prose ul,
+.prose ol {
+	margin: 0 0 1.2em;
+	padding-left: 1.35em;
+}
+
+.prose li {
+	margin: 0.45em 0;
+}
+
+#main .prose blockquote {
+	margin: 1.6em 0;
+	padding: 0.2em 0 0.2em 1.1em;
+	border-left: 3px solid var(--accent);
+	color: var(--muted);
+	font-style: italic;
+}
+
+.prose blockquote p {
+	margin: 0.4em 0;
+}
+
+/* The template's #main rules were written for a light panel and carry light
+   scheme values (#main code, #main blockquote). Those selectors carry an ID,
+   so the prose rules below are prefixed with #main to win. */
+#main .prose code {
+	font-family: "Courier New", monospace;
+	font-size: 0.9em;
+	padding: 2px 6px;
+	border: 1px solid var(--border);
+	border-radius: 5px;
+	background: var(--glass);
+	color: var(--text);
+}
+
+#main .prose pre {
+	margin: 1.4em 0;
+	padding: 16px 18px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: #08131f;
+	overflow-x: auto;
+	text-align: left;
+}
+
+#main .prose pre code {
+	display: block;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	font-size: 0.85em;
+	line-height: 1.6;
+	color: #cfe3ff;
+}
+
+.prose hr {
+	margin: 2.4em 0;
+	border: 0;
+	border-top: 1px solid var(--border);
+}
+
+.prose img {
+	border-radius: 10px;
+}
+
+.article-footer {
+	margin-top: 2.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--border);
+	text-align: left;
+}
+
+/* 7. Footer --------------------------------------------------------------- */
+
+#footer {
+	color: var(--text) !important;
+}
+
+#footer a {
+	color: var(--accent);
+}
+
+/* 8. Accessibility -------------------------------------------------------- */
+
+.skip-link {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 10001;
+	padding: 0.75rem 1.25rem;
+	background: var(--accent);
+	color: #04101f;
+	font-weight: 600;
+	text-decoration: none;
+	transform: translateY(-120%);
+	transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+	transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+
+a:focus,
+button:focus {
+	outline: 3px solid rgba(11, 95, 255, 0.35);
+	outline-offset: 3px;
+}
+
+/* Hover lift is applied through .button and .hover-lift only, so plain links
+   never shift layout on hover. */
+.hover-lift,
+.button {
+	display: inline-block;
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hover-lift:hover,
+.button:hover {
+	transform: translateY(-3px);
+}
+
+a {
+	transition: color 0.18s ease, border-bottom 0.18s ease;
+	transform: none;
+}
+
+a:hover {
+	text-decoration: none;
+}
+
+.soft {
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.major:hover,
+	.features article:hover,
+	.project-card:hover,
+	.post-card:hover,
+	.button:hover,
+	.hover-lift:hover {
+		transform: none;
+	}
+
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE HTML>
+
+<html lang="en-GB">
+	<head>
+		<title>From an Arduino neural network to production — Bilal Ahmed Abbas</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="What my final-year AGV project taught me about shipping software that real people depend on: narrow problems, encoding failure, and the difference between a working demo and a working system." />
+		<meta name="author" content="Bilal Ahmed Abbas" />
+		<meta name="theme-color" content="#061324" />
+		<meta name="google-site-verification" content="WV2R5iLmpaWeFyuN5ptsKOeWM1AZ0q7DnAiMQwZCNfI" />
+		<link rel="canonical" href="https://bilal-ahmed-abbas.github.io/blog/from-arduino-to-production/" />
+		<link rel="stylesheet" href="../../assets/css/main.css" />
+		<link rel="stylesheet" href="../../assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-dark page-blog">
+
+		<a class="skip-link" href="#main">Skip to content</a>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+					<nav id="nav">
+						<a class="nav-brand" href="../../index.html">Bilal Ahmed Abbas</a>
+						<button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu">
+							<span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+							<span class="nav-toggle-text">Menu</span>
+						</button>
+						<ul id="nav-list">
+							<li><a href="../../index.html">Home</a></li>
+							<li><a href="../index.html">Blog</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<div class="page-header">
+							<h1>From an Arduino neural network to production</h1>
+							<p>What my final-year AGV project taught me about shipping software that real people depend on.</p>
+						</div>
+
+						<article class="main special">
+							<div class="prose">
+
+								<p>Every so often someone asks what a computer engineering degree is actually for. My answer is usually a story about a small robot, a car battery, and a neural network that was, by any modern standard, laughably small — and that still taught me more about shipping software than most of the tutorials I have read since.</p>
+
+								<p>This is that story.</p>
+
+								<h2>What it actually was</h2>
+
+								<p>My final-year BEng (Hons) Computer Engineering project at London South Bank University was an automated guided vehicle: a four-wheeled chassis driven by an Arduino Mega 2560, steered by GPS and a magnetometer, with an ultrasonic sensor for collision avoidance and a Bluetooth link to a companion Android app.</p>
+
+								<p>And then there was the neural network. The ultrasound sensor measured the distance to whatever was beside the vehicle and in front of it. Two of those readings went into a network, and the network decided which way to drive.</p>
+
+								<p>That is the whole idea. Everything else was plumbing.</p>
+
+								<p>The code is public, by the way — <a href="https://github.com/bilibilal1/AGV" target="_blank" rel="noopener noreferrer">github.com/bilibilal1/AGV</a> — including the firmware, the training data, the Android app and the Gantt chart from the project plan.</p>
+
+								<h2>The network was tiny</h2>
+
+								<p>This is the part that surprises people. Two inputs. Five outputs. Five hidden neurons. The entire model, declared at the top of the file, looks like this:</p>
+
+								<pre><code>const int cell_raster_in = 2 ;    //  inputs
+const int cell_raster_out  = 5 ;  //  outputs maybe +1 bias
+const int cell_raster_hidden  = cell_raster_out;</code></pre>
+
+								<p>Twenty-five hand-labelled training patterns, a learning rate of <code>0.0076</code> and a momentum of <code>0.024</code>. Sigmoid activations everywhere:</p>
+
+								<pre><code>cells_hidden[x] = 1.0/(1.0 + exp(-sum));</code></pre>
+
+								<p>For a decade of tutorials on deep learning, this is a rounding error. For the problem in front of me — <em>given two ultrasonic readings, pick one of five driving actions</em> — it was more than enough.</p>
+
+								<blockquote>
+									<p>The size of the model is not a property of the technique. It is a property of the question you are asking.</p>
+								</blockquote>
+
+								<p>This is the first lesson, and it is the one I use most often now. A public-sector website is not "a web app". It is a CMS with a content model, a set of forms, a set of content types, and a publishing workflow. That is a narrow question, and it deserves a narrow solution. The instinct to reach for the biggest hammer available is usually a sign that you have not finished deciding what the problem is.</p>
+
+								<h2>Failure had to be encoded, not avoided</h2>
+
+								<p>Look at how the output layer was set up. The five outputs were not "steering angles". They were <em>actions</em>, and they were one-hot:</p>
+
+								<pre><code>double test_out[25][cell_raster_out] = {
+  0, 0, 0, 0, 1, //1
+  0, 1, 0, 0, 0, //2
+  0, 1, 0, 0, 0, //3
+  0, 0, 0, 1, 0, //4
+  0, 0, 0, 0, 1  //5
+};</code></pre>
+
+								<p>Stop, back, left, right, forward. One of them, always. Then the decision was just an argmax over the output layer:</p>
+
+								<pre><code>void outvalue()  // get the output with the highest value
+{
+  double o = cells_out[0];
+  out = 0;
+  for(int i = 0; i &lt; cell_raster_out; i++)
+  {
+    if(cells_out[i] &gt;= o)
+    {
+      o = cells_out[i];
+      out = i;
+    }
+  }
+}</code></pre>
+
+								<p>There is no output that means "do nothing sensible". Every single input maps to a defined, valid action. There is no state in which the network can produce something the vehicle cannot execute.</p>
+
+								<p>That is a design decision, not a mathematical one, and it is the second lesson: <strong>the failure modes have to be part of the design, not something you discover in production.</strong> Closing the set of possible outputs is how you do that. Exhaustive <code>switch</code> statements, explicit enums, a validation layer that rejects rather than coerces — it is all the same move.</p>
+
+								<h2>The bench is not the world</h2>
+
+								<p>Here is the part I would put in a textbook if I could. The network worked. On a bench, in good light, with the ultrasound sensor pointed at a cardboard box, the vehicle learned to drive around the box in about two thousand training cycles.</p>
+
+								<p>It was also, at that point, a car that would drive into a wall if you asked it to.</p>
+
+								<p>Everything that made the vehicle usable was outside the learning problem:</p>
+
+								<ul>
+									<li>Collision avoidance ran before every movement, and reversed and stopped on any reading under 12 inches.</li>
+									<li>A Bluetooth <code>Stop</code> command broke out of every movement loop immediately, and could interrupt a turn mid-rotation.</li>
+									<li>Startup waited until the GPS had locked onto more than four satellites before the main loop was allowed to begin.</li>
+									<li>Waypoints were cleared and re-seeded rather than trusted to carry stale coordinates between runs.</li>
+								</ul>
+
+								<p>None of that is machine learning. All of it is the actual product. The network decided <em>which way to steer</em>; the safety interlocks decided whether it was allowed to move at all.</p>
+
+								<blockquote>
+									<p>A demo proves the idea works. A system proves you thought about the day something goes wrong.</p>
+								</blockquote>
+
+								<p>This is the third lesson, and it is the one that translated most directly into the work I do now. When I help migrate a council website or ship AI-assisted tooling into a CMS, the interesting question is never "can the model do the task". It is "what happens on the days the model is wrong, the data is missing, or somebody pastes something unexpected into a field".</p>
+
+								<p>The answer is always the same shape: put a deterministic layer around the probabilistic one, and make the deterministic layer boring.</p>
+
+								<h2>What I carry into web work</h2>
+
+								<ul>
+									<li><strong>Scope the problem until it is small.</strong> Two ultrasonic readings and five actions beat a vague ambition every time. The same is true of a CMS migration.</li>
+									<li><strong>Close the set of possible outputs.</strong> Make the invalid state unrepresentable.</li>
+									<li><strong>Put the safety interlocks outside the clever part.</strong> They should be simple enough to read in a hurry and test without the clever part running.</li>
+									<li><strong>Tuning beats architecture at small scale.</strong> Learning rate and momentum got me further than the shape of the network did.</li>
+									<li><strong>Log everything, print everything, and keep the training data in the repository.</strong> I could still see what the network had learned because the training set was sitting there in a text file, one row per example.</li>
+								</ul>
+
+								<p>The fifth point is the one I miss most now. Having your training data in a readable file, in version control, next to the code — that is not an academic luxury. It is the difference between a model you can debug and a model you can only re-run and hope for.</p>
+
+								<h2>Why it still matters</h2>
+
+								<p>I do not build robots for a living. I build and migrate websites, work with CMS and CRM platforms, integrate APIs, and spend a lot of my time making sure the thing that ships is accessible, compliant and operable by someone who did not build it.</p>
+
+								<p>But the mental model transferred intact. The vehicle was a system, not a neural network. The website is a system, not a set of templates. The interesting failures live in the seams, and the seams are where the engineering actually is.</p>
+
+								<p>It also, briefly, made me a lot of fun at parties. That is not nothing.</p>
+
+								<hr />
+
+								<p>The repository, including the firmware, the 25-pattern training set and the Android app, is at <a href="https://github.com/bilibilal1/AGV" target="_blank" rel="noopener noreferrer">github.com/bilibilal1/AGV</a>.</p>
+
+							</div>
+
+							<div class="article-footer">
+								<div class="post-meta">
+									<time datetime="2026-11-28">28 November 2026</time>
+									<span class="post-tag">Engineering</span>
+								</div>
+								<a class="post-more" href="../index.html">&larr; All posts</a>
+							</div>
+						</article>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section>
+							<h2>Important information</h2>
+							<p>I am based in the UK 🇬🇧.</p>
+							<p>Please note that all copyrights to any used images belong to the relevant company(s). This website is fully compliant with GDPR and Accessible to WCAG 2.2 standards.</p>
+						</section>
+						<section>
+							<h2>Connect with me</h2>
+							<ul class="icons">
+								<li><a href="https://www.linkedin.com/in/bilalahmedabbas/" class="icon brands fa-linkedin alt" target="_blank" rel="noopener noreferrer"><span class="label">LinkedIn</span></a></li>
+								<li><a href="https://github.com/bilibilal1" class="icon brands fa-github alt" target="_blank" rel="noopener noreferrer"><span class="label">GitHub</span></a></li>
+								<li><a href="mailto:bilibilal@proton.me" class="icon solid fa-envelope alt"><span class="label">Email</span></a></li>
+								<li><a href="../index.html" class="icon solid fa-home alt"><span class="label">Home</span></a></li>
+							</ul>
+						</section>
+						<p class="copyright">&copy; Bilal Ahmed Abbas.</p>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../../assets/js/nav.js"></script>
+
+	</body>
+</html>
