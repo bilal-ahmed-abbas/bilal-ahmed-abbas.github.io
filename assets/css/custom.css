@@ -113,11 +113,6 @@ h1, h2, h3, h4, h5, h6 {
 	opacity: 1;
 }
 
-/* The Blog link leaves the page, so it gets its own treatment. */
-#nav ul li a.nav-external {
-	font-weight: 600;
-}
-
 #nav ul li a.nav-external::after {
 	content: "\2197";
 	margin-left: 0.45em;
