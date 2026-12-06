@@ -83,8 +83,8 @@ const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 				</div>
 			</dl>
 			<p class="card__body">
-				Lighthouse CI asserts the last three on every pull request. The byte budgets are checked by the build
-				report and by Lighthouse's resource summary.
+				The build report measures the first two on every build, and the markup and path checks below run before
+				anything is published.
 			</p>
 		</section>
 
@@ -95,8 +95,8 @@ const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 				<li>Node's test runner over the network port and the URL helpers.</li>
 				<li><code>astro build</code>, then the base-path check on the output.</li>
 				<li><code>html-validate</code> over every generated page.</li>
-				<li>Lighthouse CI for performance, accessibility, best practices and SEO.</li>
-				<li>axe, through Lighthouse's accessibility assertions.</li>
+				<li>A comment check, so nothing explanatory ships in the output.</li>
+				<li>A byte budget for every page and every chunk.</li>
 			</ul>
 		</section>
 

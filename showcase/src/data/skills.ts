@@ -185,7 +185,7 @@ export const skillGroups: SkillGroup[] = [
 			},
 			{
 				name: 'Automated accessibility checks',
-				detail: 'axe and Lighthouse accessibility assertions running on every pull request.',
+				detail: 'HTML validation, a base-path check and a comment check, all run on every build.',
 				evidence: [colophon],
 			},
 			{

@@ -13,8 +13,7 @@
     "validate:html": "html-validate \"dist/**/*.html\"",
     "check:base": "node scripts/check-base-url.mjs",
     "check:comments": "node scripts/check-comments.mjs",
-    "verify": "npm run check && npm run test && npm run build && npm run check:base && npm run check:comments && npm run validate:html",
-    "lhci": "lhci autorun"
+    "verify": "npm run check && npm run test && npm run build && npm run check:base && npm run check:comments && npm run validate:html"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",
@@ -23,7 +22,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@lhci/cli": "^0.16.1",
     "@types/three": "^0.187.0",
     "html-validate": "^11.25.0",
     "typescript": "^6.0.0"

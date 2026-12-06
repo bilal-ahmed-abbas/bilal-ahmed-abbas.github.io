@@ -26,7 +26,6 @@ Served from `https://bilal-ahmed-abbas.github.io/showcase/`.
 | `npm run check:base` | Fails if the output contains a root-absolute URL outside the site base |
 | `npm run validate:html` | Validates every generated page |
 | `npm run verify` | All of the above, in order |
-| `npm run lhci` | Lighthouse CI against a preview server |
 
 ## Layout
 
@@ -92,13 +91,14 @@ and logos appear only in case studies, to identify the work.
 
 ## Budgets
 
-`src/data/budgets.json` holds the byte budgets. Lighthouse assertions live in
-`lighthouserc.json`. The Build exhibit shows the measured sizes of the build
-that produced the page.
+`src/data/budgets.json` holds the byte budgets. The Build exhibit shows the
+measured sizes of the build that produced the page, read from the report the
+build writes.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on a push to
+This source is built and published by the main repository's deploy workflow, not
+by one of its own. The main repository owns the Pages deployment.
 `main`. The repository's Pages source must be set to **GitHub Actions**.
 
 If the repository is not named `showcase`, update `SITE.repo` in

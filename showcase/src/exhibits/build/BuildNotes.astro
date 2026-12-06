@@ -36,17 +36,17 @@ import { sourceUrl } from '../../data/site';
 		<strong>Markup.</strong> <code>html-validate</code> checks every generated page for structural problems.
 	</li>
 	<li>
-		<strong>Speed and accessibility.</strong> Lighthouse CI runs against the built site and fails on a regression
-		in performance, accessibility, best practices or SEO.
+		<strong>Bytes.</strong> Every page and every chunk is measured after the build, and the numbers are shown on
+		this page from the report that build wrote.
 	</li>
 </ul>
 
 <h2>What it does not guarantee</h2>
 
 <p>
-	Lighthouse is a lab tool. It measures a simulated phone on a simulated network, which is useful for catching
-	regressions and useless for knowing what a real visitor experienced. Interaction to next paint is a field metric
-	and does not appear in a lab run at all, so total blocking time stands in for it here.
+	None of this proves anything about speed or accessibility on a real device. It catches the mistakes that are easy
+	to make and expensive to find: a broken path, a malformed page, a comment that should not have shipped, a bundle
+	that quietly doubled. Everything else has to be measured on real hardware.
 </p>
 
 <p>
@@ -63,7 +63,6 @@ import { sourceUrl } from '../../data/site';
 				<li><code>npm run dev</code> for local development</li>
 				<li><code>npm run verify</code> for the full local gate</li>
 				<li><code>npm run build</code> to build and write the report</li>
-				<li><code>npm run lhci</code> for Lighthouse against a preview server</li>
 			</ul>
 		</div>
 
@@ -71,7 +70,7 @@ import { sourceUrl } from '../../data/site';
 			<h3>Where things live</h3>
 			<ul class="stack stack--tight card__body">
 				<li><a href={sourceUrl('astro.config.mjs')} rel="noopener noreferrer" target="_blank">Astro configuration</a></li>
-				<li><a href={sourceUrl('lighthouserc.json')} rel="noopener noreferrer" target="_blank">Lighthouse budgets</a></li>
+				<li><a href={sourceUrl('src/data/budgets.json')} rel="noopener noreferrer" target="_blank">The byte budgets</a></li>
 				<li><a href={sourceUrl('scripts/report.mjs')} rel="noopener noreferrer" target="_blank">The build report script</a></li>
 				<li><a href={sourceUrl('scripts/check-base-url.mjs')} rel="noopener noreferrer" target="_blank">The base-path check</a></li>
 				<li><a href={sourceUrl('.github/workflows/ci.yml')} rel="noopener noreferrer" target="_blank">Continuous integration</a></li>
