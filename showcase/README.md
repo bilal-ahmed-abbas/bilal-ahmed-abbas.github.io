@@ -1,5 +1,10 @@
 # Showcase
 
+> This source now lives in the main repository, at
+> `bilal-ahmed-abbas.github.io/showcase/`, and is built and published by that
+> repository's deploy workflow. The copy in this folder is a development
+> snapshot; the canonical one is `showcase/` in the main repository.
+
 A static skill showcase built around three working 3D exhibits: a neural
 network from a final-year project driving a model of the vehicle it was written
 for, a content migration pipeline with an AI triage step and human review, and an

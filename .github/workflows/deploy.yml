@@ -57,7 +57,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site/showcase
-          cp -r assets images blog index.html robots.txt sitemap.xml _site/
+          cp -r assets images blog index.html robots.txt sitemap.xml favicon.svg 404.html _site/
           cp -r showcase/dist/. _site/showcase/
 
       - name: Configure Pages
