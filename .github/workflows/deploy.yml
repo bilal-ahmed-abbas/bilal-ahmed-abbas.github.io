@@ -68,6 +68,32 @@ jobs:
         with:
           path: ./_site
 
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: showcase/package-lock.json
+
+      - name: Install dependencies
+        working-directory: showcase
+        run: npm ci
+
+      - name: Build
+        working-directory: showcase
+        run: npm run build
+
+      # Deliberately not a dependency of the deploy job: a Lighthouse
+      # regression should be visible, not a reason the site stays unpublished.
+      - name: Lighthouse
+        working-directory: showcase
+        run: npm run lhci
+
   deploy:
     name: Deploy to GitHub Pages
     needs: build
