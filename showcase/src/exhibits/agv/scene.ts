@@ -411,7 +411,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle | null {
 		puckGlow.visible = false;
 
 		sun.intensity = 1.15;
-		ground.material.color.setHex(0x2b3547);
+		(ground.material as MeshStandardMaterial).color.setHex(0x2b3547);
 
 		pose.x = 0;
 		pose.z = 0;
