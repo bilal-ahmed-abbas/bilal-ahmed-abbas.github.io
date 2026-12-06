@@ -2,7 +2,7 @@
 import '../../styles/exhibit-site.css';
 import './ai-theme.css';
 import ExhibitChrome from '../../components/ExhibitChrome.astro';
-import { CARD_SPEC, CONSOLE_STEPS, GPUS, MODEL_ROSTER, MODELS_TRAINED, PLATFORM, TIMELINE, WORKFLOW } from './data';
+import { CARD_SPEC, CONSOLE_STEPS, GPUS, MODEL_ROSTER, MODELS_TRAINED, TIMELINE, WORKFLOW } from './data';
 import GpuCard from '../../components/GpuCard.astro';
 ---
 
@@ -145,7 +145,7 @@ import GpuCard from '../../components/GpuCard.astro';
 					<div class="hardware__vram" role="img" aria-label="16 GB on the 5070 Ti and 16 GB on the 5060 Ti, 32 GB combined">
 						<div class="hardware__vram-bar">
 							{
-								GPUS.map((gpu, index) => (
+								GPUS.map((_, index) => (
 									<span
 										style={`width: ${100 / GPUS.length}%; --segment: ${index === 0 ? '#a78bfa' : '#22d3ee'}`}
 									/>

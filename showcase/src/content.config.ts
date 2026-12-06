@@ -37,7 +37,7 @@ const caseStudies = defineCollection({
 			.array(
 				z.object({
 					label: z.string(),
-					href: z.string().url(),
+					href: z.url(),
 				}),
 			)
 			.default([]),

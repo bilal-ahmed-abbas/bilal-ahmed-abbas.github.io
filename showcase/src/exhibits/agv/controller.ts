@@ -392,7 +392,7 @@ async function init(root: HTMLElement): Promise<void> {
 
 	// Loaded on demand so Three.js never lands in the page's first load.
 	const { createScene } = await import('./scene');
-	scene = await createScene(canvas);
+	scene = createScene(canvas);
 
 	if (!scene) {
 		canvas.hidden = true;
