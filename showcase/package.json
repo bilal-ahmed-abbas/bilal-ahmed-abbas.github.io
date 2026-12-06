@@ -9,7 +9,7 @@
     "build": "astro build && node scripts/report.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "validate:html": "html-validate \"dist/**/*.html\"",
     "check:base": "node scripts/check-base-url.mjs",
     "check:comments": "node scripts/check-comments.mjs",
