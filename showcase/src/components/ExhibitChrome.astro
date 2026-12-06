@@ -1,0 +1,50 @@
+---
+/**
+ * The navigation an exhibit brings with it.
+ *
+ * Each exhibit is meant to read as its own site, so it carries its own brand
+ * and its own menu rather than borrowing the showcase's. The menu points at
+ * sections on the page it is on.
+ */
+
+import { url } from '../lib/urls';
+
+interface MenuItem {
+	label: string;
+	href: string;
+}
+
+interface Props {
+	brand: string;
+	tagline: string;
+	items: MenuItem[];
+}
+
+const { brand, tagline, items } = Astro.props;
+---
+
+<header class="exhibit-chrome">
+	<div class="exhibit-chrome__inner">
+		<a class="exhibit-chrome__brand" href="#top">
+			<span class="exhibit-chrome__mark" aria-hidden="true"></span>
+			<span class="exhibit-chrome__name">{brand}</span>
+			<span class="exhibit-chrome__tag">{tagline}</span>
+		</a>
+
+		<nav class="exhibit-chrome__nav" aria-label="Sections of this showcase">
+			<ul>
+				{
+					items.map((item) => (
+						<li>
+							<a href={item.href}>{item.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<a class="exhibit-chrome__back" href={url('exhibits/')}>
+			<span aria-hidden="true">←</span> All showcases
+		</a>
+	</div>
+</header>

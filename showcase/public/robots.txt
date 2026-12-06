@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bilal-ahmed-abbas.github.io/showcase/sitemap-index.xml

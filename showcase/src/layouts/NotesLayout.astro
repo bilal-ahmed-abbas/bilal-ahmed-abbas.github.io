@@ -1,0 +1,12 @@
+---
+/** Two-column notes layout: prose on the left, supporting cards on the right. */
+---
+
+<div class="exhibit__notes">
+	<div class="prose">
+		<slot />
+	</div>
+	<aside class="stack" aria-label="Supporting detail">
+		<slot name="aside" />
+	</aside>
+</div>

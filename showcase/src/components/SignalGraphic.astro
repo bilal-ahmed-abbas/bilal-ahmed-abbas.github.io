@@ -1,0 +1,275 @@
+---
+/**
+ * A live SVG graphic, animated with CSS only.
+ *
+ * Nodes pulse, rings turn, and packets travel along the paths between them.
+ * No JavaScript and no images: it is inline SVG with CSS animations, so it
+ * costs a couple of kilobytes and it stops when reduced motion is asked for.
+ */
+
+export type GraphicVariant = 'agv' | 'enfield' | 'lsbu' | 'infra';
+
+interface Props {
+	variant?: GraphicVariant;
+	/** Accessible description of what the graphic shows. */
+	label: string;
+	class?: string;
+}
+
+const { variant = 'infra', label, class: className } = Astro.props;
+
+interface Node {
+	cx: number;
+	cy: number;
+	r: number;
+	colour: string;
+}
+
+const layouts: Record<GraphicVariant, { nodes: Node[]; paths: string[]; accent: string }> = {
+	agv: {
+		accent: '#6ea8ff',
+		nodes: [
+			{ cx: 70, cy: 130, r: 16, colour: '#9fd0ff' },
+			{ cx: 170, cy: 80, r: 11, colour: '#6ea8ff' },
+			{ cx: 170, cy: 180, r: 11, colour: '#6ea8ff' },
+			{ cx: 265, cy: 130, r: 16, colour: '#5ad1a0' },
+		],
+		paths: [
+			'M70 130 C105 130 135 80 170 80',
+			'M70 130 C105 130 135 180 170 180',
+			'M170 80 C215 80 230 130 265 130',
+			'M170 180 C215 180 230 130 265 130',
+		],
+	},
+	enfield: {
+		accent: '#6ea8ff',
+		nodes: [
+			{ cx: 60, cy: 130, r: 18, colour: '#9fd0ff' },
+			{ cx: 160, cy: 130, r: 13, colour: '#f2c66b' },
+			{ cx: 250, cy: 90, r: 13, colour: '#6ea8ff' },
+			{ cx: 250, cy: 175, r: 13, colour: '#5ad1a0' },
+		],
+		paths: ['M60 130 C100 130 120 130 160 130', 'M160 130 C200 130 215 90 250 90', 'M160 130 C200 130 215 175 250 175'],
+	},
+	lsbu: {
+		accent: '#5ad1a0',
+		nodes: [
+			{ cx: 160, cy: 130, r: 20, colour: '#6ea8ff' },
+			{ cx: 60, cy: 60, r: 11, colour: '#5ad1a0' },
+			{ cx: 265, cy: 65, r: 11, colour: '#5ad1a0' },
+			{ cx: 60, cy: 200, r: 11, colour: '#5ad1a0' },
+			{ cx: 265, cy: 195, r: 11, colour: '#5ad1a0' },
+		],
+		paths: [
+			'M160 130 C130 100 100 80 60 60',
+			'M160 130 C200 95 230 85 265 65',
+			'M160 130 C125 165 100 185 60 200',
+			'M160 130 C205 165 230 180 265 195',
+		],
+	},
+	infra: {
+		accent: '#4fd1c5',
+		nodes: [
+			{ cx: 160, cy: 130, r: 15, colour: '#6ea8ff' },
+			{ cx: 55, cy: 55, r: 10, colour: '#4fd1c5' },
+			{ cx: 270, cy: 60, r: 10, colour: '#f2c66b' },
+			{ cx: 50, cy: 200, r: 10, colour: '#b58cff' },
+			{ cx: 275, cy: 195, r: 10, colour: '#5ad1a0' },
+		],
+		paths: [
+			'M160 130 C120 90 95 70 55 55',
+			'M160 130 C205 95 235 75 270 60',
+			'M160 130 C120 170 90 185 50 200',
+			'M160 130 C205 165 240 180 275 195',
+		],
+	},
+};
+
+const layout = layouts[variant];
+const packets = layout.paths.map((_, index) => index);
+---
+
+<svg
+	class:list={['signal', 'signal--' + variant, className]}
+	viewBox="0 0 320 260"
+	role="img"
+	aria-label={label}
+>
+	<defs>
+		<radialGradient id={`signal-glow-${variant}`} cx="50%" cy="50%" r="50%">
+			<stop offset="0%" stop-color={layout.accent} stop-opacity="0.35" />
+			<stop offset="60%" stop-color={layout.accent} stop-opacity="0.08" />
+			<stop offset="100%" stop-color={layout.accent} stop-opacity="0" />
+		</radialGradient>
+		<linearGradient id={`signal-line-${variant}`} x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#9fd0ff" stop-opacity="0.9" />
+			<stop offset="50%" stop-color={layout.accent} stop-opacity="0.55" />
+			<stop offset="100%" stop-color="#5ad1a0" stop-opacity="0.9" />
+		</linearGradient>
+	</defs>
+
+	<circle cx="160" cy="130" r="120" fill={`url(#signal-glow-${variant})`} class="signal__halo" />
+
+	{
+		layout.paths.map((path, index) => (
+			<>
+				<path d={path} class="signal__path signal__path--base" />
+				<path d={path} class="signal__path signal__path--flow" style={`--delay: ${(index * 0.9).toFixed(2)}s`} />
+			</>
+		))
+	}
+
+	{
+		layout.nodes.map((node, index) => (
+			<g class="signal__node" style={`--delay: ${(index * 0.35).toFixed(2)}s`}>
+				<circle cx={node.cx} cy={node.cy} r={node.r + 7} class="signal__node-ring" />
+				<circle cx={node.cx} cy={node.cy} r={node.r} fill={node.colour} class="signal__node-core" />
+			</g>
+		))
+	}
+
+	<g class="signal__orbit">
+		<ellipse cx="160" cy="130" rx="118" ry="46" class="signal__orbit-ring" />
+		<circle r="4" fill={layout.accent} class="signal__orbit-dot" />
+	</g>
+</svg>
+
+<style>
+	.signal {
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+
+	.signal__halo {
+		transform-origin: 160px 130px;
+		animation: signal-breathe 7s ease-in-out infinite;
+	}
+
+	.signal__path {
+		fill: none;
+		stroke-linecap: round;
+	}
+
+	.signal__path--base {
+		stroke: var(--line-strong);
+		stroke-width: 1.5;
+	}
+
+	.signal__path--flow {
+		stroke: url(#signal-line-agv);
+		stroke-width: 2.5;
+		stroke-dasharray: 14 220;
+		animation: signal-flow 3.6s linear infinite;
+		animation-delay: var(--delay, 0s);
+	}
+
+	.signal--enfield .signal__path--flow {
+		stroke: url(#signal-line-enfield);
+	}
+
+	.signal--lsbu .signal__path--flow {
+		stroke: url(#signal-line-lsbu);
+	}
+
+	.signal--infra .signal__path--flow {
+		stroke: url(#signal-line-infra);
+	}
+
+	.signal__node-ring {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 1;
+		opacity: 0.35;
+		animation: signal-pulse 3s ease-in-out infinite;
+		animation-delay: var(--delay, 0s);
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	.signal__node-core {
+		animation: signal-core 3s ease-in-out infinite;
+		animation-delay: var(--delay, 0s);
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	.signal__orbit-ring {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 1;
+		stroke-dasharray: 3 9;
+		opacity: 0.35;
+		transform-origin: 160px 130px;
+	}
+
+	.signal__orbit {
+		transform-origin: 160px 130px;
+		animation: signal-spin 22s linear infinite;
+	}
+
+	.signal__orbit-dot {
+		transform: translate(160px, 84px);
+	}
+
+	@keyframes signal-flow {
+		to {
+			stroke-dashoffset: -234;
+		}
+	}
+
+	@keyframes signal-pulse {
+		0%,
+		100% {
+			opacity: 0.18;
+			transform: scale(0.82);
+		}
+
+		50% {
+			opacity: 0.6;
+			transform: scale(1.12);
+		}
+	}
+
+	@keyframes signal-core {
+		0%,
+		100% {
+			opacity: 0.72;
+			transform: scale(0.94);
+		}
+
+		50% {
+			opacity: 1;
+			transform: scale(1.06);
+		}
+	}
+
+	@keyframes signal-breathe {
+		0%,
+		100% {
+			opacity: 0.75;
+			transform: scale(0.96);
+		}
+
+		50% {
+			opacity: 1;
+			transform: scale(1.06);
+		}
+	}
+
+	@keyframes signal-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.signal__halo,
+		.signal__path--flow,
+		.signal__node-ring,
+		.signal__node-core,
+		.signal__orbit {
+			animation: none;
+		}
+	}
+</style>

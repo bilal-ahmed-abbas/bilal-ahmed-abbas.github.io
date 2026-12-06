@@ -1,0 +1,271 @@
+---
+import '../../styles/exhibit-site.css';
+import './infra-theme.css';
+import './infra-showcase.css';
+import ExhibitChrome from '../../components/ExhibitChrome.astro';
+import { createRack, RACK } from './rack';
+import { RULES, ZONES } from './data';
+
+const views = [
+	{ id: 'angle', label: 'Three-quarter' },
+	{ id: 'front', label: 'Front' },
+	{ id: 'network', label: 'Networking' },
+	{ id: 'compute', label: 'Compute and storage' },
+	{ id: 'power', label: 'Power' },
+];
+---
+
+<div class="exhibit-site exhibit-site--infra" id="top">
+	<ExhibitChrome
+		brand="Private cloud"
+		tagline="On-premises platform"
+		items={[
+			{ label: 'The rack', href: '#rack' },
+			{ label: 'Network', href: '#network' },
+			{ label: 'Storage and AI', href: '#storage' },
+			{ label: 'Power', href: '#power' },
+		]}
+	/>
+
+	<section class="show-hero" id="rack">
+		<div class="show-hero__grid">
+			<div>
+				<span class="show-section__kicker">One rack, twenty units</span>
+				<h1>Everything I run, in <em>one 20U cabinet</em>.</h1>
+				<p class="show-hero__lead">
+					Networking at the top, compute and storage below it, empty rails in the middle for the next thing, and
+					the UPS at the bottom. Every service on this site is served by something in this cabinet.
+				</p>
+				<div class="show-hero__actions">
+					<a class="btn btn--primary" href="#contents">What is in it</a>
+					<a class="btn" href="#network">How it is segmented</a>
+				</div>
+				<ul class="show-hero__facts">
+					<li><strong>20U</strong> cabinet height</li>
+					<li><strong>7</strong> devices in service</li>
+					<li><strong>50 TB</strong> of storage</li>
+					<li><strong>8U</strong> left for the next build</li>
+				</ul>
+				<p class="show-scroll-cue">Scroll</p>
+			</div>
+
+			<figure class="show-figure" data-reveal>
+				<div class="rack-stage">
+					<canvas
+						class="rack-stage__canvas"
+						data-rack-canvas
+						tabindex="0"
+						role="img"
+						aria-label="A 3D render of a 20U server rack: patch panel, switch and firewall at the top, NAS, hypervisor and an inference node below, empty rails in the middle, and a UPS at the bottom."
+					></canvas>
+					<div class="rack-stage__views" role="group" aria-label="Camera views">
+						{
+							views.map((view, index) => (
+								<button class="btn btn--small" type="button" data-rack-view={view.id} aria-pressed={index === 0 ? 'true' : 'false'}>
+									{view.label}
+								</button>
+							))
+						}
+					</div>
+				</div>
+				<figcaption class="show-figure__caption">
+					Drag to orbit, click a unit to inspect it, or use the views. The drive and switch lights are running.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="show-section" id="contents">
+		<div class="show-section__head" data-reveal>
+			<span class="show-section__kicker">01 — Contents</span>
+			<h2>What is actually in the cabinet.</h2>
+			<p class="show-section__lead">
+				Three units of networking, five units of compute and storage, and four units of power at the bottom. The
+				eight units in the middle are empty on purpose.
+			</p>
+		</div>
+
+		<div class="show-grid show-grid--2">
+			<ul class="inventory" data-inventory>
+				{
+					RACK.map((device) => (
+						<li>
+							<button class="inventory__row" type="button" data-device={device.id} aria-pressed="false">
+								<span class="inventory__units">{device.units}</span>
+								<span class="inventory__name">{device.name}</span>
+								<span class="inventory__kind">{device.kind}</span>
+								<span class="inventory__power">{device.power}</span>
+							</button>
+						</li>
+					))
+				}
+			</ul>
+
+			<div class="show-panel show-panel--accent" data-reveal>
+				<h3 data-device-name>Patch panel</h3>
+				<p data-device-detail>
+					Every VLAN arrives here and is carried to the switch in one bundle per segment.
+				</p>
+				<dl class="map-facts">
+					<div>
+						<dt>Position</dt>
+						<dd data-device-units>U1</dd>
+					</div>
+					<div>
+						<dt>Role</dt>
+						<dd data-device-kind>networking</dd>
+					</div>
+					<div>
+						<dt>Draw</dt>
+						<dd data-device-power>0 W</dd>
+					</div>
+				</dl>
+			</div>
+		</div>
+	</section>
+
+	<section class="show-section" id="network">
+		<div class="show-section__head" data-reveal>
+			<span class="show-section__kicker">02 — Network</span>
+			<h2>Six segments, and only one way between them.</h2>
+			<p class="show-section__lead">
+				The switch carries a trunk per VLAN and the firewall decides what may cross. Wireless clients are placed by
+				which network they join, not by which port they use.
+			</p>
+		</div>
+
+		<figure class="show-figure" data-reveal>
+			<svg viewBox="0 0 900 340" role="img" aria-label="Diagram of the segmented network: six VLANs around the firewall, with the rules that govern which of them may talk to each other.">
+				<g class="vlan-zones">
+					{
+						ZONES.map((zone, index) => {
+							const positions = [
+								[30, 20],
+								[320, 20],
+								[610, 20],
+								[30, 210],
+								[320, 210],
+								[610, 210],
+							];
+							const [x, y] = positions[index];
+							return (
+								<g>
+									<rect x={x} y={y} width="250" height="96" rx="14" class="vlan-zone" style={`--zone: #${zone.colour.toString(16).padStart(6, '0')}`} />
+									<text x={x + 18} y={y + 32} class="vlan-label">{zone.label}</text>
+									<text x={x + 18} y={y + 56} class="vlan-sub">VLAN {zone.vlan}</text>
+								</g>
+							);
+						})
+					}
+					<rect x="380" y="120" width="140" height="86" rx="16" class="vlan-firewall" />
+					<text x="450" y="158" text-anchor="middle" class="vlan-label">Firewall</text>
+					<text x="450" y="180" text-anchor="middle" class="vlan-sub">OPNsense</text>
+				</g>
+				<g class="vlan-links">
+					<path d="M280 68 380 150M620 68 520 150M280 258 380 176M620 258 520 176M450 120V68M450 206V258" />
+				</g>
+			</svg>
+			<figcaption class="show-figure__caption">
+				Segments are drawn as the policy sees them: what may cross, and what is stopped at the gateway.
+			</figcaption>
+		</figure>
+
+		<div class="show-grid show-grid--3" data-reveal>
+			{
+				RULES.map((rule) => (
+					<article class="show-panel">
+						<h3>{rule.label}</h3>
+						<p>
+							{rule.allowed
+								? 'Allowed. The firewall forwards these flows and logs them.'
+								: 'Blocked by default. Traffic is stopped at the gateway and the attempt is logged.'}
+						</p>
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="show-section" id="storage">
+		<div class="show-section__head" data-reveal>
+			<span class="show-section__kicker">03 — Storage and inference</span>
+			<h2>Fifty terabytes, and a model that never leaves.</h2>
+			<p class="show-section__lead">
+				The NAS is presented as a self-hosted cloud for sync, photos, backups and media. The inference node beside
+				it runs a quantised model locally, so prompts and answers never leave the building.
+			</p>
+		</div>
+
+		<div class="show-grid show-grid--2">
+			<div class="show-panel" data-reveal>
+				<h3>Twelve bays</h3>
+				<div class="bays" aria-hidden="true">
+					{
+						Array.from({ length: 12 }, (_, index) => (
+							<span class:list={['bay', index < 8 && 'bay--used']} />
+						))
+					}
+				</div>
+				<p>
+					Eight of twelve in use. The array is scrubbed on a schedule, and backups are written somewhere that is
+					not the thing being backed up.
+				</p>
+			</div>
+
+			<div class="show-panel show-panel--accent" data-reveal>
+				<h3>Inference, locally</h3>
+				<p>
+					llama.cpp serving quantised models on the node in the rack: a 7800X3D with 96 GB of DDR5, and an RTX
+					5070 Ti and an RTX 5060 Ti giving 32 GB of VRAM to pool across. No API key, no account, no request
+					leaving the network, and no cost per token.
+				</p>
+				<ul class="show-list">
+					<li>Model and quantisation chosen for the memory it has, not the benchmark</li>
+					<li>Two cards, so a model can be split across both when it needs the memory</li>
+					<li>Prompt handling and logging owned by the same person who owns the rack</li>
+					<li>Useful for the things that would not be sensible to send to a hosted model</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="show-section" id="power">
+		<div class="show-section__head" data-reveal>
+			<span class="show-section__kicker">04 — Power and operations</span>
+			<h2>The bottom four units are the ones that matter.</h2>
+			<p class="show-section__lead">
+				A double conversion UPS at the bottom of the rack, enough runtime to shut everything down in the right
+				order, and the monitoring that tells you what the rack is doing while nobody is looking at it.
+			</p>
+		</div>
+
+		<div class="show-grid show-grid--3" data-reveal>
+			<article class="show-panel">
+				<h3>Graceful shutdown</h3>
+				<p>
+					On power loss the UPS holds long enough for the hypervisor to stop guests cleanly, the storage to flush
+					its cache, and the services to close their connections.
+				</p>
+			</article>
+			<article class="show-panel">
+				<h3>Monitoring</h3>
+				<p>
+					Temperatures, SMART data, link state and intrusion alerts on one dashboard, with the thresholds that
+					actually page someone.
+				</p>
+			</article>
+			<article class="show-panel show-panel--accent">
+				<h3>Room for the next thing</h3>
+				<p>
+					Eight units are empty. That is deliberate: the next service, the next machine or the next idea goes in
+					the rack, not in somebody else's.
+				</p>
+			</article>
+		</div>
+	</section>
+</div>
+
+<script>
+	import '../../scripts/reveal';
+	import './infra-showcase';
+</script>

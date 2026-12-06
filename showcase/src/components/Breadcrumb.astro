@@ -1,0 +1,32 @@
+---
+import { url } from '../lib/urls';
+
+export interface Crumb {
+	label: string;
+	/** Path relative to the site base. Omit for the current page. */
+	path?: string;
+}
+
+interface Props {
+	items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb">
+	<ol class="breadcrumb page">
+		{
+			items.map((item, index) => (
+				<li>
+					{item.path ? (
+						<a href={url(item.path)}>{item.label}</a>
+					) : (
+						<span aria-current="page">{item.label}</span>
+					)}
+					{index === items.length - 1 && <span class="visually-hidden"> (current page)</span>}
+				</li>
+			))
+		}
+	</ol>
+</nav>

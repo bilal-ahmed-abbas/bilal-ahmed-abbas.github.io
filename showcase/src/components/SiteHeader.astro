@@ -1,0 +1,79 @@
+---
+import { url } from '../lib/urls';
+
+const items = [
+	{ label: 'Exhibits', path: 'exhibits/' },
+	{ label: 'Case studies', path: 'case-studies/' },
+	{ label: 'Skills', path: 'skills/' },
+	{ label: 'How it is built', path: 'colophon/' },
+];
+
+const current = Astro.url.pathname;
+const isCurrent = (path: string) => current === url(path) || current === url(path).replace(/\/$/, '');
+---
+
+<header class="site-header">
+	<div class="page site-header__inner">
+		<a class="site-brand" href={url('')}>
+			Bilal Ahmed Abbas <span>/ showcase</span>
+		</a>
+
+		<nav class="site-nav" aria-label="Primary">
+			<button
+				class="site-nav__toggle"
+				type="button"
+				data-nav-toggle
+				aria-expanded="false"
+				aria-controls="primary-nav"
+				aria-label="Open menu"
+			>
+				<span class="site-nav__toggle-bars" aria-hidden="true">
+					<span></span><span></span><span></span>
+				</span>
+				Menu
+			</button>
+			<ul class="site-nav__list" id="primary-nav" data-nav-list data-open="false">
+				{
+					items.map((item) => (
+						<li>
+							<a class="site-nav__link" href={url(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<script>
+	import '../scripts/nav';
+</script>
+
+<style is:global>
+	/* The nav list is hidden by CSS only when the toggle exists, so a visitor
+	   without JavaScript still gets a usable, wrapped list of links. */
+	@media (max-width: 47.99rem) {
+		.site-nav__list[data-open='false'] {
+			display: none;
+		}
+	}
+
+	@media (max-width: 47.99rem) {
+		html:not(.js) .site-nav__list {
+			display: flex;
+			position: static;
+			flex-direction: row;
+			flex-wrap: wrap;
+			padding: 0;
+			background: none;
+			border: 0;
+			box-shadow: none;
+		}
+
+		html:not(.js) .site-nav__toggle {
+			display: none;
+		}
+	}
+</style>

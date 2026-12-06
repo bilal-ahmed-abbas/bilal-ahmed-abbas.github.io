@@ -1,0 +1,81 @@
+name: Deploy
+
+# The site is published from the branch today. This workflow builds the
+# showcase inside it and assembles the whole site, so the showcase lives at
+# /showcase/ without the main site changing a single URL.
+#
+# One manual step is needed once: set Settings -> Pages -> Source to
+# "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: showcase/package-lock.json
+
+      - name: Install dependencies
+        working-directory: showcase
+        run: npm ci
+
+      - name: Type check
+        working-directory: showcase
+        run: npm run check
+
+      - name: Unit tests
+        working-directory: showcase
+        run: npm run test
+
+      - name: Build
+        working-directory: showcase
+        run: npm run build
+
+      - name: Check the output
+        working-directory: showcase
+        run: npm run check:base && npm run check:comments && npm run validate:html
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/showcase
+          cp -r assets images blog index.html robots.txt sitemap.xml _site/
+          cp -r showcase/dist/. _site/showcase/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artefact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

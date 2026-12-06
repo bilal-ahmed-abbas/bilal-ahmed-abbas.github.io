@@ -1,0 +1,137 @@
+---
+import './build.css';
+import budgets from '../../data/budgets.json';
+import pkg from '../../../package.json';
+import { url } from '../../lib/urls';
+
+const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
+---
+
+<div class="build" data-build data-report-url={url('build-report.json')}>
+	<div class="demo">
+		<h3 class="build__heading">What this build weighs</h3>
+		<p class="demo__status" data-report-status>
+			Loading the report from the build that produced this page. If it is missing, run <code>npm run build</code>.
+		</p>
+
+		<div class="table-scroll">
+			<table>
+				<caption>Every page, with the scripts and stylesheets it loads, measured after gzip.</caption>
+				<thead>
+					<tr>
+						<th scope="col">Page</th>
+						<th scope="col">HTML</th>
+						<th scope="col">Assets</th>
+						<th scope="col">Total</th>
+					</tr>
+				</thead>
+				<tbody data-report-rows>
+					<tr>
+						<td colspan="4">No report loaded yet.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h3 class="build__heading">Scripts and stylesheets</h3>
+		<div class="table-scroll">
+			<table>
+				<caption>Every bundled file, largest first.</caption>
+				<thead>
+					<tr>
+						<th scope="col">File</th>
+						<th scope="col">Raw</th>
+						<th scope="col">Gzipped</th>
+					</tr>
+				</thead>
+				<tbody data-report-chunks>
+					<tr>
+						<td colspan="3">No report loaded yet.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="build__columns">
+		<section class="card">
+			<h3>Budgets this build is held to</h3>
+			<dl class="build__budgets">
+				<div>
+					<dt>HTML per page, gzipped</dt>
+					<dd>{kb(budgets.htmlGzip)}</dd>
+				</div>
+				<div>
+					<dt>First-load JavaScript, gzipped</dt>
+					<dd>{kb(budgets.firstLoadJsGzip)}</dd>
+				</div>
+				<div>
+					<dt>Any lazily loaded chunk, gzipped</dt>
+					<dd>{kb(budgets.lazyChunkGzip)}</dd>
+				</div>
+				<div>
+					<dt>Largest contentful paint</dt>
+					<dd>{budgets.lcp} ms</dd>
+				</div>
+				<div>
+					<dt>Interaction to next paint</dt>
+					<dd>{budgets.inp} ms</dd>
+				</div>
+				<div>
+					<dt>Cumulative layout shift</dt>
+					<dd>{budgets.cls}</dd>
+				</div>
+			</dl>
+			<p class="card__body">
+				Lighthouse CI asserts the last three on every pull request. The byte budgets are checked by the build
+				report and by Lighthouse's resource summary.
+			</p>
+		</section>
+
+		<section class="card">
+			<h3>Checks that run on every push</h3>
+			<ul class="stack stack--tight card__body">
+				<li><code>astro check</code> for TypeScript and template errors.</li>
+				<li>Node's test runner over the network port and the URL helpers.</li>
+				<li><code>astro build</code>, then the base-path check on the output.</li>
+				<li><code>html-validate</code> over every generated page.</li>
+				<li>Lighthouse CI for performance, accessibility, best practices and SEO.</li>
+				<li>axe, through Lighthouse's accessibility assertions.</li>
+			</ul>
+		</section>
+
+		<section class="card">
+			<h3>What it is built with</h3>
+			<dl class="build__budgets">
+				<div>
+					<dt>Astro</dt>
+					<dd>{pkg.dependencies.astro.replace('^', '')}</dd>
+				</div>
+				<div>
+					<dt>Three.js</dt>
+					<dd>{pkg.dependencies.three.replace('^', '')}</dd>
+				</div>
+				<div>
+					<dt>TypeScript</dt>
+					<dd>{pkg.devDependencies.typescript.replace('^', '')}</dd>
+				</div>
+				<div>
+					<dt>UI framework</dt>
+					<dd>None</dd>
+				</div>
+				<div>
+					<dt>CSS</dt>
+					<dd>Hand-written, no framework</dd>
+				</div>
+				<div>
+					<dt>Third-party requests at runtime</dt>
+					<dd>None</dd>
+				</div>
+			</dl>
+		</section>
+	</div>
+</div>
+
+<script>
+	import './build-report';
+</script>

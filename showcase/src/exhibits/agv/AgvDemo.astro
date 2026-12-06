@@ -1,0 +1,142 @@
+---
+import './agv.css';
+import Blueprint from '../../components/Blueprint.astro';
+import { ACTIONS, TRAINING_INPUTS, TRAINING_TARGETS } from '../../lib/agv/network';
+---
+
+<div class="agv" data-agv>
+	<div class="demo">
+		<div class="demo__toolbar">
+			<button class="btn btn--primary" type="button" data-train>Train the network</button>
+			<button class="btn" type="button" data-reset>Reset weights</button>
+			<label class="agv__field">
+				<span>Seed</span>
+				<input type="number" data-seed value="42" min="1" max="99999" step="1" inputmode="numeric" />
+			</label>
+			<label class="agv__field">
+				<span>Update rule</span>
+				<select data-rule>
+					<option value="raw">As shipped: gradient in raw cm</option>
+					<option value="metres">Experiment: gradient in metres</option>
+				</select>
+			</label>
+		</div>
+
+		<p class="demo__status" data-status role="status" aria-live="polite">
+			Untrained network. Press train to run the firmware's learning loop in your browser.
+		</p>
+		<p class="agv__progress" data-progress>Loading the network.</p>
+
+		<div class="agv__grid">
+			<div class="agv__stage" data-stage>
+				<canvas
+					class="agv__canvas"
+					data-canvas
+					tabindex="0"
+					role="img"
+					aria-label="A 3D arena with a small four-wheeled vehicle. Drag or use the arrow keys to orbit the camera."
+				></canvas>
+				<div class="agv__fallback" data-fallback hidden>
+					<Blueprint compact />
+					<p>
+						The 3D view could not start on this device. Training, the reading probe and the pattern table below
+						all still work.
+					</p>
+				</div>
+				<div class="agv__hud">
+					<span class="chip chip--accent" data-hud-action>Action: none yet</span>
+					<span class="chip" data-hud-distance>Reading: none yet</span>
+					<span class="chip" data-hud-avoidance>Collision avoidance: off</span>
+				</div>
+			</div>
+
+			<div class="agv__panel">
+				<div class="agv__card">
+					<h3>The network</h3>
+					<svg data-net role="img" aria-label="Diagram of the network: two inputs, five hidden neurons and five outputs."></svg>
+					<p class="agv__legend">
+						Line weight and colour show each connection's strength and sign. The filled output is the winner.
+						Input B is drawn because the network has one, but the firmware never writes it.
+					</p>
+				</div>
+				<div class="agv__card">
+					<h3>Patterns correct out of 25</h3>
+					<svg data-chart role="img" aria-label="Chart of how many of the 25 training patterns the network classifies correctly as training progresses."></svg>
+				</div>
+			</div>
+		</div>
+
+		<div class="agv__controls">
+			<fieldset class="agv__group">
+				<legend>Drive</legend>
+				<div class="cluster">
+					<button class="btn" type="button" data-drive aria-pressed="false">Start driving</button>
+					<button class="btn" type="button" data-step>Step once</button>
+					<button class="btn btn--ghost" type="button" data-home>Reset vehicle</button>
+					<button class="btn btn--small" type="button" data-resume hidden>Resume from stop</button>
+				</div>
+				<label class="agv__switch">
+					<input type="checkbox" data-avoidance />
+					<span>Collision avoidance, as in the firmware: reverse and stop under 12 inches</span>
+				</label>
+				<p class="agv__hint">
+					Each tick is one decision: read the sensor, run the network, act. With collision avoidance off, as it
+					ships, the network will happily drive into a wall.
+				</p>
+			</fieldset>
+
+			<fieldset class="agv__group">
+				<legend>Probe a reading</legend>
+				<label class="agv__field agv__field--wide">
+					<span>Ultrasonic distance</span>
+					<input type="range" data-probe min="5" max="160" step="1" value="45" />
+				</label>
+				<p class="agv__probe" data-probe-out aria-live="polite">45 cm: waiting for the network</p>
+				<p class="agv__hint">
+					The firmware's bands, from the training data: forward up to 26 cm, stop at 29 cm, right from 32 cm,
+					back from 41 cm, left from 80 cm.
+				</p>
+			</fieldset>
+		</div>
+
+		<details class="agv__patterns">
+			<summary>The 25 training patterns</summary>
+			<div class="table-scroll">
+				<table>
+					<caption>
+						The committed training set. Column A is the reading the firmware actually feeds the network; column B
+						is the second sensor value the network never receives.
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">#</th>
+							<th scope="col">A (cm)</th>
+							<th scope="col">B (cm)</th>
+							<th scope="col">Target</th>
+							<th scope="col">Network says</th>
+							<th scope="col">Result</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							TRAINING_INPUTS.map((pattern, index) => (
+								<tr data-pattern data-correct="false">
+									<th scope="row">{index + 1}</th>
+									<td>{pattern[0]}</td>
+									<td>{pattern[1]}</td>
+									<td>{ACTIONS[TRAINING_TARGETS[index]]}</td>
+									<td data-out>not run yet</td>
+									<td data-mark>not run yet</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</details>
+	</div>
+</div>
+
+<script>
+	import './controller';
+</script>

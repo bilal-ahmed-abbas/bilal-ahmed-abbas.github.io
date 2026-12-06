@@ -1,0 +1,25 @@
+---
+import Chip from './Chip.astro';
+import { url } from '../lib/urls';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	study: CollectionEntry<'caseStudies'>;
+}
+
+const { study } = Astro.props;
+const { title, org, role, period, summary } = study.data;
+---
+
+<a class="card" href={url(`case-studies/${study.id}/`)}>
+	<div class="card__meta">
+		<span>{org}</span>
+		<span aria-hidden="true">·</span>
+		<span>{period}</span>
+	</div>
+	<h3 class="card__title">{title}</h3>
+	<p class="card__body">{summary}</p>
+	<div class="card__footer">
+		<span class="chip">{role}</span>
+	</div>
+</a>

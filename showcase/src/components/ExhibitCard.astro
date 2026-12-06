@@ -1,0 +1,22 @@
+---
+import Chip from './Chip.astro';
+import { url } from '../lib/urls';
+import type { ExhibitMeta } from '../data/exhibits';
+
+interface Props {
+	exhibit: ExhibitMeta;
+	/** Show the one-line claim instead of the longer summary. */
+	compact?: boolean;
+}
+
+const { exhibit, compact = false } = Astro.props;
+---
+
+<a class="card" href={url(`exhibits/${exhibit.slug}/`)}>
+	<span class="eyebrow">{exhibit.navLabel}</span>
+	<h3 class="card__title">{exhibit.title}</h3>
+	<p class="card__body">{compact ? exhibit.claim : exhibit.summary}</p>
+	<div class="card__footer cluster">
+		{exhibit.stack.slice(0, 3).map((item) => <Chip>{item}</Chip>)}
+	</div>
+</a>

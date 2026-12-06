@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CaseStudyCard from '../../components/CaseStudyCard.astro';
+import { getCollection } from 'astro:content';
+
+const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+	title="Case studies"
+	description="The engagements behind the exhibits: a council AI and website migration programme, a university CMS migration, a neural-network vehicle, and more."
+	path="case-studies/"
+>
+	<Breadcrumb items={[{ label: 'Home', path: '' }, { label: 'Case studies' }]} />
+
+	<section class="section page">
+		<div class="section__head">
+			<span class="eyebrow">Case studies</span>
+			<h1>Where the work came from</h1>
+			<p>
+				Written as narrative with the numbers that can be published. Client names and logos identify the work and
+				imply no endorsement.
+			</p>
+		</div>
+
+		{
+		}
+
+		<div class="grid grid--3">
+			{studies.map((study) => <CaseStudyCard study={study} />)}
+		</div>
+	</section>
+</BaseLayout>

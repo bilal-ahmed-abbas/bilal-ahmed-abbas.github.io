@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Chip from '../../components/Chip.astro';
+import Callout from '../../components/Callout.astro';
+import ExhibitCard from '../../components/ExhibitCard.astro';
+import { exhibitBySlug } from '../../data/exhibits';
+import { url } from '../../lib/urls';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+	const studies = await getCollection('caseStudies');
+	return studies.map((study) => ({ params: { slug: study.id }, props: { study } }));
+}
+
+const { study } = Astro.props;
+const { Content } = await render(study);
+const { title, org, role, period, summary, skills, exhibits, evidence, links } = study.data;
+const related = exhibits.map((slug) => exhibitBySlug(slug)).filter((exhibit) => exhibit !== undefined);
+---
+
+<BaseLayout title={`${title} — ${org}`} description={summary} path={`case-studies/${study.id}/`}>
+	<Breadcrumb
+		items={[{ label: 'Home', path: '' }, { label: 'Case studies', path: 'case-studies/' }, { label: title }]}
+/>
+
+	<article class="page study">
+		<header class="study__head">
+			<span class="eyebrow">{org}</span>
+			<h1>{title}</h1>
+			<p class="study__summary">{summary}</p>
+			<div class="cluster study__meta">
+				<Chip>{role}</Chip>
+				<Chip>{period}</Chip>
+			</div>
+			<ul class="cluster study__skills">
+				{skills.map((skill) => <li><Chip variant="accent">{skill}</Chip></li>)}
+			</ul>
+		</header>
+
+		{
+		}
+
+		{
+			evidence.length > 0 && (
+				<section aria-labelledby="evidence-heading" class="stack">
+					<h2 id="evidence-heading">At a glance</h2>
+					<div class="table-scroll">
+						<table>
+							<caption class="visually-hidden">Key facts about this work</caption>
+							<thead>
+								<tr>
+									<th scope="col">Item</th>
+									<th scope="col">Detail</th>
+									<th scope="col">Status</th>
+								</tr>
+							</thead>
+							<tbody>
+								{evidence.map((item) => (
+									<tr>
+										<th scope="row">{item.label}</th>
+										<td>
+											{item.value}
+											{item.source && <span class="study__source">Source: {item.source}</span>}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				</section>
+			)
+		}
+
+		<div class="prose study__body">
+			<Content />
+		</div>
+
+		{
+			links.length > 0 && (
+				<section aria-labelledby="links-heading" class="stack">
+					<h2 id="links-heading">Links</h2>
+					<ul class="cluster study__links">
+						{links.map((link) => (
+							<li>
+								<a class="btn btn--small" href={link.href} target="_blank" rel="noopener noreferrer">
+									{link.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		{
+			related.length > 0 && (
+				<section aria-labelledby="related-heading" class="stack">
+					<h2 id="related-heading">Exhibits that demonstrate the same techniques</h2>
+					<div class="grid grid--2">
+						{related.map((exhibit) => <ExhibitCard exhibit={exhibit} compact />)}
+					</div>
+				</section>
+			)
+		}
+
+		<nav class="cluster" aria-label="Case study navigation">
+			<a class="btn btn--ghost" href={url('case-studies/')}>All case studies</a>
+			<a class="btn btn--ghost" href={url('skills/')}>Skills matrix</a>
+		</nav>
+	</article>
+</BaseLayout>
+
+<style>
+	.study {
+		display: grid;
+		gap: var(--space-6);
+		padding-block: var(--space-7);
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.study__head {
+		display: grid;
+		gap: var(--space-3);
+		padding-bottom: var(--space-5);
+		border-bottom: 1px solid var(--line);
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.study__summary {
+		max-width: var(--measure);
+		color: var(--text);
+		font-size: var(--step-1);
+	}
+
+	.study__skills,
+	.study__links {
+		padding: 0;
+		list-style: none;
+	}
+
+	.study__source {
+		display: block;
+		margin-top: var(--space-1);
+		color: var(--muted);
+		font-size: var(--step--2);
+	}
+
+
+
+	.study h2 {
+		font-size: var(--step-2);
+	}
+
+	.study__body {
+		max-width: var(--measure);
+	}
+</style>

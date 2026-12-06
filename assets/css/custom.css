@@ -836,3 +836,246 @@ a:hover {
 	}
 
 }
+
+/* ==========================================================================
+   9. Showcase band
+   --------------------------------------------------------------------------
+   The entrance to the showcase: a lit band with three cards that link into
+   it. The aurora behind the page and the drift of the cards match the
+   showcase's own visual language, so the two sites feel like one.
+   ========================================================================== */
+
+/* Aurora ------------------------------------------------------------------ */
+
+.aurora {
+	position: fixed;
+	inset: -30%;
+	z-index: -1;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.aurora span {
+	position: absolute;
+	display: block;
+	border-radius: 50%;
+}
+
+.aurora span:nth-child(1) {
+	width: 70vmax;
+	height: 70vmax;
+	left: -12%;
+	top: -18%;
+	background: radial-gradient(circle, rgba(110, 168, 255, 0.24), rgba(110, 168, 255, 0) 66%);
+}
+
+.aurora span:nth-child(2) {
+	width: 58vmax;
+	height: 58vmax;
+	right: -14%;
+	top: 4%;
+	background: radial-gradient(circle, rgba(90, 209, 160, 0.14), rgba(90, 209, 160, 0) 68%);
+}
+
+.aurora span:nth-child(3) {
+	width: 64vmax;
+	height: 64vmax;
+	left: 16%;
+	bottom: -30%;
+	background: radial-gradient(circle, rgba(167, 139, 250, 0.14), rgba(167, 139, 250, 0) 68%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.aurora span:nth-child(1) {
+		animation: aurora-drift 44s ease-in-out infinite alternate;
+	}
+
+	.aurora span:nth-child(2) {
+		animation: aurora-drift 58s ease-in-out infinite alternate-reverse;
+	}
+
+	.aurora span:nth-child(3) {
+		animation: aurora-drift 70s ease-in-out infinite alternate;
+	}
+}
+
+@keyframes aurora-drift {
+	to {
+		transform: translate3d(9vw, 6vh, 0) scale(1.16);
+	}
+}
+
+/* The band ---------------------------------------------------------------- */
+
+.showcase-band {
+	position: relative;
+	overflow: hidden;
+	padding: 2.5rem 2rem;
+	border: 1px solid var(--border);
+	border-radius: 18px;
+	background:
+		linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 42%, rgba(255, 255, 255, 0) 72%),
+		var(--panel);
+	box-shadow: var(--shadow);
+}
+
+/* A hairline of light along the top edge of the band. */
+.showcase-band::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(140deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 36%, rgba(110, 168, 255, 0.28) 80%, rgba(255, 255, 255, 0.05));
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	mask-composite: exclude;
+	pointer-events: none;
+}
+
+.showcase-band__glow {
+	position: absolute;
+	inset: -40% -20% auto -20%;
+	height: 70%;
+	background: radial-gradient(60% 60% at 30% 0%, rgba(110, 168, 255, 0.16), rgba(110, 168, 255, 0) 70%);
+	pointer-events: none;
+}
+
+.showcase-band__head {
+	position: relative;
+	max-width: 44rem;
+	margin-bottom: 2rem;
+	text-align: left;
+}
+
+.showcase-band__kicker {
+	display: inline-block;
+	margin-bottom: 0.75rem;
+	color: var(--accent);
+	font-family: system-ui, monospace;
+	font-size: 0.8rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.showcase-band__head h2 {
+	font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+	letter-spacing: -0.03em;
+	background: linear-gradient(118deg, #ffffff 12%, #cfe3ff 48%, #6ea8ff 96%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.showcase-band__head p {
+	margin: 1rem 0 1.5rem;
+	color: var(--muted);
+	font-size: 1rem;
+	line-height: 1.7;
+}
+
+/* The cards ---------------------------------------------------------------- */
+
+.showcase-band__grid {
+	position: relative;
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 900px) {
+	.showcase-band__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.showcase-card {
+	display: flex;
+	min-width: 0;
+}
+
+.showcase-card a {
+	display: block;
+	flex: 1 1 auto;
+	padding: 1.4rem;
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	background: linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 45%, rgba(255, 255, 255, 0) 75%), var(--panel-2);
+	color: var(--text);
+	text-decoration: none;
+	transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+	transition: transform 500ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.showcase-card a:hover,
+.showcase-card a:focus-visible {
+	border-color: rgba(110, 168, 255, 0.45);
+	box-shadow: 0 20px 46px rgba(2, 6, 15, 0.55), 0 0 0 1px rgba(110, 168, 255, 0.16);
+}
+
+.showcase-card__kicker {
+	color: var(--accent);
+	font-family: system-ui, monospace;
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.showcase-card h3 {
+	margin: 0.5rem 0 0.6rem;
+	font-size: 1.15rem;
+	line-height: 1.25;
+}
+
+.showcase-card p {
+	margin: 0 0 1rem;
+	color: var(--muted);
+	font-size: 0.9rem;
+	line-height: 1.6;
+}
+
+.showcase-card__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.showcase-card__tags span {
+	padding: 0.15rem 0.55rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--glass);
+	color: var(--muted);
+	font-family: system-ui, monospace;
+	font-size: 0.68rem;
+	letter-spacing: 0.04em;
+}
+
+/* The cards arrive as the band does. Without scripting they are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+	.js .showcase-band:not(.is-visible) .showcase-card {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+
+	.js .showcase-card {
+		transition: opacity 700ms ease, transform 700ms ease;
+	}
+
+	.js .showcase-band.is-visible .showcase-card {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.js .showcase-card:nth-child(2) {
+		transition-delay: 90ms;
+	}
+
+	.js .showcase-card:nth-child(3) {
+		transition-delay: 180ms;
+	}
+}

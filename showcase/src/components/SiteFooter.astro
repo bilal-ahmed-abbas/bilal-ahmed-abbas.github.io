@@ -1,0 +1,50 @@
+---
+import { url } from '../lib/urls';
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="page">
+		<div class="site-footer__grid">
+			<div class="stack stack--tight">
+				<h2>About this showcase</h2>
+				<p>
+					Working demonstrations of the things I build with: 3D on the web, animation, semantic HTML, modern CSS,
+					JavaScript without a framework, and a static pipeline that keeps the result fast.
+				</p>
+				<p>
+					No cookies, no analytics and no third-party requests. The only thing that loads is the page and its own
+					assets.
+				</p>
+			</div>
+
+			<div class="stack stack--tight">
+				<h2>Explore</h2>
+				<ul>
+					<li><a href={url('exhibits/')}>Exhibits</a></li>
+					<li><a href={url('case-studies/')}>Case studies</a></li>
+					<li><a href={url('skills/')}>Skills matrix</a></li>
+					<li><a href={url('colophon/')}>Colophon</a></li>
+				</ul>
+			</div>
+
+			<div class="stack stack--tight">
+				<h2>Elsewhere</h2>
+				<ul>
+					<li><a href={SITE.mainSite}>Main site</a></li>
+					<li><a href={SITE.repo} rel="noopener noreferrer" target="_blank">This repository</a></li>
+					<li><a href={SITE.github} rel="noopener noreferrer" target="_blank">GitHub</a></li>
+					<li><a href={SITE.linkedIn} rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+					<li><a href={`mailto:${SITE.email}`}>Email</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<p class="site-footer__note">
+			&copy; {year} Bilal Ahmed Abbas. Employer and client names and logos belong to the organisations concerned and
+			are used here to identify the work, not to imply endorsement.
+		</p>
+	</div>
+</footer>

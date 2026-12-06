@@ -1,0 +1,293 @@
+---
+import '../../styles/exhibit-site.css';
+import './ai-theme.css';
+import ExhibitChrome from '../../components/ExhibitChrome.astro';
+import { CARD_SPEC, CONSOLE_STEPS, GPUS, MODEL_ROSTER, MODELS_TRAINED, PLATFORM, TIMELINE, WORKFLOW } from './data';
+import GpuCard from '../../components/GpuCard.astro';
+---
+
+<div class="exhibit-site exhibit-site--ai" id="top">
+	<ExhibitChrome
+		brand="AI"
+		tagline="Models I run and train"
+		items={[
+			{ label: 'Console', href: '#console' },
+			{ label: 'Hardware', href: '#hardware' },
+			{ label: 'What I run', href: '#run' },
+			{ label: 'What I train', href: '#train' },
+			{ label: 'Experience', href: '#experience' },
+		]}
+	/>
+
+	<section class="show-hero">
+		<div class="show-hero__grid">
+			<div>
+				<span class="show-section__kicker">Machine learning, in production</span>
+				<h1>Models I run, <em>models I train</em>, and the rules around both.</h1>
+				<p class="show-hero__lead">
+					A quantised instruct model and an embedding model served on hardware I own, a small classifier routing
+					council content, and a neural network written from scratch for a final-year project that drove a car.
+					Scroll, and the console will ask.
+				</p>
+				<div class="show-hero__actions">
+					<a class="btn btn--primary" href="#console">Start the session</a>
+					<a class="btn" href="#run">The models</a>
+				</div>
+				<ul class="show-hero__facts">
+					<li><strong>32 GB</strong> of VRAM across two cards</li>
+					<li><strong>96 GB</strong> of system memory</li>
+					<li><strong>0</strong> prompts leaving the building</li>
+					<li><strong>100%</strong> local inference</li>
+				</ul>
+				<p class="show-scroll-cue">Scroll</p>
+			</div>
+
+			<figure class="show-figure" data-reveal>
+				<div class="console console--preview">
+					<div class="console__bar">
+						<span class="console__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+						<span class="console__title">bilal@lab: ~/models</span>
+					</div>
+					<div class="console__screen console__screen--preview">
+						<p class="console__line console__line--prompt">▸ which models do you actually run?</p>
+						<p class="console__line">locally, on hardware I own, with llama.cpp:</p>
+						<p class="console__line">  · one instruct model, quantised to 4-bit</p>
+						<p class="console__line">  · one embedding model, for clustering content</p>
+						<p class="console__line">  · one small classifier, for routing types</p>
+						<p class="console__line console__line--dim">▸ waiting for your question…</p>
+					</div>
+				</div>
+				<figcaption class="show-figure__caption">
+					The live version is below. It asks its questions as you scroll, and answers on the same screen.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="ai__workbench" id="console">
+		<div class="ai__steps">
+			{
+				CONSOLE_STEPS.map((step) => (
+					<article
+						class="ai__step"
+						data-console-step
+						data-prompt={step.prompt}
+						data-answer={step.answer}
+					>
+						<span class="ai__step-index">{step.id}</span>
+						<h2>{step.title}</h2>
+						<p>{step.summary}</p>
+						<button class="ai__step-ask" type="button" data-ask>Ask this again</button>
+					</article>
+				))
+			}
+		</div>
+
+		<aside class="ai__console-column">
+			<div class="console">
+				<div class="console__bar">
+					<span class="console__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+					<span class="console__title">bilal@lab: ~</span>
+					<button class="console__skip" type="button" data-console-skip>Skip typing</button>
+				</div>
+				<div class="console__screen" data-console-screen role="log" aria-live="polite" aria-label="Terminal transcript">
+					<p class="console__line console__line--dim">session ready. scroll for questions, or press one above.</p>
+				</div>
+				<div class="console__input">
+					<span class="console__caret" aria-hidden="true">▸</span>
+					<span data-console-input></span>
+					<span class="console__block" aria-hidden="true"></span>
+				</div>
+			</div>
+		</aside>
+	</section>
+
+	<section class="show-section" id="hardware">
+		<div class="show-section__head" data-reveal>
+			<span class="show-section__kicker">00 — The hardware</span>
+			<h2>The card the models run on.</h2>
+			<p class="show-section__lead">
+				An RTX 5070 Ti, in detail: a two-slot reference cooler with two axial fans, a lit edge along the top,
+				and 16 GB of memory behind it. Everything else on this page runs on this card and its twin.
+			</p>
+		</div>
+
+		<div class="hardware" data-hardware>
+			<div class="hardware__stage">
+				<GpuCard label="An NVIDIA GeForce RTX 5070 Ti graphics card: a dark angular shroud with GEFORCE RTX lettering, two turning axial fans, a metal bracket with display outputs, a lit edge along the top and gold PCIe contacts under the board." />
+				<p class="hardware__caption">
+					The fans turn, the edge light breathes, and a highlight crosses the shroud. Move the pointer across it
+					and the card tilts.
+				</p>
+			</div>
+
+			<div class="hardware__panel">
+				<div class="hardware__card">
+					<h3>NVIDIA GeForce RTX 5070 Ti</h3>
+					<p class="hardware__note">
+						The card that does most of the work, and the one that stays warm. Its twin is an RTX 5060 Ti, and
+						the two of them are what give the machine 32 GB of VRAM.
+					</p>
+					<dl class="hardware__facts">
+						{
+							CARD_SPEC.map((item) => (
+								<div>
+									<dt>{item.label}</dt>
+									<dd>{item.value}</dd>
+								</div>
+							))
+						}
+					</dl>
+				</div>
+
+				<div class="hardware__card">
+					<h3>Combined VRAM</h3>
+					<div class="hardware__vram" role="img" aria-label="16 GB on the 5070 Ti and 16 GB on the 5060 Ti, 32 GB combined">
+						<div class="hardware__vram-bar">
+							{
+								GPUS.map((gpu, index) => (
+									<span
+										style={`width: ${100 / GPUS.length}%; --segment: ${index === 0 ? '#a78bfa' : '#22d3ee'}`}
+									/>
+								))
+							}
+						</div>
+					</div>
+					<p class="hardware__vram-caption">
+						16 GB + 16 GB = <strong>32 GB</strong> a model can split across both cards.
+					</p>
+				</div>
+
+				<div class="hardware__card">
+					<h3>The rest of the machine</h3>
+					<dl class="hardware__facts" data-platform></dl>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="show-section" id="run">
+		<div class="show-section__head" data-reveal>
+			<span class="show-section__kicker">01 — What I run</span>
+			<h2>Five models at once, or one big one.</h2>
+			<p class="show-section__lead">
+				Thirty-two gigabytes of VRAM across two cards and ninety-six of system memory is not one model. It is a
+				small set of them, each on the card that suits it, with the processor holding everything else.
+			</p>
+		</div>
+
+		<div class="roster" data-reveal>
+			<div class="roster__row roster__row--head">
+				<span>Model</span><span>Parameters</span><span>Quantisation</span><span>Memory</span><span>Runs on</span><span>Job</span>
+			</div>
+			{
+				MODEL_ROSTER.map((model) => (
+					<div class="roster__row">
+						<span class="roster__name">{model.name}</span>
+						<span class="roster__mono">{model.params}</span>
+						<span class="roster__mono">{model.quant}</span>
+						<span class="roster__mono">{model.memory}</span>
+						<span class="roster__mono">{model.runs}</span>
+						<span class="roster__job">{model.role}</span>
+					</div>
+				))
+			}
+			<p class="roster__note">
+				Parameter counts are indicative of a configuration rather than a named model. What matters is the
+				arithmetic: sixteen gigabytes on a card holds a thirteen-billion parameter model at four bits with room to
+				spare, and both cards pooled hold thirty-two.
+			</p>
+		</div>
+
+		<div class="show-grid show-grid--2" data-reveal>
+			{
+				WORKFLOW.map((step) => (
+					<article class="show-panel">
+						<h3>{step.step}</h3>
+						<p>{step.detail}</p>
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="show-section" id="train">
+		<div class="show-section__head" data-reveal>
+			<span class="show-section__kicker">02 — What I train</span>
+			<h2>Training is a habit, not a black box.</h2>
+			<p class="show-section__lead">
+				A network written from scratch, models adapted to a specific job, and the training data kept in version
+				control where it can be read and checked.
+			</p>
+		</div>
+
+		<div class="ai__table" data-reveal>
+			<div class="ai__row ai__row--head">
+				<span>Model</span><span>Shape</span><span>Data</span><span>Trained</span><span>Result</span>
+			</div>
+			{
+				MODELS_TRAINED.map((model) => (
+					<div class="ai__row">
+						<span class="ai__row-strong">{model.name}</span>
+						<span class="ai__row-mono">{model.shape}</span>
+						<span>{model.data}</span>
+						<span>{model.trained}</span>
+						<span class="ai__row-mono">{model.result}</span>
+						<p class="ai__row-note">{model.note}</p>
+					</div>
+				))
+			}
+		</div>
+
+		<div class="show-grid show-grid--2" data-reveal>
+			<article class="show-panel">
+				<h3>The rules around a model</h3>
+				<ul class="show-list">
+					<li>A confidence threshold decides what the model may decide on its own</li>
+					<li>Everything below the threshold goes to a person, and the trail is kept</li>
+					<li>Nothing is retired, published or sent without either confidence or a human</li>
+					<li>Training data lives next to the code, in a file you can read</li>
+					<li>Every model has a defined failure mode before it has a defined use</li>
+				</ul>
+			</article>
+			<article class="show-panel show-panel--accent">
+				<h3>What a demo would hide</h3>
+				<p>
+					A network that reaches 24 of 25 is not the same as a system that works. The interesting part is what
+					happens on the twenty-fifth: the threshold moves, a queue forms, and someone has to decide.
+				</p>
+			</article>
+		</div>
+	</section>
+
+	<section class="show-section" id="experience">
+		<div class="show-section__head" data-reveal>
+			<span class="show-section__kicker">03 — Experience</span>
+			<h2>Where the practice came from.</h2>
+			<p class="show-section__lead">
+				A degree project with a neural network in it, two certificates, and a job that needed AI to work on
+				something as ordinary as a council website.
+			</p>
+		</div>
+
+		<ol class="ai__timeline" data-reveal>
+			{
+				TIMELINE.map((entry) => (
+					<li class="ai__timeline-item">
+						<span class="ai__timeline-period">{entry.period}</span>
+						<div>
+							<h3>{entry.title}</h3>
+							<p>{entry.detail}</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+</div>
+
+<script>
+	import '../../scripts/reveal';
+	import './ai-console';
+	import './ai-hardware';
+</script>

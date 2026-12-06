@@ -1,0 +1,365 @@
+/* ==========================================================================
+   Visual layer: depth, light and motion.
+   Applied on top of the base design system, and switched off under
+   prefers-reduced-motion.
+   ========================================================================== */
+
+/* Aurora ------------------------------------------------------------------ */
+
+.aurora {
+	position: fixed;
+	inset: -30%;
+	z-index: -1;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.aurora span {
+	position: absolute;
+	display: block;
+	border-radius: 50%;
+}
+
+.aurora span:nth-child(1) {
+	width: 70vmax;
+	height: 70vmax;
+	left: -12%;
+	top: -18%;
+	background: radial-gradient(circle, rgba(110, 168, 255, 0.26), rgba(110, 168, 255, 0) 66%);
+}
+
+.aurora span:nth-child(2) {
+	width: 58vmax;
+	height: 58vmax;
+	right: -14%;
+	top: 6%;
+	background: radial-gradient(circle, rgba(90, 209, 160, 0.16), rgba(90, 209, 160, 0) 68%);
+}
+
+.aurora span:nth-child(3) {
+	width: 64vmax;
+	height: 64vmax;
+	left: 18%;
+	bottom: -28%;
+	background: radial-gradient(circle, rgba(181, 140, 255, 0.16), rgba(181, 140, 255, 0) 68%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.aurora span:nth-child(1) {
+		animation: aurora-drift 42s ease-in-out infinite alternate;
+	}
+
+	.aurora span:nth-child(2) {
+		animation: aurora-drift 54s ease-in-out infinite alternate-reverse;
+	}
+
+	.aurora span:nth-child(3) {
+		animation: aurora-drift 66s ease-in-out infinite alternate;
+	}
+}
+
+@keyframes aurora-drift {
+	to {
+		transform: translate3d(10vw, 6vh, 0) scale(1.18);
+	}
+}
+
+/* Cross-document view transitions ----------------------------------------- */
+
+/*
+ * Where the browser supports it, navigating between pages cross-fades the
+ * whole document. No JavaScript, and nothing changes where it is unsupported.
+ */
+
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-old(root) {
+	animation: 180ms var(--ease) both page-out;
+}
+
+::view-transition-new(root) {
+	animation: 320ms var(--ease) both page-in;
+}
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+		transform: scale(0.985);
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: scale(1.01);
+	}
+}
+
+/* Film grain -------------------------------------------------------------- */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 3;
+	pointer-events: none;
+	opacity: 0.035;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Glass ------------------------------------------------------------------- */
+
+.glass {
+	background: color-mix(in srgb, var(--surface) 68%, transparent);
+	backdrop-filter: blur(22px) saturate(170%);
+	-webkit-backdrop-filter: blur(22px) saturate(170%);
+}
+
+/* Gradient hairlines ------------------------------------------------------ */
+
+.card,
+.demo {
+	position: relative;
+}
+
+.card {
+	background:
+		linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 42%, rgba(255, 255, 255, 0) 72%),
+		var(--surface);
+}
+
+.card::before,
+.demo::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(
+		150deg,
+		rgba(255, 255, 255, 0.2),
+		rgba(255, 255, 255, 0) 34%,
+		rgba(110, 168, 255, 0.24) 78%,
+		rgba(255, 255, 255, 0.04)
+	);
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	mask-composite: exclude;
+	pointer-events: none;
+}
+
+/* Typography -------------------------------------------------------------- */
+
+.text-gradient {
+	background: linear-gradient(118deg, #ffffff 12%, #cfe3ff 48%, #6ea8ff 94%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.hero h1,
+.exhibit__head h1,
+.page-header h1 {
+	max-width: 22ch;
+}
+
+.hero h1 {
+	background: linear-gradient(118deg, #ffffff 10%, #d6e7ff 46%, #6ea8ff 96%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.eyebrow::before {
+	content: '';
+	display: inline-block;
+	width: 0.4rem;
+	height: 0.4rem;
+	margin-right: 0.55rem;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 12px var(--accent);
+	vertical-align: middle;
+}
+
+/* Buttons ----------------------------------------------------------------- */
+
+.btn {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.btn::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(100deg, transparent 32%, rgba(255, 255, 255, 0.16) 48%, transparent 64%);
+	transform: translateX(-130%);
+	transition: transform 700ms var(--ease);
+	pointer-events: none;
+}
+
+.btn:hover::after {
+	transform: translateX(130%);
+}
+
+.btn--primary {
+	box-shadow:
+		0 8px 24px rgba(59, 130, 246, 0.24),
+		inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Cards ------------------------------------------------------------------- */
+
+a.card:hover {
+	box-shadow:
+		0 26px 60px rgba(2, 6, 15, 0.62),
+		0 0 0 1px rgba(110, 168, 255, 0.22);
+}
+
+.card__title {
+	background: linear-gradient(100deg, #ffffff 20%, #c9dcff 90%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Range inputs ------------------------------------------------------------ */
+
+input[type='range'] {
+	-webkit-appearance: none;
+	appearance: none;
+	height: 1.75rem;
+	background: transparent;
+	cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+	height: 4px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--accent), rgba(110, 168, 255, 0.22));
+}
+
+input[type='range']::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 1.05rem;
+	height: 1.05rem;
+	margin-top: -0.48rem;
+	border: 0;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow:
+		0 2px 10px rgba(0, 0, 0, 0.55),
+		0 0 0 4px rgba(110, 168, 255, 0.16);
+	transition: box-shadow 160ms var(--ease);
+}
+
+input[type='range']:hover::-webkit-slider-thumb,
+input[type='range']:focus-visible::-webkit-slider-thumb {
+	box-shadow:
+		0 2px 12px rgba(0, 0, 0, 0.6),
+		0 0 0 7px rgba(110, 168, 255, 0.22);
+}
+
+input[type='range']::-moz-range-track {
+	height: 4px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--accent), rgba(110, 168, 255, 0.22));
+}
+
+input[type='range']::-moz-range-thumb {
+	width: 1.05rem;
+	height: 1.05rem;
+	border: 0;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Tables ------------------------------------------------------------------ */
+
+tbody tr {
+	transition: background-color 160ms var(--ease);
+}
+
+tbody tr:hover {
+	background: rgba(110, 168, 255, 0.05);
+}
+
+/* Reveal ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+	.demo,
+	.card,
+	.stat-row {
+		animation: reveal-up 720ms var(--ease) both;
+	}
+
+	.grid > :nth-child(2),
+	.enfield__grid > :nth-child(2),
+	.infra__grid > :nth-child(2),
+	.lsbu__grid > :nth-child(2) {
+		animation-delay: 70ms;
+	}
+
+	.grid > :nth-child(3),
+	.enfield__grid > :nth-child(3),
+	.infra__grid > :nth-child(3),
+	.lsbu__grid > :nth-child(3) {
+		animation-delay: 140ms;
+	}
+
+	.grid > :nth-child(4),
+	.enfield__grid > :nth-child(4),
+	.infra__grid > :nth-child(4) {
+		animation-delay: 210ms;
+	}
+}
+
+@keyframes reveal-up {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Scrollbars -------------------------------------------------------------- */
+
+* {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(110, 168, 255, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	border: 3px solid transparent;
+	border-radius: 999px;
+	background: rgba(110, 168, 255, 0.3);
+	background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(110, 168, 255, 0.55);
+	background-clip: content-box;
+}

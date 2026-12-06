@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/urls';
+---
+
+<BaseLayout
+	title="Page not found"
+	description="The page you were looking for is not here."
+	path="404/"
+	noindex
+>
+	<section class="section page page--narrow">
+		<span class="eyebrow">404</span>
+		<h1>That page is not here</h1>
+		<p style="margin-top: var(--space-4); color: var(--muted);">
+			The link may be out of date, or the page may have moved. Everything on this site is reachable from the pages
+			below.
+		</p>
+		<div class="cluster" style="margin-top: var(--space-5);">
+			<a class="btn btn--primary" href={url('')}>Home</a>
+			<a class="btn" href={url('exhibits/')}>Exhibits</a>
+			<a class="btn" href={url('case-studies/')}>Case studies</a>
+			<a class="btn btn--ghost" href={url('skills/')}>Skills matrix</a>
+		</div>
+	</section>
+</BaseLayout>

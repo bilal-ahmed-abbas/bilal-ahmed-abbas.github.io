@@ -1,0 +1,291 @@
+/* Page shell: header, navigation, main, footer. */
+
+.page {
+	width: min(100% - 2 * var(--space-5), var(--page));
+	margin-inline: auto;
+}
+
+.page--narrow {
+	width: min(100% - 2 * var(--space-5), 46rem);
+}
+
+.section {
+	padding-block: var(--space-8);
+}
+
+.section--tight {
+	padding-block: var(--space-7);
+}
+
+.section__head {
+	max-width: var(--measure);
+	margin-bottom: var(--space-6);
+}
+
+.section__head p {
+	margin-top: var(--space-3);
+	color: var(--muted);
+	font-size: var(--step-1);
+}
+
+.eyebrow {
+	display: block;
+	margin-bottom: var(--space-2);
+	color: var(--accent);
+	font-family: var(--font-mono);
+	font-size: var(--step--2);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+/* header ------------------------------------------------------------------ */
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: color-mix(in srgb, var(--bg) 88%, transparent);
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-4);
+	min-height: var(--header-height);
+}
+
+.site-brand {
+	min-width: 0;
+	color: var(--text);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	text-decoration: none;
+}
+
+.site-brand span {
+	color: var(--accent);
+}
+
+/* On a very narrow screen the suffix is the first thing to go. */
+@media (max-width: 26rem) {
+	.site-brand span {
+		display: none;
+	}
+}
+
+.site-nav {
+	margin-left: auto;
+}
+
+.site-nav__list {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+	list-style: none;
+	padding: 0;
+}
+
+.site-nav__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tap);
+	padding-inline: var(--space-3);
+	border-radius: var(--radius);
+	color: var(--muted);
+	font-size: var(--step--1);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.site-nav__link:hover {
+	background: var(--surface);
+	color: var(--text);
+}
+
+.site-nav__link[aria-current='page'] {
+	background: var(--surface-2);
+	color: var(--text);
+}
+
+.site-nav__toggle {
+	display: none;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: var(--tap);
+	padding-inline: var(--space-3);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	color: var(--text);
+	font-size: var(--step--1);
+}
+
+.site-nav__toggle-bars {
+	display: grid;
+	gap: 3px;
+	width: 16px;
+}
+
+.site-nav__toggle-bars span {
+	display: block;
+	height: 2px;
+	border-radius: 2px;
+	background: var(--accent);
+	transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease);
+}
+
+@media (max-width: 47.99rem) {
+	.site-nav__toggle {
+		display: inline-flex;
+	}
+
+	.site-nav__list {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		display: none;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding: var(--space-2) var(--space-5) var(--space-4);
+		background: var(--bg);
+		border-bottom: 1px solid var(--line);
+		box-shadow: var(--shadow);
+	}
+
+	.site-nav__list[data-open='true'] {
+		display: flex;
+	}
+
+	.site-nav__link {
+		border-bottom: 1px solid var(--line);
+		border-radius: 0;
+	}
+
+	.site-nav__list li:last-child .site-nav__link {
+		border-bottom: 0;
+	}
+
+	.site-nav__toggle[aria-expanded='true'] .site-nav__toggle-bars span:nth-child(1) {
+		transform: translateY(5px) rotate(45deg);
+	}
+
+	.site-nav__toggle[aria-expanded='true'] .site-nav__toggle-bars span:nth-child(2) {
+		opacity: 0;
+	}
+
+	.site-nav__toggle[aria-expanded='true'] .site-nav__toggle-bars span:nth-child(3) {
+		transform: translateY(-5px) rotate(-45deg);
+	}
+}
+
+/* main and footer --------------------------------------------------------- */
+
+main {
+	min-height: 60vh;
+}
+
+.site-footer {
+	margin-top: var(--space-8);
+	padding-block: var(--space-7);
+	border-top: 1px solid var(--line);
+	background: var(--bg-2);
+	color: var(--muted);
+	font-size: var(--step--1);
+}
+
+.site-footer__grid {
+	display: grid;
+	gap: var(--space-6);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 52rem) {
+	.site-footer__grid {
+		grid-template-columns: 2fr 1fr 1fr;
+	}
+}
+
+.site-footer h2 {
+	font-size: var(--step-0);
+	color: var(--text);
+}
+
+.site-footer ul {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: var(--space-1);
+}
+
+.site-footer__note {
+	margin-top: var(--space-6);
+	padding-top: var(--space-4);
+	border-top: 1px solid var(--line);
+}
+
+/* generic grids ----------------------------------------------------------- */
+
+.grid {
+	display: grid;
+	gap: var(--space-5);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/*
+ * Grid items default to a minimum width of their content, so one wide table or
+ * one long unbreakable token pushes the whole track past the viewport. Allowing
+ * items to shrink below their content size keeps the page from scrolling
+ * sideways; the containers that need to scroll do it themselves.
+ */
+:where(
+		.grid,
+		.stack,
+		.hero,
+		.study,
+		.study__head,
+		.exhibit__notes,
+		.agv__grid,
+		.agv__panel,
+		.agv__controls,
+		.enfield__grid,
+		.lsbu__grid,
+		.build__columns,
+		.skill-list
+	)
+	> * {
+	min-width: 0;
+}
+
+@media (min-width: 44rem) {
+	.grid--2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+	.grid--3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.stack {
+	display: grid;
+	gap: var(--space-4);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.stack--tight {
+	gap: var(--space-2);
+}
+
+.cluster {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-3);
+}

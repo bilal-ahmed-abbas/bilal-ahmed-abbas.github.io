@@ -1,0 +1,8 @@
+{
+	"firstLoadJsGzip": 61440,
+	"lazyChunkGzip": 184320,
+	"htmlGzip": 40960,
+	"lcp": 1500,
+	"inp": 100,
+	"cls": 0.02
+}

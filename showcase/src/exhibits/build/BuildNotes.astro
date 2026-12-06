@@ -1,0 +1,89 @@
+---
+import Callout from '../../components/Callout.astro';
+import { sourceUrl } from '../../data/site';
+---
+
+<h2>Why static, and why a framework</h2>
+
+<p>
+	This site is a set of demonstrations, not an application. Most of it is HTML and CSS, and the parts that are not
+	should only cost anything when a visitor actually uses them. Astro fits that shape: it renders to static files and
+	ships no JavaScript unless a component asks for it.
+</p>
+
+<p>
+	The alternative was hand-written HTML, like the main site. That is genuinely simpler to host, and it is the right
+	call at that size. It stops being the right call once there are six interactive exhibits, a content collection with
+	a validated schema, and checks that have to run on every change.
+</p>
+
+<h2>What the pipeline guarantees</h2>
+
+<ul>
+	<li>
+		<strong>Types.</strong> <code>astro check</code> type-checks the templates, the network port, the scene and the
+		UI scripts. A wrong property name fails the build.
+	</li>
+	<li>
+		<strong>Behaviour.</strong> Node's test runner covers the network port: architecture, seeding, tie-breaking,
+		and the accuracy plateau that the exhibit claims.
+	</li>
+	<li>
+		<strong>Paths.</strong> Every internal URL is built from the site base, and the output is scanned for anything
+		that bypassed it. A stray <code>/assets/…</code> path fails the build instead of 404ing in production.
+	</li>
+	<li>
+		<strong>Markup.</strong> <code>html-validate</code> checks every generated page for structural problems.
+	</li>
+	<li>
+		<strong>Speed and accessibility.</strong> Lighthouse CI runs against the built site and fails on a regression
+		in performance, accessibility, best practices or SEO.
+	</li>
+</ul>
+
+<h2>What it does not guarantee</h2>
+
+<p>
+	Lighthouse is a lab tool. It measures a simulated phone on a simulated network, which is useful for catching
+	regressions and useless for knowing what a real visitor experienced. Interaction to next paint is a field metric
+	and does not appear in a lab run at all, so total blocking time stands in for it here.
+</p>
+
+<p>
+	Automated accessibility checks catch roughly a third of real problems. They will tell you a button has no
+	accessible name. They will not tell you the keyboard order makes no sense. That is why the exhibits are built
+	with keyboard paths and reduced-motion behaviour from the start rather than checked afterwards.
+</p>
+
+<Fragment slot="aside">
+	<div class="stack">
+		<div class="card">
+			<h3>Commands</h3>
+			<ul class="stack stack--tight card__body">
+				<li><code>npm run dev</code> for local development</li>
+				<li><code>npm run verify</code> for the full local gate</li>
+				<li><code>npm run build</code> to build and write the report</li>
+				<li><code>npm run lhci</code> for Lighthouse against a preview server</li>
+			</ul>
+		</div>
+
+		<div class="card">
+			<h3>Where things live</h3>
+			<ul class="stack stack--tight card__body">
+				<li><a href={sourceUrl('astro.config.mjs')} rel="noopener noreferrer" target="_blank">Astro configuration</a></li>
+				<li><a href={sourceUrl('lighthouserc.json')} rel="noopener noreferrer" target="_blank">Lighthouse budgets</a></li>
+				<li><a href={sourceUrl('scripts/report.mjs')} rel="noopener noreferrer" target="_blank">The build report script</a></li>
+				<li><a href={sourceUrl('scripts/check-base-url.mjs')} rel="noopener noreferrer" target="_blank">The base-path check</a></li>
+				<li><a href={sourceUrl('.github/workflows/ci.yml')} rel="noopener noreferrer" target="_blank">Continuous integration</a></li>
+				<li><a href={sourceUrl('.github/workflows/deploy.yml')} rel="noopener noreferrer" target="_blank">Deployment</a></li>
+			</ul>
+		</div>
+
+		<Callout variant="ok" title="No third parties">
+			<p>
+				No fonts, analytics, CDNs or embeds. Every request a visitor makes is for a file in this repository, which
+				is the same posture the main site takes for GDPR.
+			</p>
+		</Callout>
+	</div>
+</Fragment>

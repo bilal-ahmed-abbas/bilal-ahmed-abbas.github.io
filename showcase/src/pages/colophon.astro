@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import NotesLayout from '../layouts/NotesLayout.astro';
+import Chip from '../components/Chip.astro';
+import BuildDemo from '../exhibits/build/BuildDemo.astro';
+import BuildNotes from '../exhibits/build/BuildNotes.astro';
+import { sourceUrl } from '../data/site';
+---
+
+<BaseLayout
+	title="How this site is built"
+	description="What this showcase is built with, what it weighs, and the checks that fail the build when it regresses."
+	path="colophon/"
+>
+	<Breadcrumb items={[{ label: 'Home', path: '' }, { label: 'How it is built' }]} />
+
+	<header class="exhibit__head page">
+		<span class="eyebrow">Colophon</span>
+		<h1>The pipeline is part of the work</h1>
+		<p class="exhibit__claim">
+			Performance budgets, accessibility checks and type checks run on every push, so quality is a build artefact
+			rather than a promise. The sizes below are measured from the build that produced this page.
+		</p>
+		<div class="cluster exhibit__meta">
+			<Chip>Astro</Chip>
+			<Chip>TypeScript</Chip>
+			<Chip>Lighthouse CI</Chip>
+			<Chip>axe</Chip>
+			<Chip>GitHub Actions</Chip>
+			<a class="btn btn--small btn--ghost" href={sourceUrl('src/exhibits/build/')} target="_blank" rel="noopener noreferrer">
+				Source
+			</a>
+		</div>
+	</header>
+
+	<div class="page">
+		<section class="exhibit__demo" aria-label="Build report and budgets">
+			<BuildDemo />
+		</section>
+		<NotesLayout>
+			<BuildNotes />
+		</NotesLayout>
+	</div>
+</BaseLayout>

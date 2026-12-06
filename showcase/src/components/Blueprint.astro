@@ -1,0 +1,100 @@
+---
+interface Props {
+	/** Hide the caption text under the drawing. */
+	compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<figure class="blueprint-figure">
+	<svg viewBox="0 0 320 240" role="img" aria-labelledby="blueprint-title blueprint-desc" class="blueprint">
+		<title id="blueprint-title">Blueprint of the automated guided vehicle</title>
+		<desc id="blueprint-desc">
+			A top-down line drawing of a four-wheeled vehicle with an ultrasonic sensor at the front, a GPS mast and a
+			compass module, drawn as an engineering blueprint.
+		</desc>
+		<g class="blueprint__grid" aria-hidden="true">
+			<path d="M0 40H320M0 80H320M0 120H320M0 160H320M0 200H320M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240M240 0V240M280 0V240" />
+		</g>
+		<g class="blueprint__body" aria-hidden="true">
+			<rect x="96" y="56" width="128" height="128" rx="10" />
+			<rect x="82" y="70" width="14" height="40" rx="4" />
+			<rect x="82" y="130" width="14" height="40" rx="4" />
+			<rect x="224" y="70" width="14" height="40" rx="4" />
+			<rect x="224" y="130" width="14" height="40" rx="4" />
+			<rect x="150" y="66" width="20" height="12" rx="3" />
+			<circle cx="160" cy="120" r="16" />
+			<circle cx="160" cy="120" r="5" />
+			<rect x="116" y="150" width="40" height="22" rx="3" />
+			<path class="blueprint__arc" d="M128 46a40 40 0 0 1 64 0" />
+			<path class="blueprint__dim" d="M60 200H260M60 194V206M260 194V206" />
+		</g>
+		<g class="blueprint__labels" aria-hidden="true">
+			<text x="160" y="34" text-anchor="middle">ULTRASONIC</text>
+			<text x="160" y="124" text-anchor="middle">GPS</text>
+			<text x="160" y="222" text-anchor="middle">CHASSIS 4WD</text>
+		</g>
+	</svg>
+	{
+		!compact && (
+			<figcaption>
+				<slot />
+			</figcaption>
+		)
+	}
+</figure>
+
+<style>
+	.blueprint-figure {
+		margin: 0;
+	}
+
+	.blueprint {
+		width: 100%;
+		height: auto;
+	}
+
+	.blueprint__grid path {
+		fill: none;
+		stroke: var(--line);
+		stroke-width: 1;
+	}
+
+	.blueprint__body rect,
+	.blueprint__body circle,
+	.blueprint__body path {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 1.75;
+		stroke-linejoin: round;
+	}
+
+	.blueprint__arc {
+		stroke-dasharray: 4 4;
+	}
+
+	.blueprint__dim {
+		stroke: var(--muted) !important;
+		stroke-width: 1 !important;
+	}
+
+	.blueprint__labels text {
+		fill: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: 0.14em;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.blueprint__arc {
+			animation: blueprint-sweep 6s linear infinite;
+		}
+
+		@keyframes blueprint-sweep {
+			to {
+				stroke-dashoffset: -48;
+			}
+		}
+	}
+</style>

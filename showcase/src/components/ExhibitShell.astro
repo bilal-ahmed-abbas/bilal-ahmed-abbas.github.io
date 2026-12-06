@@ -1,0 +1,68 @@
+---
+import Breadcrumb from './Breadcrumb.astro';
+import Chip from './Chip.astro';
+import SignalGraphic, { type GraphicVariant } from './SignalGraphic.astro';
+import { url } from '../lib/urls';
+import { sourceUrl } from '../data/site';
+import type { ExhibitMeta } from '../data/exhibits';
+
+interface Props {
+	exhibit: ExhibitMeta;
+}
+
+const { exhibit } = Astro.props;
+
+const variants: Record<string, GraphicVariant> = {
+	agv: 'agv',
+	enfield: 'enfield',
+	lsbu: 'lsbu',
+	infra: 'infra',
+};
+
+const variant = variants[exhibit.slug] ?? 'infra';
+---
+
+<Breadcrumb
+	items={[
+		{ label: 'Home', path: '' },
+		{ label: 'Exhibits', path: 'exhibits/' },
+		{ label: exhibit.navLabel },
+	]}
+/>
+
+<header class="exhibit__head page">
+	<div class="exhibit__head-text">
+		<span class="eyebrow">Exhibit</span>
+		<h1>{exhibit.title}</h1>
+		<p class="exhibit__claim">{exhibit.claim}</p>
+		<div class="cluster exhibit__meta">
+			{exhibit.stack.map((item) => <Chip>{item}</Chip>)}
+			<a class="btn btn--small btn--ghost" href={sourceUrl(exhibit.source)} target="_blank" rel="noopener noreferrer">
+				Source for this exhibit
+			</a>
+		</div>
+	</div>
+	<div class="exhibit__head-graphic">
+		<SignalGraphic variant={variant} label={`Animated diagram for the ${exhibit.title} exhibit`} />
+	</div>
+</header>
+
+<div class="page">
+	<section class="exhibit__demo" aria-label="Interactive demonstration">
+		<slot name="demo" />
+	</section>
+
+	<div class="exhibit__notes">
+		<div class="prose">
+			<slot />
+		</div>
+		<aside class="stack" aria-label="Supporting detail">
+			<slot name="aside" />
+		</aside>
+	</div>
+
+	<nav class="cluster" aria-label="Exhibit navigation" style="padding-bottom: var(--space-7);">
+		<a class="btn btn--ghost" href={url('exhibits/')}>All exhibits</a>
+		<a class="btn btn--ghost" href={url('skills/')}>Skills matrix</a>
+	</nav>
+</div>

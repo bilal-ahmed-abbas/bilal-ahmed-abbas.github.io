@@ -1,0 +1,63 @@
+/* Private cloud: a datacentre. Graphite black, electric cyan, monospace
+   labels, and a rack that is lit like a machine room. */
+
+.exhibit-site--infra {
+	--bg: #05070a;
+	--bg-2: #080c12;
+	--panel: #0b1119;
+	--panel-2: #101823;
+	--line: rgba(120, 190, 220, 0.16);
+	--line-strong: rgba(120, 190, 220, 0.32);
+	--text: #e6f4fb;
+	--muted: #8ba6b6;
+	--accent: #38e0ff;
+	--accent-2: #6ef2a8;
+	--accent-ink: #02141a;
+}
+
+.exhibit-site--infra .show-section:nth-child(even) {
+	background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+}
+
+.exhibit-site--infra .show-hero h1 {
+	font-family: var(--font-mono);
+	font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.exhibit-site--infra .show-hero h1 em {
+	font-style: normal;
+	color: var(--accent);
+}
+
+.exhibit-site--infra .show-section__kicker,
+.exhibit-site--infra .show-hero__facts strong {
+	font-family: var(--font-mono);
+}
+
+.exhibit-site--infra .show-section__kicker {
+	color: var(--accent-2);
+}
+
+.exhibit-site--infra .show-figure {
+	background:
+		radial-gradient(110% 90% at 50% 0%, rgba(56, 224, 255, 0.1), transparent 60%),
+		var(--bg-2);
+}
+
+.exhibit-site--infra .btn--primary {
+	background: var(--accent);
+	color: var(--accent-ink);
+	box-shadow: 0 8px 26px rgba(56, 224, 255, 0.2);
+}
+
+.exhibit-site--infra .btn--primary:hover {
+	background: var(--accent-2);
+	color: var(--accent-ink);
+}
+
+.exhibit-site--infra .show-panel--accent {
+	border-color: rgba(56, 224, 255, 0.4);
+	background: rgba(56, 224, 255, 0.06);
+}

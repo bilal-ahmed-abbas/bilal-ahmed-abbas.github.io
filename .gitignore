@@ -1,0 +1,11 @@
+# Build output and dependencies for the showcase, which lives in showcase/.
+showcase/node_modules
+showcase/dist/
+showcase/.astro/
+
+# The assembled site, which is what the deploy workflow publishes.
+_site/
+
+# Editor and OS noise
+.DS_Store
+*.log

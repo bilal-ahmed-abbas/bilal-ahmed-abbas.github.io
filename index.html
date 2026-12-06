@@ -9,11 +9,22 @@
 		<meta name="author" content="Bilal Ahmed Abbas" />
 		<meta name="theme-color" content="#061324" />
 		<meta name="google-site-verification" content="WV2R5iLmpaWeFyuN5ptsKOeWM1AZ0q7DnAiMQwZCNfI" />
+		<script>
+			// Marks that scripting is available, so the reveal animation can be
+			// treated as an enhancement rather than a requirement.
+			document.documentElement.classList.add('js');
+		</script>
+		<link rel="icon" href="favicon.svg" type="image/svg+xml" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/custom.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 	</head>
 	<body class="is-preload is-dark">
+
+		<!-- A slow field of light behind the page. -->
+		<div class="aurora" aria-hidden="true">
+			<span></span><span></span><span></span>
+		</div>
 
 		<a class="skip-link" href="#main">Skip to content</a>
 
@@ -32,6 +43,7 @@
 							<li><a href="#work">Work</a></li>
 							<li><a href="#second">Education</a></li>
 							<li><a href="#recommend">Recommendations</a></li>
+							<li><a href="showcase/" class="nav-external">Showcase</a></li>
 							<li><a href="blog/" class="nav-external">Blog</a></li>
 						</ul>
 					</nav>
@@ -54,6 +66,65 @@
 									</header>
 									<p>An IET accredited computer engineer, full stack developer (LAMP and MEVN) and digital professional looking to grow within the industry and work with inspiring projects and people. Experienced with SCRUM and Agile methodologies.</p>
 								</div>
+							</div>
+						</section>
+
+					<!-- Showcase -->
+						<section id="showcase" class="main special">
+							<div class="showcase-band">
+								<div class="showcase-band__glow" aria-hidden="true"></div>
+								<header class="showcase-band__head">
+									<span class="showcase-band__kicker">Interactive showcase</span>
+									<h2>Three working exhibits, not a list of technologies.</h2>
+									<p>
+										A neural network from my final-year project driving the vehicle it was written for,
+										the graphics card the models run on, and a private cloud rendered as the rack it
+										actually lives in. All of it running, all of it keyboard operable.
+									</p>
+									<a class="button primary" href="showcase/">Open the showcase</a>
+								</header>
+
+								<ul class="showcase-band__grid">
+									<li class="showcase-card">
+										<a href="showcase/exhibits/agv/">
+											<span class="showcase-card__kicker">AGV</span>
+											<h3>The AGV, rebuilt in WebGL</h3>
+											<p>
+												A real neural network, ported line for line and trained live in your browser,
+												drive a 3D model of the vehicle it was written for.
+											</p>
+											<span class="showcase-card__tags">
+												<span>Three.js</span><span>WebGL</span><span>Training</span>
+											</span>
+										</a>
+									</li>
+									<li class="showcase-card">
+										<a href="showcase/exhibits/ai/">
+											<span class="showcase-card__kicker">AI</span>
+											<h3>Models I run, and models I train</h3>
+											<p>
+												The card the models run on, drawn in detail, and a console that asks its own
+												questions and answers them as you scroll.
+											</p>
+											<span class="showcase-card__tags">
+												<span>llama.cpp</span><span>Quantisation</span><span>Console UI</span>
+											</span>
+										</a>
+									</li>
+									<li class="showcase-card">
+										<a href="showcase/exhibits/infra/">
+											<span class="showcase-card__kicker">Private cloud</span>
+											<h3>A 20U rack, rendered</h3>
+											<p>
+												Networking at the top, compute and storage below it, empty rails in the middle
+												and the UPS at the bottom.
+											</p>
+											<span class="showcase-card__tags">
+												<span>Proxmox</span><span>OPNsense</span><span>VLANs</span>
+											</span>
+										</a>
+									</li>
+								</ul>
 							</div>
 						</section>
 
@@ -240,6 +311,7 @@
 		<script src="assets/js/util.js"></script>
 		<script src="assets/js/main.js"></script>
 		<script src="assets/js/nav.js"></script>
+		<script src="assets/js/showcase.js"></script>
 
 	</body>
 </html>

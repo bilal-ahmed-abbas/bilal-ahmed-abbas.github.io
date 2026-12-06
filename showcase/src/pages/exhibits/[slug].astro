@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExhibitShell from '../../components/ExhibitShell.astro';
+import { exhibits, type ExhibitMeta } from '../../data/exhibits';
+
+import AgvDemo from '../../exhibits/agv/AgvDemo.astro';
+import AgvNotes from '../../exhibits/agv/AgvNotes.astro';
+import InfraShowcase from '../../exhibits/infra/InfraShowcase.astro';
+import AiShowcase from '../../exhibits/ai/AiShowcase.astro';
+
+export function getStaticPaths() {
+	return exhibits.map((exhibit) => ({ params: { slug: exhibit.slug }, props: { exhibit } }));
+}
+
+interface Props {
+	exhibit: ExhibitMeta;
+}
+
+const { exhibit } = Astro.props;
+---
+
+{
+	exhibit.slug === 'agv' ? (
+		<BaseLayout title={exhibit.title} description={exhibit.summary} path={`exhibits/${exhibit.slug}/`}>
+			<ExhibitShell exhibit={exhibit}>
+				<AgvDemo slot="demo" />
+				<AgvNotes />
+			</ExhibitShell>
+		</BaseLayout>
+	) : (
+		<BaseLayout
+			title={exhibit.title}
+			description={exhibit.summary}
+			path={`exhibits/${exhibit.slug}/`}
+			siteHeader={false}
+		>
+			{exhibit.slug === 'infra' && <InfraShowcase />}
+			{exhibit.slug === 'ai' && <AiShowcase />}
+		</BaseLayout>
+	)
+}

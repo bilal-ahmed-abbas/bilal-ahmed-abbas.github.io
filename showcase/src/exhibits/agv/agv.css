@@ -1,0 +1,238 @@
+/* AGV exhibit: stage, panel, controls and the pattern table. */
+
+.agv__field {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	max-width: 100%;
+	color: var(--muted);
+	font-size: var(--step--1);
+}
+
+.agv__field--wide {
+	display: grid;
+	gap: var(--space-2);
+	width: 100%;
+}
+
+.agv__field input[type='number'],
+.agv__field select {
+	min-height: 2.25rem;
+	max-width: 100%;
+	padding: var(--space-1) var(--space-2);
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius);
+	background: var(--surface);
+	color: var(--text);
+	font-size: var(--step--1);
+}
+
+.agv__field input[type='number'] {
+	width: 6rem;
+}
+
+/* On a narrow screen the label and its control stack instead of overflowing. */
+@media (max-width: 30rem) {
+	.demo__toolbar .agv__field {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		width: 100%;
+	}
+
+	.demo__toolbar .agv__field input[type='number'],
+	.demo__toolbar .agv__field select {
+		width: 100%;
+	}
+}
+
+.agv__field input[type='range'] {
+	width: 100%;
+	accent-color: var(--accent);
+	min-height: var(--tap);
+}
+
+.agv__progress {
+	margin-top: var(--space-2);
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: var(--step--2);
+	font-variant-numeric: tabular-nums;
+}
+
+.agv__grid {
+	display: grid;
+	gap: var(--space-4);
+	margin-top: var(--space-4);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 68rem) {
+	.agv__grid {
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+.agv__stage {
+	position: relative;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--bg);
+	overflow: hidden;
+}
+
+.agv__canvas {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	/* Horizontal drags orbit; vertical drags still scroll the page. */
+	touch-action: pan-y;
+	cursor: grab;
+}
+
+.agv__canvas:active {
+	cursor: grabbing;
+}
+
+.agv__canvas:focus-visible {
+	outline-offset: -3px;
+}
+
+.agv__fallback {
+	display: grid;
+	gap: var(--space-4);
+	padding: var(--space-5);
+	color: var(--muted);
+	font-size: var(--step--1);
+}
+
+.agv__fallback[hidden] {
+	display: none;
+}
+
+.agv__hud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	padding: var(--space-3);
+	border-top: 1px solid var(--line);
+	background: var(--surface);
+}
+
+.agv__panel {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.agv__card {
+	padding: var(--space-4);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+}
+
+.agv__card h3 {
+	margin-bottom: var(--space-3);
+	font-size: var(--step-0);
+}
+
+.agv__card svg {
+	width: 100%;
+	height: auto;
+}
+
+.agv__legend,
+.agv__hint {
+	margin-top: var(--space-3);
+	color: var(--muted);
+	font-size: var(--step--2);
+}
+
+.agv__controls {
+	display: grid;
+	gap: var(--space-4);
+	margin-top: var(--space-4);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 60rem) {
+	.agv__controls {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.agv__group {
+	display: grid;
+	gap: var(--space-3);
+	align-content: start;
+	padding: var(--space-4);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+}
+
+.agv__group legend {
+	padding-inline: var(--space-2);
+	color: var(--text);
+	font-weight: 650;
+}
+
+.agv__switch {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-3);
+	min-height: var(--tap);
+	padding-block: var(--space-2);
+	color: var(--muted);
+	font-size: var(--step--1);
+	cursor: pointer;
+}
+
+.agv__switch input {
+	width: 1.15rem;
+	height: 1.15rem;
+	margin-top: 0.2rem;
+	accent-color: var(--accent);
+	flex: none;
+}
+
+.agv__probe {
+	color: var(--text);
+	font-family: var(--font-mono);
+	font-size: var(--step--1);
+}
+
+.agv__patterns {
+	margin-top: var(--space-5);
+}
+
+.agv__patterns summary {
+	min-height: var(--tap);
+	padding-block: var(--space-3);
+	color: var(--text);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.agv__patterns caption {
+	padding: var(--space-3);
+	color: var(--muted);
+	font-size: var(--step--2);
+	text-align: left;
+}
+
+.agv__patterns td,
+.agv__patterns th {
+	font-variant-numeric: tabular-nums;
+}
+
+.agv__patterns tr[data-correct='true'] [data-mark] {
+	color: var(--ok);
+}
+
+.agv__patterns tr[data-correct='false'] [data-mark] {
+	color: var(--danger);
+}
+
+.agv__patterns [data-out] {
+	color: var(--text);
+}

@@ -1,0 +1,14 @@
+---
+interface Props {
+	title?: string;
+	variant?: 'default' | 'ok' | 'warn';
+}
+
+const { title, variant = 'default' } = Astro.props;
+const classes = ['callout', variant !== 'default' && `callout--${variant}`].filter(Boolean).join(' ');
+---
+
+<div class={classes}>
+	{title && <p class="callout__title">{title}</p>}
+	<slot />
+</div>

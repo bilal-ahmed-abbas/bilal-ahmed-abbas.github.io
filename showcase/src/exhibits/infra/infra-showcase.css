@@ -1,0 +1,147 @@
+/* Private cloud page: the rack stage, the inventory list and the VLAN
+   diagram. */
+
+.rack-stage {
+	position: relative;
+}
+
+.rack-stage__canvas {
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	background: radial-gradient(120% 90% at 50% 10%, rgba(56, 224, 255, 0.08), transparent 60%), #05070a;
+	touch-action: pan-y;
+	cursor: grab;
+}
+
+.rack-stage__canvas:active {
+	cursor: grabbing;
+}
+
+.rack-stage__canvas:focus-visible {
+	outline-offset: -3px;
+}
+
+.rack-stage__views {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	padding: var(--space-3);
+	border-top: 1px solid var(--line);
+	background: var(--bg-2);
+}
+
+.rack-stage__views .btn[aria-pressed='true'] {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.inventory {
+	display: grid;
+	gap: var(--space-1);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.inventory__row {
+	display: grid;
+	grid-template-columns: 4.5rem minmax(0, 1fr) 6rem 4.5rem;
+	align-items: center;
+	gap: var(--space-3);
+	width: 100%;
+	min-height: var(--tap);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+	color: var(--muted);
+	font-size: var(--step--1);
+	text-align: left;
+	transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.inventory__row:hover {
+	border-color: var(--line-strong);
+	color: var(--text);
+}
+
+.inventory__row[aria-pressed='true'] {
+	border-color: var(--accent);
+	background: rgba(56, 224, 255, 0.08);
+	color: var(--text);
+}
+
+.inventory__units,
+.inventory__power {
+	color: var(--accent-2);
+	font-family: var(--font-mono);
+	font-size: var(--step--2);
+	font-variant-numeric: tabular-nums;
+}
+
+.inventory__name {
+	color: var(--text);
+	font-weight: 600;
+}
+
+.inventory__kind {
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: var(--step--2);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.bays {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--space-2);
+	margin-block: var(--space-3) var(--space-4);
+}
+
+.bay {
+	aspect-ratio: 3 / 4;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--bg-2) 70%, transparent);
+}
+
+.bay--used {
+	border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+	background: color-mix(in srgb, var(--accent) 22%, transparent);
+	box-shadow: inset 0 0 12px rgba(56, 224, 255, 0.25);
+}
+
+.vlan-zone {
+	fill: color-mix(in srgb, var(--zone, var(--accent)) 14%, transparent);
+	stroke: color-mix(in srgb, var(--zone, var(--accent)) 55%, transparent);
+	stroke-width: 1.5;
+}
+
+.vlan-firewall {
+	fill: color-mix(in srgb, var(--accent) 18%, transparent);
+	stroke: var(--accent);
+	stroke-width: 1.5;
+}
+
+.vlan-links path {
+	fill: none;
+	stroke: var(--accent);
+	stroke-width: 1.75;
+	opacity: 0.65;
+	stroke-linecap: round;
+}
+
+.vlan-label {
+	fill: var(--text);
+	font-family: var(--font-mono);
+	font-size: 13px;
+	letter-spacing: 0.05em;
+}
+
+.vlan-sub {
+	fill: var(--muted);
+	font-family: var(--font-mono);
+	font-size: 11px;
+	letter-spacing: 0.08em;
+}

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ExhibitCard from '../../components/ExhibitCard.astro';
+import { exhibits } from '../../data/exhibits';
+---
+
+<BaseLayout
+	title="Exhibits"
+	description="Six working demonstrations: WebGL and 3D, animation, native HTML, modern CSS, framework-free JavaScript, and the build pipeline."
+	path="exhibits/"
+>
+	<Breadcrumb items={[{ label: 'Home', path: '' }, { label: 'Exhibits' }]} />
+
+	<section class="section page">
+		<div class="section__head">
+			<span class="eyebrow">Exhibits</span>
+			<h1>Three working demonstrations</h1>
+			<p>
+				Each exhibit states what it proves, lets you use the thing itself, explains how it works, and links to the
+				source. Two are rendered in 3D, one is a console that asks you questions. All of them work on a phone, all
+				of them are keyboard operable, and all of them respect reduced-motion settings.
+			</p>
+		</div>
+
+		<div class="grid grid--3">
+			{exhibits.map((exhibit) => <ExhibitCard exhibit={exhibit} />)}
+		</div>
+	</section>
+</BaseLayout>

@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Callout from '../components/Callout.astro';
+import Chip from '../components/Chip.astro';
+import { LENSES, skillGroups } from '../data/skills';
+import { url } from '../lib/urls';
+
+const skillCount = skillGroups.reduce((total, group) => total + group.skills.length, 0);
+---
+
+<BaseLayout
+	title="Skills matrix"
+	description="Every skill mapped to the exhibit or case study that demonstrates it, filterable by the kind of role being hired for."
+	path="skills/"
+>
+	<Breadcrumb items={[{ label: 'Home', path: '' }, { label: 'Skills matrix' }]} />
+
+	<section class="section page">
+		<div class="section__head">
+			<span class="eyebrow">Skills matrix</span>
+			<h1>What I can do, and where the evidence is</h1>
+			<p>
+				{skillCount} skills across {skillGroups.length} areas. Every row links to something on this site that
+				demonstrates it, rather than to a claim.
+			</p>
+		</div>
+
+		<div class="lens" role="group" aria-label="Filter by role">
+			{
+				LENSES.map((lens, index) => (
+					<button
+						class="btn btn--small"
+						type="button"
+						data-lens={lens.id}
+						aria-pressed={index === 0 ? 'true' : 'false'}
+					>
+						{lens.label}
+					</button>
+				))
+			}
+		</div>
+		<p class="lens__status" data-lens-status aria-live="polite">
+			Showing all {skillGroups.length} areas.
+		</p>
+
+		<div class="stack" data-skill-groups>
+			{
+				skillGroups.map((group) => (
+					<section class="skill-group" data-lenses={group.lenses.join(',')} aria-labelledby={`group-${group.id}`}>
+						<header class="skill-group__head">
+							<h2 id={`group-${group.id}`}>{group.title}</h2>
+							<p>{group.summary}</p>
+						</header>
+						<ul class="skill-list">
+							{group.skills.map((skill) => (
+								<li class="skill">
+									<h3>{skill.name}</h3>
+									<p>{skill.detail}</p>
+									<ul class="skill__evidence">
+										{skill.evidence.map((item) => (
+											<li>
+												<a href={url(item.path)}>
+													<Chip variant={item.kind === 'exhibit' ? 'accent' : 'default'}>
+														{item.kind === 'exhibit' ? 'Exhibit' : 'Case study'}
+													</Chip>
+													<span>{item.label}</span>
+												</a>
+											</li>
+										))}
+									</ul>
+								</li>
+							))}
+						</ul>
+					</section>
+				))
+			}
+		</div>
+
+		<div style="margin-top: var(--space-7);">
+			<Callout title="How to read this">
+				<p>
+					Every row points at a page on this site that demonstrates the skill, so nothing here is a claim without
+					evidence behind it.
+				</p>
+			</Callout>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.lens {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+
+	.lens__status {
+		margin-block: var(--space-3) var(--space-6);
+		color: var(--muted);
+		font-size: var(--step--1);
+	}
+
+	.skill-group {
+		display: grid;
+		gap: var(--space-4);
+		padding: var(--space-5);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+	}
+
+	.skill-group[hidden] {
+		display: none;
+	}
+
+	.skill-group__head p {
+		max-width: var(--measure);
+		margin-top: var(--space-2);
+		color: var(--muted);
+	}
+
+	.skill-group h2 {
+		font-size: var(--step-2);
+	}
+
+	.skill-list {
+		display: grid;
+		gap: var(--space-4);
+		padding: 0;
+		list-style: none;
+	}
+
+	@media (min-width: 60rem) {
+		.skill-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.skill {
+		display: grid;
+		gap: var(--space-2);
+		padding-top: var(--space-4);
+		border-top: 1px solid var(--line);
+	}
+
+	.skill h3 {
+		font-size: var(--step-0);
+	}
+
+	.skill p {
+		color: var(--muted);
+		font-size: var(--step--1);
+	}
+
+	.skill__evidence {
+		display: grid;
+		gap: var(--space-2);
+		padding: 0;
+		list-style: none;
+	}
+
+	.skill__evidence a {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--text);
+		font-size: var(--step--1);
+		text-decoration: none;
+	}
+
+	.skill__evidence a:hover span:last-child {
+		text-decoration: underline;
+	}
+</style>
+
+<script>
+	import '../scripts/skills-filter';
+</script>

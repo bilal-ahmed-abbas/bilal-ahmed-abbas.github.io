@@ -1,0 +1,64 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/visual.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { absolute, url } from '../lib/urls';
+import { SITE } from '../data/site';
+
+interface Props {
+	title: string;
+	description: string;
+	/** Path relative to the site base, e.g. `exhibits/agv/`. */
+	path?: string;
+	noindex?: boolean;
+	/**
+	 * Set to false on the exhibit pages that carry their own navigation, so
+	 * each one reads as its own site rather than a page of this one.
+	 */
+	siteHeader?: boolean;
+}
+
+const { title, description, path = '', noindex = false, siteHeader = true } = Astro.props;
+const canonical = absolute(path, Astro.site);
+const fullTitle = title.includes('Bilal') ? title : `${title} — ${SITE.name}`;
+---
+
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<link rel="canonical" href={canonical} />
+		<meta name="theme-color" content="#050d1a" />
+		<meta name="author" content="Bilal Ahmed Abbas" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+		<script is:inline>
+			// Progressive enhancement flag: styles that hide content until
+			// JavaScript runs are scoped to `html.js`.
+			document.documentElement.classList.add('js');
+		</script>
+	</head>
+	<body>
+		<div class="aurora" aria-hidden="true">
+			<span></span><span></span><span></span>
+		</div>
+		<a class="skip-link" href="#main">Skip to content</a>
+		{siteHeader && <SiteHeader />}
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+		<SiteFooter />
+	</body>
+</html>

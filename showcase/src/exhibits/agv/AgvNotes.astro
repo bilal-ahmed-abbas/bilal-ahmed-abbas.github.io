@@ -1,0 +1,121 @@
+---
+import Chip from '../../components/Chip.astro';
+import Callout from '../../components/Callout.astro';
+import { sourceUrl, SITE } from '../../data/site';
+---
+
+<h2>How it works</h2>
+
+<p>
+	The network is a line-for-line port of the Arduino firmware from my final-year project. Same constants, same
+	update order, same scaling quirks, and the same 25 training patterns. Nothing is tidied up, because the point is
+	to run the real thing rather than a nicer version of it.
+</p>
+
+<ul>
+	<li>
+		<strong>Training runs in a Web Worker.</strong> Twenty thousand epochs is a lot of arithmetic for a phone, so
+		it happens off the main thread and the page stays responsive. If a worker cannot be created, training falls
+		back to short slices on the main thread.
+	</li>
+	<li>
+		<strong>The 3D scene is procedural.</strong> The vehicle, the arena and the obstacles are built from boxes and
+		cylinders in code. There are no textures and no model files, so the whole scene is a few kilobytes of geometry.
+	</li>
+	<li>
+		<strong>Three.js is a separate chunk.</strong> It is imported dynamically, so it is only fetched when this
+		exhibit starts, and never on the other pages.
+	</li>
+	<li>
+		<strong>The diagram is SVG.</strong> The network and the accuracy chart are built once and updated by
+		attribute, so a training run never rebuilds the DOM.
+	</li>
+</ul>
+
+<h2>What the code shows</h2>
+
+<p>
+	Reading the original firmware closely turned up three things, all of which you can see here. The full write-up is
+	in the <a href="/showcase/case-studies/agv/">AGV case study</a>.
+</p>
+
+<ul>
+	<li>
+		<strong>The network was bigger than the problem.</strong> It has two inputs; the firmware only ever writes the
+		first. Input B's weights train to large values and can never change an output.
+	</li>
+	<li>
+		<strong>Training stops at 24 of 25.</strong> The miss is always the 29 cm reading that should mean stop. That
+		band is 3 cm wide, and the input weights saturate because the weight update uses raw centimetres while the
+		forward pass reads metres.
+	</li>
+	<li>
+		<strong>The committed training log is from an earlier revision.</strong> Its targets differ on 6 of the 25
+		patterns, and that older set was contradictory, which is why the log plateaus at 19 of 25.
+	</li>
+</ul>
+
+<p>
+	The update-rule selector lets you try the obvious fix: run the gradient in metres, the same units as the forward
+	pass. It is much worse, because the raw-centimetre gradient is effectively what makes a learning rate of 0.0076
+	usable at all. The real problem is a 3 cm band, not the units.
+</p>
+
+<h2>The part that kept the vehicle safe</h2>
+
+<p>
+	Turn collision avoidance on and drive. The network's forward band is every reading up to 28 cm, and the
+	interlock fires under 12 inches, about 30 cm. With avoidance on, a forward decision always coincides with an
+	interlock stop. That is not a bug in the network. It is what a deterministic safety layer looks like when it sits
+	outside the clever part.
+</p>
+
+<Fragment slot="aside">
+	<div class="stack">
+		<div class="card">
+			<h3>Performance</h3>
+			<ul class="stack stack--tight card__body">
+				<li>Three.js is code-split and loaded on demand.</li>
+				<li>Device pixel ratio is capped at 2, or 1.5 on touch devices.</li>
+				<li>The render loop stops when the stage is off-screen or the tab is hidden.</li>
+				<li>No textures, no shadows, no post-processing.</li>
+				<li>Training happens in a worker, so the page never blocks.</li>
+			</ul>
+		</div>
+
+		<div class="card">
+			<h3>Accessibility</h3>
+			<ul class="stack stack--tight card__body">
+				<li>The pattern table is the accessible view of the network's behaviour.</li>
+				<li>Status changes are announced through a live region, not on every tick.</li>
+				<li>The camera orbits by drag or with the arrow keys when the canvas has focus.</li>
+				<li>With reduced motion the vehicle steps between positions instead of animating.</li>
+				<li>Without WebGL the driving controls are disabled and the rest still works.</li>
+			</ul>
+		</div>
+
+		<div class="card">
+			<h3>Source</h3>
+			<ul class="stack stack--tight card__body">
+				<li><a href={sourceUrl('src/lib/agv/network.ts')} rel="noopener noreferrer" target="_blank">The network port</a></li>
+				<li><a href={sourceUrl('src/lib/agv/experiment.ts')} rel="noopener noreferrer" target="_blank">The metres experiment</a></li>
+				<li><a href={sourceUrl('src/exhibits/agv/scene.ts')} rel="noopener noreferrer" target="_blank">The Three.js scene</a></li>
+				<li><a href={sourceUrl('src/exhibits/agv/net-view.ts')} rel="noopener noreferrer" target="_blank">The SVG diagram and chart</a></li>
+				<li><a href={sourceUrl('src/exhibits/agv/controller.ts')} rel="noopener noreferrer" target="_blank">The controller</a></li>
+				<li><a href={sourceUrl('src/exhibits/agv/train.worker.ts')} rel="noopener noreferrer" target="_blank">The training worker</a></li>
+				<li><a href={SITE.agvRepo} rel="noopener noreferrer" target="_blank">The original AGV repository</a></li>
+			</ul>
+		</div>
+
+		<Callout variant="ok" title="Verified, not asserted">
+			<p>
+				Every number on this page comes from the firmware, the training log, or a port that is tested in this
+				repository. The tests check the architecture, the seeding, the tie-breaking argmax and the plateau.
+			</p>
+			<p class="cluster">
+				<Chip variant="ok">24 of 25 on every seed tried</Chip>
+				<Chip variant="ok">6 of 25 log targets differ</Chip>
+			</p>
+		</Callout>
+	</div>
+</Fragment>
