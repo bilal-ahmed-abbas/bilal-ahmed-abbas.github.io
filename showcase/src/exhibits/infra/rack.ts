@@ -14,6 +14,7 @@ import {
 
 import { createStage, type Stage, type View } from '../../lib/three/stage';
 import { addGlow, createStudioFloor, dressScene, enableShadows, roundedBox } from '../../lib/three/materials';
+import { posterMode } from '../../lib/three/poster';
 
 /**
  * A 20U rack, rendered.
@@ -310,6 +311,12 @@ export function createRack(canvas: HTMLCanvasElement): RackHandle | null {
 
 	enableShadows(frame);
 	floor.castShadow = false;
+
+	// The share image gets a wider view, so the whole cabinet is in frame.
+	if (posterMode()) {
+		stage.setView({ azimuth: 0.44, polar: 1.36, radius: 2.2, target: [0, 0.6, 0] });
+		stage.renderOnce();
+	}
 
 	// A marker that outlines the selected device.
 	const marker = new Group();

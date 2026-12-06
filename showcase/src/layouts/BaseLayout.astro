@@ -4,9 +4,11 @@ import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/components.css';
 import '../styles/visual.css';
+import '../styles/poster.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { absolute, url } from '../lib/urls';
+import { ogImageFor } from '../lib/og';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -24,6 +26,7 @@ interface Props {
 
 const { title, description, path = '', noindex = false, siteHeader = true } = Astro.props;
 const canonical = absolute(path, Astro.site);
+const ogImage = absolute(ogImageFor(path), Astro.site);
 const fullTitle = title.includes('Bilal') ? title : `${title} — ${SITE.name}`;
 ---
 
@@ -43,11 +46,24 @@ const fullTitle = title.includes('Bilal') ? title : `${title} — ${SITE.name}`;
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={fullTitle} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
 		<link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
 		<script is:inline>
 			// Progressive enhancement flag: styles that hide content until
 			// JavaScript runs are scoped to `html.js`.
 			document.documentElement.classList.add('js');
+
+			// ?poster=1 reduces the page to its artwork, for the share images.
+			if (new URLSearchParams(location.search).get('poster') === '1') {
+				document.documentElement.classList.add('is-poster');
+			}
 		</script>
 	</head>
 	<body>

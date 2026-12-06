@@ -290,4 +290,9 @@ import GpuCard from '../../components/GpuCard.astro';
 	import '../../scripts/reveal';
 	import './ai-console';
 	import './ai-hardware';
+
+	// The drawn card is part of the page, so it is ready as soon as it loads.
+	if (new URLSearchParams(location.search).get('poster') === '1') {
+		document.documentElement.dataset.posterReady = 'true';
+	}
 </script>

@@ -18,6 +18,7 @@ import {
 
 import type { Pose } from './types';
 import { addGlow, createStudioFloor, dressScene, enableShadows, roundedBox } from '../../lib/three/materials';
+import { posterMode } from '../../lib/three/poster';
 
 /**
  * The 3D stage for the AGV exhibit.
@@ -129,9 +130,11 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle | null {
 	addBox(0.05, 0.3, ARENA * 2 + 0.1, ARENA, 0, wallMaterial);
 	addBox(0.05, 0.3, ARENA * 2 + 0.1, -ARENA, 0, wallMaterial);
 
-	addBox(0.5, 0.35, 0.5, 0.55, 0.35, obstacleMaterial);
-	addBox(0.3, 0.5, 0.9, -0.4, 1.1, obstacleMaterial);
-	addBox(0.9, 0.25, 0.3, 1.1, -0.9, obstacleMaterial);
+	const obstacles = [
+		addBox(0.5, 0.35, 0.5, 0.55, 0.35, obstacleMaterial),
+		addBox(0.3, 0.5, 0.9, -0.4, 1.1, obstacleMaterial),
+		addBox(0.9, 0.25, 0.3, 1.1, -0.9, obstacleMaterial),
+	];
 
 	// The vehicle. Local +z is forward.
 	const vehicle = new Group();
@@ -195,8 +198,8 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle | null {
 	enableShadows(vehicle);
 	enableShadows(scene);
 	ground.castShadow = false;
-	addGlow(scene, [0, 0.16, SENSOR_OFFSET], 0x6ea8ff, 0.9);
-	addGlow(scene, [0, 0.29, -0.05], 0x6ea8ff, 0.7);
+	const sensorGlow = addGlow(scene, [0, 0.16, SENSOR_OFFSET], 0x6ea8ff, 0.9);
+	const puckGlow = addGlow(scene, [0, 0.29, -0.05], 0x6ea8ff, 0.7);
 
 	const pose: Pose = { ...START };
 	const target: Pose = { ...START };
@@ -393,6 +396,34 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle | null {
 
 	applyPose();
 	resize();
+
+	// The share image gets its own framing: the vehicle is moved to the middle
+	// of the arena and the camera closes in on it.
+	if (posterMode()) {
+		// The obstacles come out of the way: the share image is the vehicle,
+		// not the test course it drives around. The floor is dimmed too, so the
+		// vehicle is not lost in a pool of light.
+		for (const obstacle of obstacles) obstacle.visible = false;
+
+		// The sensor glow sits right in front of the vehicle, so from this angle
+		// it washes the whole thing out.
+		sensorGlow.visible = false;
+		puckGlow.visible = false;
+
+		sun.intensity = 1.15;
+		ground.material.color.setHex(0x2b3547);
+
+		pose.x = 0;
+		pose.z = 0;
+		pose.heading = 0.7;
+		applyPose();
+
+		orbit.azimuth = 0.62;
+		orbit.polar = 1.22;
+		orbit.radius = 1.12;
+		placeCamera();
+		renderer.render(scene, camera);
+	}
 
 	return handle;
 }

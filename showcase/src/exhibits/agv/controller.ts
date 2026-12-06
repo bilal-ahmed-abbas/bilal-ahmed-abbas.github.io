@@ -13,6 +13,7 @@ import {
 import { trainEpochScaled } from '../../lib/agv/experiment';
 import { createChart, createNetView } from './net-view';
 import type { SceneHandle } from './scene';
+import { markPosterReady, posterMode } from '../../lib/three/poster';
 import type { Pose, Rule, SerialisedWeights, TrainMessage } from './types';
 
 /**
@@ -393,6 +394,10 @@ async function init(root: HTMLElement): Promise<void> {
 	// Loaded on demand so Three.js never lands in the page's first load.
 	const { createScene } = await import('./scene');
 	scene = createScene(canvas);
+
+	if (posterMode()) {
+		markPosterReady();
+	}
 
 	if (!scene) {
 		canvas.hidden = true;

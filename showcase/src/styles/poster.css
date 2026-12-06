@@ -1,0 +1,93 @@
+/* Poster mode: the page reduced to its artwork, for the share images. */
+
+html.is-poster body {
+	background: #05070d;
+}
+
+/* Everything that is not the artwork. */
+html.is-poster .site-header,
+html.is-poster .site-footer,
+html.is-poster .exhibit-chrome,
+html.is-poster .breadcrumb,
+html.is-poster .exhibit__head,
+html.is-poster .exhibit__notes,
+html.is-poster .demo__toolbar,
+html.is-poster .demo__caption,
+html.is-poster .agv__hud,
+html.is-poster .exhibit__notes ~ nav,
+html.is-poster .show-section__head,
+html.is-poster .show-hero__grid > :not(figure),
+html.is-poster .show-hero__facts,
+html.is-poster .show-hero__actions,
+html.is-poster .show-scroll-cue,
+html.is-poster .show-figure__caption,
+html.is-poster .rack-stage__views,
+html.is-poster .hardware__panel,
+html.is-poster .hardware__caption,
+html.is-poster .page-header {
+	display: none !important;
+}
+
+/* The artwork takes the whole frame. */
+/* The artwork is in the first section; the rest of the page goes. */
+html.is-poster #contents,
+html.is-poster #network,
+html.is-poster #storage,
+html.is-poster #power {
+	display: none !important;
+}
+
+/* Only the figure holding the artwork stays; the diagrams go. */
+html.is-poster .show-figure:not(:has(.rack-stage)):not(:has(.agv__canvas)) {
+	display: none !important;
+}
+
+html.is-poster .demo,
+html.is-poster .show-figure {
+	position: fixed;
+	inset: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: #05070d;
+	box-shadow: none;
+}
+
+html.is-poster .agv__stage,
+html.is-poster .rack-stage {
+	position: absolute;
+	inset: 0;
+	border: 0;
+	border-radius: 0;
+	background: #05070d;
+}
+
+html.is-poster .agv__canvas,
+html.is-poster .rack-stage__canvas {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: auto;
+}
+
+/* The drawn card is centred and scaled up. */
+html.is-poster .hardware__stage {
+	position: fixed;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background:
+		radial-gradient(120% 100% at 30% 0%, rgba(167, 139, 250, 0.14), transparent 60%),
+		#05070d;
+}
+
+html.is-poster .gpu-card {
+	width: min(1180px, 92%);
+}
+
+html.is-poster .gpu-card__svg {
+	filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
+}
