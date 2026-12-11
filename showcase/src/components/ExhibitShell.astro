@@ -1,7 +1,6 @@
 ---
 import Breadcrumb from './Breadcrumb.astro';
 import ExhibitHead from './ExhibitHead.astro';
-import SignalGraphic, { type GraphicVariant } from './SignalGraphic.astro';
 import { url } from '../lib/urls';
 import type { ExhibitMeta } from '../data/exhibits';
 
@@ -10,15 +9,6 @@ interface Props {
 }
 
 const { exhibit } = Astro.props;
-
-const variants: Record<string, GraphicVariant> = {
-	agv: 'agv',
-	enfield: 'enfield',
-	lsbu: 'lsbu',
-	infra: 'infra',
-};
-
-const variant = variants[exhibit.slug] ?? 'infra';
 ---
 
 <Breadcrumb
@@ -36,9 +26,7 @@ const variant = variants[exhibit.slug] ?? 'infra';
 	<a href="#safety">Safety</a>
 </nav>
 
-<ExhibitHead exhibit={exhibit}>
-	<SignalGraphic variant={variant} label={`Animated diagram for the ${exhibit.title} exhibit`} />
-</ExhibitHead>
+<ExhibitHead exhibit={exhibit} />
 
 <div class="page">
 	<section class="exhibit__demo" id="demo" aria-label="Interactive demonstration">

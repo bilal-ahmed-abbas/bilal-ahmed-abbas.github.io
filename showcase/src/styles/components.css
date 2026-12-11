@@ -230,38 +230,23 @@ a.card:hover {
 }
 
 
+/* The head: the words, across the full width of the page. */
+
 .exhibit__head {
 	padding-block: var(--space-7) var(--space-5);
 	border-bottom: 1px solid var(--line);
 }
 
 .exhibit__head-text {
-	max-width: var(--measure);
+	max-width: none;
 }
 
-.exhibit__head-graphic {
-	margin-top: var(--space-5);
-	padding: var(--space-4);
-	border: 1px solid var(--line);
-	border-radius: var(--radius-lg);
-	background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 60%), var(--bg-2);
-}
-
-@media (min-width: 60rem) {
-	.exhibit__head {
-		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-		gap: var(--space-6);
-		align-items: center;
-	}
-
-	.exhibit__head-graphic {
-		margin-top: 0;
-	}
+.exhibit__head h1 {
+	max-width: none;
 }
 
 .exhibit__claim {
-	max-width: var(--measure);
+	max-width: 76ch;
 	margin-top: var(--space-3);
 	color: var(--text);
 	font-size: var(--step-1);

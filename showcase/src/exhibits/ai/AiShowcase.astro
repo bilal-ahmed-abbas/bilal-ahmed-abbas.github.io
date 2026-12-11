@@ -1,11 +1,10 @@
 ---
 import '../../styles/exhibit-site.css';
 import './ai-theme.css';
-import { CARD_SPEC, CONSOLE_STEPS, GPUS, MODEL_ROSTER, MODELS_TRAINED, TIMELINE, WORKFLOW } from './data';
+import { CARD_SPEC, CONSOLE_STEPS, GPUS, MODEL_ROSTER, MODELS_TRAINED, WORKFLOW } from './data';
 import GpuCard from '../../components/GpuCard.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ExhibitHead from '../../components/ExhibitHead.astro';
-import SignalGraphic from '../../components/SignalGraphic.astro';
 import { exhibitBySlug } from '../../data/exhibits';
 
 const exhibit = exhibitBySlug('ai')!;
@@ -25,16 +24,13 @@ const exhibit = exhibitBySlug('ai')!;
 		<a href="#hardware">The card</a>
 		<a href="#run">What I run</a>
 		<a href="#train">What I train</a>
-		<a href="#experience">Experience</a>
 	</nav>
 
 	<ExhibitHead
 		exhibit={exhibit}
 		title="Models I run, models I train, and the rules around both."
 		claim="A quantised instruct model and an embedding model served on hardware I own, a small classifier routing council content, and a neural network written from scratch for a final-year project that drove a car. Scroll, and the console will ask."
-	>
-		<SignalGraphic variant="ai" label="Animated diagram of the models I run and the card they run on" />
-	</ExhibitHead>
+	/>
 
 	<div class="show-feature">
 		<figure class="show-figure" data-reveal>
@@ -252,31 +248,6 @@ const exhibit = exhibitBySlug('ai')!;
 				</p>
 			</article>
 		</div>
-	</section>
-
-	<section class="show-section" id="experience">
-		<div class="show-section__head" data-reveal>
-			<span class="show-section__kicker">03 — Experience</span>
-			<h2>Where the practice came from.</h2>
-			<p class="show-section__lead">
-				A degree project with a neural network in it, two certificates, and a job that needed AI to work on
-				something as ordinary as a council website.
-			</p>
-		</div>
-
-		<ol class="ai__timeline" data-reveal>
-			{
-				TIMELINE.map((entry) => (
-					<li class="ai__timeline-item">
-						<span class="ai__timeline-period">{entry.period}</span>
-						<div>
-							<h3>{entry.title}</h3>
-							<p>{entry.detail}</p>
-						</div>
-					</li>
-				))
-			}
-		</ol>
 	</section>
 </div>
 

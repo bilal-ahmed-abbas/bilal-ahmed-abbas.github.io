@@ -6,7 +6,6 @@ import { RACK } from './rack';
 import { RULES, ZONES } from './data';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ExhibitHead from '../../components/ExhibitHead.astro';
-import SignalGraphic from '../../components/SignalGraphic.astro';
 import { exhibitBySlug } from '../../data/exhibits';
 
 const exhibit = exhibitBySlug('infra')!;
@@ -34,16 +33,13 @@ const views = [
 		<a href="#contents">What is in it</a>
 		<a href="#network">How it is segmented</a>
 		<a href="#storage">Storage and AI</a>
-		<a href="#power">Power</a>
 	</nav>
 
 	<ExhibitHead
 		exhibit={exhibit}
 		title="Everything I run, in one 20U cabinet."
 		claim="Networking at the top, compute and storage below it, empty rails in the middle for the next thing, and the UPS at the bottom. Every service on this site is served by something in this cabinet."
-	>
-		<SignalGraphic variant="infra" label="Animated diagram of the segmented network this cabinet runs" />
-	</ExhibitHead>
+	/>
 
 	<div class="show-feature" id="rack">
 		<figure class="show-figure" data-reveal>
@@ -229,41 +225,6 @@ const views = [
 					<li>Useful for the things that would not be sensible to send to a hosted model</li>
 				</ul>
 			</div>
-		</div>
-	</section>
-
-	<section class="show-section" id="power">
-		<div class="show-section__head" data-reveal>
-			<span class="show-section__kicker">04 — Power and operations</span>
-			<h2>The bottom four units are the ones that matter.</h2>
-			<p class="show-section__lead">
-				A double conversion UPS at the bottom of the rack, enough runtime to shut everything down in the right
-				order, and the monitoring that tells you what the rack is doing while nobody is looking at it.
-			</p>
-		</div>
-
-		<div class="show-grid show-grid--3" data-reveal>
-			<article class="show-panel">
-				<h3>Graceful shutdown</h3>
-				<p>
-					On power loss the UPS holds long enough for the hypervisor to stop guests cleanly, the storage to flush
-					its cache, and the services to close their connections.
-				</p>
-			</article>
-			<article class="show-panel">
-				<h3>Monitoring</h3>
-				<p>
-					Temperatures, SMART data, link state and intrusion alerts on one dashboard, with the thresholds that
-					actually page someone.
-				</p>
-			</article>
-			<article class="show-panel show-panel--accent">
-				<h3>Room for the next thing</h3>
-				<p>
-					Eight units are empty. That is deliberate: the next service, the next machine or the next idea goes in
-					the rack, not in somebody else's.
-				</p>
-			</article>
 		</div>
 	</section>
 </div>

@@ -7,7 +7,7 @@
  * costs a couple of kilobytes and it stops when reduced motion is asked for.
  */
 
-export type GraphicVariant = 'agv' | 'ai' | 'enfield' | 'lsbu' | 'infra';
+export type GraphicVariant = 'agv' | 'enfield' | 'lsbu' | 'infra';
 
 interface Props {
 	variant?: GraphicVariant;
@@ -39,22 +39,6 @@ const layouts: Record<GraphicVariant, { nodes: Node[]; paths: string[]; accent: 
 			'M70 130 C105 130 135 180 170 180',
 			'M170 80 C215 80 230 130 265 130',
 			'M170 180 C215 180 230 130 265 130',
-		],
-	},
-	ai: {
-		accent: '#6ea8ff',
-		nodes: [
-			{ cx: 160, cy: 130, r: 19, colour: '#6ea8ff' },
-			{ cx: 60, cy: 60, r: 11, colour: '#9fd0ff' },
-			{ cx: 265, cy: 65, r: 11, colour: '#9fd0ff' },
-			{ cx: 60, cy: 200, r: 11, colour: '#5ad1a0' },
-			{ cx: 265, cy: 195, r: 11, colour: '#f2c66b' },
-		],
-		paths: [
-			'M160 130 C130 100 100 80 60 60',
-			'M160 130 C190 100 220 85 265 65',
-			'M160 130 C130 160 100 180 60 200',
-			'M160 130 C190 160 220 175 265 195',
 		],
 	},
 	enfield: {
@@ -177,10 +161,6 @@ const layout = layouts[variant];
 		stroke-dasharray: 14 220;
 		animation: signal-flow 3.6s linear infinite;
 		animation-delay: var(--delay, 0s);
-	}
-
-	.signal--ai .signal__path--flow {
-		stroke: url(#signal-line-ai);
 	}
 
 	.signal--enfield .signal__path--flow {
