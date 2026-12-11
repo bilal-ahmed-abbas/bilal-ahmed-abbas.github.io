@@ -145,9 +145,9 @@
 .ai__workbench {
 	display: grid;
 	gap: var(--space-6);
-	width: min(100% - 2 * var(--space-5), var(--page));
+	width: 100%;
 	margin-inline: auto;
-	padding: clamp(2.5rem, 6vw, 5rem) 0;
+	padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
 	grid-template-columns: 1fr;
 	align-items: start;
 }

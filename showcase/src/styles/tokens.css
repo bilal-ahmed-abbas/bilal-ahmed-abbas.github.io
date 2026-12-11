@@ -55,6 +55,9 @@
 
 	/* layout */
 	--page: 72rem;
+	/* The margin at the edge of the page. The content is not capped: it
+	   uses the width of the screen, and the reading keeps its own measure. */
+	--gutter: clamp(1rem, 2vw, 2rem);
 	--measure: 68ch;
 	--tap: 44px;
 }

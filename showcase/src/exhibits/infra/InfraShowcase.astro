@@ -11,11 +11,11 @@ import { exhibitBySlug } from '../../data/exhibits';
 const exhibit = exhibitBySlug('infra')!;
 
 const views = [
-	{ id: 'angle', label: 'Three-quarter' },
-	{ id: 'front', label: 'Front' },
-	{ id: 'network', label: 'Networking' },
-	{ id: 'compute', label: 'Compute and storage' },
-	{ id: 'power', label: 'Power' },
+	{ id: 'angle', label: 'Three-quarter', note: 'The whole cabinet, from the front corner.' },
+	{ id: 'front', label: 'Front', note: 'Straight on, so the units line up.' },
+	{ id: 'network', label: 'Networking', note: 'The patch panel, the switch and the firewall.' },
+	{ id: 'compute', label: 'Compute and storage', note: 'The NAS and the hypervisor.' },
+	{ id: 'power', label: 'Power', note: 'The UPS at the bottom.' },
 ];
 ---
 
@@ -60,8 +60,9 @@ const views = [
 					<div class="rack-stage__views" role="group" aria-label="Camera views">
 						{
 							views.map((view, index) => (
-								<button class="btn btn--small" type="button" data-rack-view={view.id} aria-pressed={index === 0 ? 'true' : 'false'}>
-									{view.label}
+								<button class="rack-view" type="button" data-rack-view={view.id} aria-pressed={index === 0 ? 'true' : 'false'}>
+									<span class="rack-view__label">{view.label}</span>
+									<span class="rack-view__note">{view.note}</span>
 								</button>
 							))
 						}

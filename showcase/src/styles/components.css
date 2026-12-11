@@ -208,8 +208,9 @@ a.card:hover {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--space-1);
-	width: min(100% - 2 * var(--space-5), var(--page));
+	width: 100%;
 	margin: var(--space-5) auto 0;
+	padding-inline: var(--gutter);
 }
 
 .exhibit-jump a {

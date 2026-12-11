@@ -1,12 +1,14 @@
 /* Page shell: header, navigation, main, footer. */
 
 .page {
-	width: min(100% - 2 * var(--space-5), var(--page));
+	width: 100%;
 	margin-inline: auto;
+	padding-inline: var(--gutter);
 }
 
 .page--narrow {
-	width: min(100% - 2 * var(--space-5), 46rem);
+	width: min(100% - 2 * var(--gutter), 46rem);
+	padding-inline: 0;
 }
 
 .section {

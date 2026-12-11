@@ -8,12 +8,14 @@
 	display: grid;
 	gap: var(--space-4);
 	grid-template-columns: 1fr;
-	align-items: start;
+	align-items: stretch;
 }
 
 @media (min-width: 62rem) {
 	.rack-stage {
-		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		/* The cabinet is a tall object, so it keeps a size of its own and the
+		   panel beside it takes what is left. */
+		grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
 	}
 }
 
@@ -28,6 +30,8 @@
 }
 
 .rack-stage__panel {
+	display: flex;
+	flex-direction: column;
 	padding: var(--space-5);
 	border: 1px solid var(--line);
 	border-radius: var(--radius-lg);
@@ -39,6 +43,7 @@
 }
 
 .rack-stage__panel p {
+	max-width: 46rem;
 	margin-top: var(--space-3);
 	color: var(--muted);
 	font-size: var(--step--1);
@@ -54,10 +59,43 @@
 }
 
 .rack-stage__views {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
 	gap: var(--space-2);
-	margin-top: var(--space-5);
+	margin-top: auto;
+	padding-top: var(--space-5);
+}
+
+.rack-view {
+	display: grid;
+	gap: 0.15rem;
+	width: 100%;
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: transparent;
+	color: var(--muted);
+	text-align: left;
+	transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.rack-view:hover {
+	border-color: var(--line-strong);
+	color: var(--text);
+}
+
+.rack-view[aria-pressed='true'] {
+	border-color: var(--accent);
+	background: color-mix(in srgb, var(--accent) 10%, transparent);
+	color: var(--text);
+}
+
+.rack-view__label {
+	color: var(--text);
+	font-weight: 600;
+}
+
+.rack-view__note {
+	font-size: var(--step--2);
 }
 
 .rack-stage__views .btn[aria-pressed='true'] {
