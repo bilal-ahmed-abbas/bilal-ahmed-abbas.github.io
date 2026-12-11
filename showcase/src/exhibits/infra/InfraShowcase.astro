@@ -2,9 +2,14 @@
 import '../../styles/exhibit-site.css';
 import './infra-theme.css';
 import './infra-showcase.css';
-import ExhibitChrome from '../../components/ExhibitChrome.astro';
 import { RACK } from './rack';
 import { RULES, ZONES } from './data';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Chip from '../../components/Chip.astro';
+import { exhibitBySlug } from '../../data/exhibits';
+import { sourceUrl } from '../../data/site';
+
+const exhibit = exhibitBySlug('infra')!;
 
 const views = [
 	{ id: 'angle', label: 'Three-quarter' },
@@ -15,28 +20,39 @@ const views = [
 ];
 ---
 
-<div class="exhibit-site exhibit-site--infra" id="top">
-	<ExhibitChrome
-		brand="Private cloud"
-		tagline="On-premises platform"
+<div class="exhibit-site" id="top">
+	<Breadcrumb
 		items={[
-			{ label: 'The rack', href: '#rack' },
-			{ label: 'Network', href: '#network' },
-			{ label: 'Storage and AI', href: '#storage' },
-			{ label: 'Power', href: '#power' },
+			{ label: 'Home', path: '' },
+			{ label: 'Exhibits', path: 'exhibits/' },
+			{ label: 'Private cloud' },
 		]}
 	/>
+
+	<nav class="exhibit-jump" aria-label="Sections of this exhibit">
+		<a href="#rack">The rack</a>
+		<a href="#contents">What is in it</a>
+		<a href="#network">How it is segmented</a>
+		<a href="#storage">Storage and AI</a>
+		<a href="#power">Power</a>
+	</nav>
 
 	<section class="show-hero" id="rack">
 		<div class="show-hero__grid">
 			<div>
-				<span class="show-section__kicker">One rack, twenty units</span>
-				<h1>Everything I run, in <em>one 20U cabinet</em>.</h1>
-				<p class="show-hero__lead">
+				<span class="eyebrow">Exhibit — private cloud</span>
+				<h1>Everything I run, in one 20U cabinet.</h1>
+				<p class="exhibit__claim">
 					Networking at the top, compute and storage below it, empty rails in the middle for the next thing, and
 					the UPS at the bottom. Every service on this site is served by something in this cabinet.
 				</p>
-				<div class="show-hero__actions">
+				<div class="cluster exhibit__meta">
+					{exhibit.stack.map((item) => <Chip>{item}</Chip>)}
+					<a class="btn btn--small btn--ghost" href={sourceUrl(exhibit.source)} target="_blank" rel="noopener noreferrer">
+						Source for this exhibit
+					</a>
+				</div>
+				<div class="cluster exhibit__actions">
 					<a class="btn btn--primary" href="#contents">What is in it</a>
 					<a class="btn" href="#network">How it is segmented</a>
 				</div>

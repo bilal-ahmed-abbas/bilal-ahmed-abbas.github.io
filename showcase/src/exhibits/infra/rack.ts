@@ -127,12 +127,17 @@ const VIEWS: Record<string, View> = {
 };
 
 export function createRack(canvas: HTMLCanvasElement): RackHandle | null {
+	// The share image is framed at the start, rather than moved to afterwards,
+	// so the camera is already in place when the frame is taken.
+	const poster = posterMode();
+
 	const stage: Stage | null = createStage(canvas, {
-		radius: 2.05,
-		azimuth: 0.42,
-		polar: 1.4,
-		target: [0, 0.6, 0],
-		background: 0x05070a,
+		radius: poster ? 2.45 : 2.05,
+		azimuth: poster ? 0.44 : 0.42,
+		polar: poster ? 1.32 : 1.4,
+		target: poster ? [0, 0.52, 0] : [0, 0.6, 0],
+		fov: poster ? 40 : 42,
+		background: 0x081426,
 	});
 
 	if (!stage) return null;
@@ -243,7 +248,7 @@ export function createRack(canvas: HTMLCanvasElement): RackHandle | null {
 	frame.add(firewall);
 	add(firewall, WIDTH - 0.06, U - 0.006, 0.44, 0, 0, frontZ - 0.21, face, 'firewall', true);
 	add(firewall, 0.09, 0.026, 0.014, -0.15, 0.008, frontZ - 0.005, dark);
-	addLeds(firewall, 3, 0.12, 0.006, frontZ + 0.002, 0x38e0ff, 1.6, 0.1);
+	addLeds(firewall, 3, 0.12, 0.006, frontZ + 0.002, 0x6ea8ff, 1.6, 0.1);
 
 	// U4-U5: NAS with twelve drive bays.
 	const nas = new Group();
@@ -258,11 +263,11 @@ export function createRack(canvas: HTMLCanvasElement): RackHandle | null {
 		add(nas, 0.082, 0.04, 0.016, x, y, frontZ - 0.008, dark);
 		const led = new Mesh(
 			new PlaneGeometry(0.007, 0.005),
-			new MeshBasicMaterial({ color: 0x38e0ff, transparent: true, opacity: 0.85 }),
+			new MeshBasicMaterial({ color: 0x6ea8ff, transparent: true, opacity: 0.85 }),
 		);
 		led.position.set(x + 0.03, y, frontZ + 0.001);
 		nas.add(led);
-		leds.push({ mesh: led, phase: bay * 0.4, speed: 1.1 + (bay % 3) * 0.6, colour: 0x38e0ff });
+		leds.push({ mesh: led, phase: bay * 0.4, speed: 1.1 + (bay % 3) * 0.6, colour: 0x6ea8ff });
 	}
 
 	// U6: Proxmox host with fans.
@@ -289,8 +294,8 @@ export function createRack(canvas: HTMLCanvasElement): RackHandle | null {
 	for (let i = 0; i < 6; i++) {
 		add(ai, 0.19, 0.006, 0.012, -0.07, 0.055 - i * 0.014, frontZ + 0.004, dark);
 	}
-	addLeds(ai, 3, 0.12, 0.045, frontZ + 0.004, 0x38e0ff, 1.2, 0.2);
-	addGlow(scene, [-0.07, ai.position.y + 0.02, frontZ + 0.05], 0x38e0ff, 0.5);
+	addLeds(ai, 3, 0.12, 0.045, frontZ + 0.004, 0x6ea8ff, 1.2, 0.2);
+	addGlow(scene, [-0.07, ai.position.y + 0.02, frontZ + 0.05], 0x6ea8ff, 0.5);
 
 	// U17-U20: the UPS.
 	const ups = new Group();
@@ -313,14 +318,19 @@ export function createRack(canvas: HTMLCanvasElement): RackHandle | null {
 	floor.castShadow = false;
 
 	// The share image gets a wider view, so the whole cabinet is in frame.
-	if (posterMode()) {
-		stage.setView({ azimuth: 0.44, polar: 1.36, radius: 2.2, target: [0, 0.6, 0] });
+	if (poster) {
+		// The share image is the cabinet, not the machine room: the floor is
+		// dimmed and the fill light pulled back so the rack reads against the
+		// background.
+		fill.intensity = 1.7;
+		(floor.material as MeshStandardMaterial).color.setHex(0x161f2b);
+
 		stage.renderOnce();
 	}
 
 	// A marker that outlines the selected device.
 	const marker = new Group();
-	const markerMaterial = new MeshBasicMaterial({ color: 0x38e0ff, transparent: true, opacity: 0.95 });
+	const markerMaterial = new MeshBasicMaterial({ color: 0x6ea8ff, transparent: true, opacity: 0.95 });
 	const markerBar = (w: number, h: number, x: number, y: number) => {
 		const bar = new Mesh(new BoxGeometry(w, h, 0.004), markerMaterial);
 		bar.position.set(x, y, frontZ + 0.01);

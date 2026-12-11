@@ -7,7 +7,6 @@ html.is-poster body {
 /* Everything that is not the artwork. */
 html.is-poster .site-header,
 html.is-poster .site-footer,
-html.is-poster .exhibit-chrome,
 html.is-poster .breadcrumb,
 html.is-poster .exhibit__head,
 html.is-poster .exhibit__notes,

@@ -74,7 +74,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle | null {
 	dressScene(scene, renderer);
 
 	const camera = new PerspectiveCamera(42, 1, 0.1, 30);
-	const orbit = { azimuth: 0.75, polar: 1.02, radius: 4.7 };
+	const orbit = { azimuth: 0.75, polar: 1.02, radius: 4.7, lookHeight: 0.05 };
 
 	const placeCamera = () => {
 		const { azimuth, polar, radius } = orbit;
@@ -83,7 +83,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle | null {
 			radius * Math.cos(polar),
 			radius * Math.sin(polar) * Math.cos(azimuth),
 		);
-		camera.lookAt(0, 0.05, 0);
+		camera.lookAt(0, orbit.lookHeight, 0);
 	};
 
 	scene.add(new HemisphereLight(0xbfd8ff, 0x0a1422, 0.7));
@@ -418,9 +418,13 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle | null {
 		pose.heading = 0.7;
 		applyPose();
 
-		orbit.azimuth = 0.62;
-		orbit.polar = 1.22;
-		orbit.radius = 1.12;
+		// A framing of its own: close on the vehicle, from the front quarter.
+		// The orbit values are set rather than the camera, because the resize
+		// observer puts the camera back on the orbit after every change.
+		orbit.azimuth = 0.75;
+		orbit.polar = 1.18;
+		orbit.radius = 0.78;
+		orbit.lookHeight = 0.2;
 		placeCamera();
 		renderer.render(scene, camera);
 	}

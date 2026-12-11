@@ -202,6 +202,34 @@ a.card:hover {
 
 /* exhibit shell ----------------------------------------------------------- */
 
+/* In-page navigation ------------------------------------------------------ */
+
+.exhibit-jump {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1);
+	width: min(100% - 2 * var(--space-5), var(--page));
+	margin: var(--space-5) auto 0;
+}
+
+.exhibit-jump a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.25rem;
+	padding-inline: 0.75rem;
+	border-radius: 999px;
+	color: var(--muted);
+	font-size: var(--step--1);
+	text-decoration: none;
+	transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.exhibit-jump a:hover {
+	background: var(--surface);
+	color: var(--text);
+}
+
+
 .exhibit__head {
 	padding-block: var(--space-7) var(--space-5);
 	border-bottom: 1px solid var(--line);

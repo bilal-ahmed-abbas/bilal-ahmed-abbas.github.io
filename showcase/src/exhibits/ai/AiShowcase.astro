@@ -1,42 +1,57 @@
 ---
 import '../../styles/exhibit-site.css';
 import './ai-theme.css';
-import ExhibitChrome from '../../components/ExhibitChrome.astro';
 import { CARD_SPEC, CONSOLE_STEPS, GPUS, MODEL_ROSTER, MODELS_TRAINED, TIMELINE, WORKFLOW } from './data';
 import GpuCard from '../../components/GpuCard.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Chip from '../../components/Chip.astro';
+import { exhibitBySlug } from '../../data/exhibits';
+import { sourceUrl } from '../../data/site';
+
+const exhibit = exhibitBySlug('ai')!;
 ---
 
-<div class="exhibit-site exhibit-site--ai" id="top">
-	<ExhibitChrome
-		brand="AI"
-		tagline="Models I run and train"
+<div class="exhibit-site" id="top">
+	<Breadcrumb
 		items={[
-			{ label: 'Console', href: '#console' },
-			{ label: 'Hardware', href: '#hardware' },
-			{ label: 'What I run', href: '#run' },
-			{ label: 'What I train', href: '#train' },
-			{ label: 'Experience', href: '#experience' },
+			{ label: 'Home', path: '' },
+			{ label: 'Exhibits', path: 'exhibits/' },
+			{ label: 'AI' },
 		]}
 	/>
+
+	<nav class="exhibit-jump" aria-label="Sections of this exhibit">
+		<a href="#console">Console</a>
+		<a href="#hardware">The card</a>
+		<a href="#run">What I run</a>
+		<a href="#train">What I train</a>
+		<a href="#experience">Experience</a>
+	</nav>
 
 	<section class="show-hero">
 		<div class="show-hero__grid">
 			<div>
-				<span class="show-section__kicker">Machine learning, in production</span>
-				<h1>Models I run, <em>models I train</em>, and the rules around both.</h1>
-				<p class="show-hero__lead">
+				<span class="eyebrow">Exhibit — AI</span>
+				<h1>Models I run, models I train, and the rules around both.</h1>
+				<p class="exhibit__claim">
 					A quantised instruct model and an embedding model served on hardware I own, a small classifier routing
 					council content, and a neural network written from scratch for a final-year project that drove a car.
 					Scroll, and the console will ask.
 				</p>
-				<div class="show-hero__actions">
+				<div class="cluster exhibit__meta">
+					{exhibit.stack.map((item) => <Chip>{item}</Chip>)}
+					<a class="btn btn--small btn--ghost" href={sourceUrl(exhibit.source)} target="_blank" rel="noopener noreferrer">
+						Source for this exhibit
+					</a>
+				</div>
+				<div class="cluster exhibit__actions">
 					<a class="btn btn--primary" href="#console">Start the session</a>
 					<a class="btn" href="#run">The models</a>
 				</div>
 				<ul class="show-hero__facts">
 					<li><strong>32 GB</strong> of VRAM across two cards</li>
 					<li><strong>96 GB</strong> of system memory</li>
-					<li><strong>0</strong> prompts leaving the building</li>
+					<li><strong>0</strong> prompts leave the building</li>
 					<li><strong>100%</strong> local inference</li>
 				</ul>
 				<p class="show-scroll-cue">Scroll</p>
@@ -147,7 +162,7 @@ import GpuCard from '../../components/GpuCard.astro';
 							{
 								GPUS.map((_, index) => (
 									<span
-										style={`width: ${100 / GPUS.length}%; --segment: ${index === 0 ? '#a78bfa' : '#22d3ee'}`}
+										style={`width: ${100 / GPUS.length}%; --segment: ${index === 0 ? '#6ea8ff' : '#6ef2a8'}`}
 									/>
 								))
 							}

@@ -8,7 +8,7 @@
 .rack-stage__canvas {
 	width: 100%;
 	aspect-ratio: 4 / 5;
-	background: radial-gradient(120% 90% at 50% 10%, rgba(56, 224, 255, 0.08), transparent 60%), #05070a;
+	background: radial-gradient(120% 90% at 50% 10%, rgba(110, 168, 255, 0.08), transparent 60%), var(--bg);
 	touch-action: pan-y;
 	cursor: grab;
 }
@@ -60,6 +60,30 @@
 	transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
 }
 
+/* On a narrow screen the row becomes two lines rather than scrolling. */
+@media (max-width: 34rem) {
+	.inventory__row {
+		grid-template-columns: 3.5rem minmax(0, 1fr) 4rem;
+		row-gap: var(--space-1);
+	}
+
+	.inventory__units {
+		grid-area: 1 / 1;
+	}
+
+	.inventory__name {
+		grid-area: 1 / 2;
+	}
+
+	.inventory__power {
+		grid-area: 1 / 3;
+	}
+
+	.inventory__kind {
+		grid-area: 2 / 2 / 3 / 4;
+	}
+}
+
 .inventory__row:hover {
 	border-color: var(--line-strong);
 	color: var(--text);
@@ -67,7 +91,7 @@
 
 .inventory__row[aria-pressed='true'] {
 	border-color: var(--accent);
-	background: rgba(56, 224, 255, 0.08);
+	background: rgba(110, 168, 255, 0.08);
 	color: var(--text);
 }
 
@@ -109,7 +133,7 @@
 .bay--used {
 	border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 	background: color-mix(in srgb, var(--accent) 22%, transparent);
-	box-shadow: inset 0 0 12px rgba(56, 224, 255, 0.25);
+	box-shadow: inset 0 0 12px rgba(110, 168, 255, 0.25);
 }
 
 .vlan-zone {
