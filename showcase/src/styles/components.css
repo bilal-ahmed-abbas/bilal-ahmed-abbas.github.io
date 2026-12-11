@@ -163,7 +163,6 @@ a.card:hover {
 }
 
 .prose {
-	max-width: var(--measure);
 	color: var(--muted);
 }
 
@@ -270,7 +269,9 @@ a.card:hover {
 
 @media (min-width: 60rem) {
 	.exhibit__notes {
-		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		/* The prose takes a reading measure and fills it, and the cards
+		   beside it take what is left of the width. */
+		grid-template-columns: minmax(0, 76ch) minmax(0, 1fr);
 		align-items: start;
 	}
 }

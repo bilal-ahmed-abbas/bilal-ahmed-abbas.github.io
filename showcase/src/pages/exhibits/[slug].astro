@@ -5,6 +5,7 @@ import { exhibits, type ExhibitMeta } from '../../data/exhibits';
 
 import AgvDemo from '../../exhibits/agv/AgvDemo.astro';
 import AgvNotes from '../../exhibits/agv/AgvNotes.astro';
+import AgvAside from '../../exhibits/agv/AgvAside.astro';
 import InfraShowcase from '../../exhibits/infra/InfraShowcase.astro';
 import AiShowcase from '../../exhibits/ai/AiShowcase.astro';
 
@@ -25,6 +26,7 @@ const { exhibit } = Astro.props;
 			<ExhibitShell exhibit={exhibit}>
 				<AgvDemo slot="demo" />
 				<AgvNotes />
+				<AgvAside slot="aside" />
 			</ExhibitShell>
 		</BaseLayout>
 	) : (
