@@ -34,7 +34,6 @@
 }
 
 .show-section__head {
-	max-width: 44rem;
 	margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
@@ -58,6 +57,7 @@
 }
 
 .show-section h2 {
+	max-width: 24ch;
 	font-size: clamp(1.9rem, 4.2vw, 3.1rem);
 	line-height: 1.08;
 	letter-spacing: -0.03em;
@@ -68,6 +68,7 @@
 }
 
 .show-section__lead {
+	max-width: 46rem;
 	margin-top: var(--space-4);
 	color: var(--muted);
 	font-size: var(--step-1);
@@ -173,6 +174,16 @@
 	}
 }
 
+/* The feature ------------------------------------------------------------
+   The piece the exhibit is about, on the same measure as everything else.
+   It sits below the head, in the place the AGV's demo sits. */
+
+.show-feature {
+	width: min(100% - 2 * var(--space-5), var(--page));
+	margin-inline: auto;
+	padding-block: var(--space-6) 0;
+}
+
 /* Figures --------------------------------------------------------------- */
 
 .show-figure {
@@ -192,119 +203,3 @@
 	font-size: var(--step--2);
 }
 
-.show-hero {
-	position: relative;
-	padding-block: clamp(3.5rem, 9vw, 7rem) 0;
-}
-
-.show-hero__grid {
-	width: min(100% - 2 * var(--space-5), var(--page));
-	margin-inline: auto;
-	padding-bottom: var(--space-5);
-	border-bottom: 1px solid var(--line);
-	display: grid;
-	gap: clamp(2rem, 5vw, 4rem);
-	align-items: center;
-	grid-template-columns: 1fr;
-}
-
-@media (min-width: 62rem) {
-	.show-hero__grid {
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-	}
-}
-
-.show-hero h1 {
-	font-size: var(--step-4);
-	line-height: 1.04;
-	letter-spacing: -0.035em;
-	font-weight: 650;
-}
-
-.show-hero__lead {
-	margin-top: var(--space-4);
-	max-width: 34rem;
-	color: var(--muted);
-	font-size: var(--step-1);
-	line-height: 1.7;
-}
-
-.exhibit__actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-3);
-	margin-top: var(--space-5);
-}
-
-.show-hero__actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-3);
-	margin-top: var(--space-5);
-}
-
-.show-hero__facts {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--space-4) var(--space-5);
-	margin-top: var(--space-6);
-	padding: 0;
-	list-style: none;
-}
-
-@media (min-width: 34rem) {
-	.show-hero__facts {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-}
-
-.show-hero__facts li {
-	color: var(--muted);
-	font-size: var(--step--2);
-}
-
-.show-hero__facts strong {
-	display: block;
-	color: var(--text);
-	font-family: var(--font-mono);
-	font-size: var(--step-1);
-	font-variant-numeric: tabular-nums;
-}
-
-.show-scroll-cue {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.6rem;
-	margin-top: var(--space-6);
-	color: var(--muted);
-	font-size: var(--step--2);
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-}
-
-.show-scroll-cue::after {
-	content: '';
-	width: 2.5rem;
-	height: 1px;
-	background: linear-gradient(90deg, var(--accent), transparent);
-	animation: cue-slide 2.4s var(--ease) infinite;
-}
-
-@keyframes cue-slide {
-	0%,
-	100% {
-		transform: scaleX(0.4);
-		transform-origin: left;
-	}
-
-	50% {
-		transform: scaleX(1);
-		transform-origin: left;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.show-scroll-cue::after {
-		animation: none;
-	}
-}

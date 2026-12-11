@@ -15,12 +15,8 @@ html.is-poster .demo__caption,
 html.is-poster .agv__hud,
 html.is-poster .exhibit__notes ~ nav,
 html.is-poster .show-section__head,
-html.is-poster .show-hero__grid > :not(figure),
-html.is-poster .show-hero__facts,
-html.is-poster .show-hero__actions,
-html.is-poster .show-scroll-cue,
 html.is-poster .show-figure__caption,
-html.is-poster .rack-stage__views,
+html.is-poster .rack-stage__panel,
 html.is-poster .hardware__panel,
 html.is-poster .hardware__caption,
 html.is-poster .page-header {
@@ -42,6 +38,7 @@ html.is-poster .show-figure:not(:has(.rack-stage)):not(:has(.agv__canvas)) {
 }
 
 html.is-poster .demo,
+html.is-poster .show-feature,
 html.is-poster .show-figure {
 	position: fixed;
 	inset: 0;
@@ -57,9 +54,15 @@ html.is-poster .agv__stage,
 html.is-poster .rack-stage {
 	position: absolute;
 	inset: 0;
+	display: block;
 	border: 0;
 	border-radius: 0;
 	background: #05070d;
+}
+
+html.is-poster .rack-stage__canvas {
+	border: 0;
+	border-radius: 0;
 }
 
 html.is-poster .agv__canvas,
@@ -79,7 +82,7 @@ html.is-poster .hardware__stage {
 	border: 0;
 	border-radius: 0;
 	background:
-		radial-gradient(120% 100% at 30% 0%, rgba(167, 139, 250, 0.14), transparent 60%),
+		radial-gradient(120% 100% at 30% 0%, rgba(110, 168, 255, 0.14), transparent 60%),
 		#05070d;
 }
 

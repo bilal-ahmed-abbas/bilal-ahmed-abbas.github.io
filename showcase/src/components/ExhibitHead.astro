@@ -1,0 +1,37 @@
+---
+import Chip from './Chip.astro';
+import { sourceUrl } from '../data/site';
+import type { ExhibitMeta } from '../data/exhibits';
+
+interface Props {
+	exhibit: ExhibitMeta;
+	/** Overrides the catalogue title, for an exhibit with its own headline. */
+	title?: string;
+	/** Overrides the catalogue claim, for an exhibit with its own opening. */
+	claim?: string;
+}
+
+const { exhibit, title = exhibit.title, claim = exhibit.claim } = Astro.props;
+---
+
+<!--
+	The head every exhibit opens with: the label, the headline, the claim and
+	the stack it is built on, with a graphic beside it. The graphic slot is
+	where each exhibit puts its own drawing.
+-->
+<header class="exhibit__head page">
+	<div class="exhibit__head-text">
+		<span class="eyebrow">Exhibit — {exhibit.navLabel}</span>
+		<h1>{title}</h1>
+		<p class="exhibit__claim">{claim}</p>
+		<div class="cluster exhibit__meta">
+			{exhibit.stack.map((item) => <Chip>{item}</Chip>)}
+			<a class="btn btn--small btn--ghost" href={sourceUrl(exhibit.source)} target="_blank" rel="noopener noreferrer">
+				Source for this exhibit
+			</a>
+		</div>
+	</div>
+	<div class="exhibit__head-graphic">
+		<slot />
+	</div>
+</header>

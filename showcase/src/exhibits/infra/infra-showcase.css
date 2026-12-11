@@ -1,16 +1,48 @@
 /* Private cloud page: the rack stage, the inventory list and the VLAN
    diagram. */
 
+/* The cabinet and what is in it, side by side, the way the AGV's demo puts
+   the scene beside the network diagram. */
+
 .rack-stage {
-	position: relative;
+	display: grid;
+	gap: var(--space-4);
+	grid-template-columns: 1fr;
+	align-items: start;
+}
+
+@media (min-width: 62rem) {
+	.rack-stage {
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	}
 }
 
 .rack-stage__canvas {
 	width: 100%;
-	aspect-ratio: 4 / 5;
+	aspect-ratio: 3 / 4;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
 	background: radial-gradient(120% 90% at 50% 10%, rgba(110, 168, 255, 0.08), transparent 60%), var(--bg);
 	touch-action: pan-y;
 	cursor: grab;
+}
+
+.rack-stage__panel {
+	padding: var(--space-5);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--bg-2);
+}
+
+.rack-stage__panel h3 {
+	font-size: var(--step-1);
+}
+
+.rack-stage__panel p {
+	margin-top: var(--space-3);
+	color: var(--muted);
+	font-size: var(--step--1);
+	line-height: 1.7;
 }
 
 .rack-stage__canvas:active {
@@ -25,9 +57,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--space-2);
-	padding: var(--space-3);
-	border-top: 1px solid var(--line);
-	background: var(--bg-2);
+	margin-top: var(--space-5);
 }
 
 .rack-stage__views .btn[aria-pressed='true'] {

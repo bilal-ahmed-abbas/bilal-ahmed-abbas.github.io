@@ -5,9 +5,9 @@ import './infra-showcase.css';
 import { RACK } from './rack';
 import { RULES, ZONES } from './data';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import Chip from '../../components/Chip.astro';
+import ExhibitHead from '../../components/ExhibitHead.astro';
+import SignalGraphic from '../../components/SignalGraphic.astro';
 import { exhibitBySlug } from '../../data/exhibits';
-import { sourceUrl } from '../../data/site';
 
 const exhibit = exhibitBySlug('infra')!;
 
@@ -37,43 +37,30 @@ const views = [
 		<a href="#power">Power</a>
 	</nav>
 
-	<section class="show-hero" id="rack">
-		<div class="show-hero__grid">
-			<div>
-				<span class="eyebrow">Exhibit — private cloud</span>
-				<h1>Everything I run, in one 20U cabinet.</h1>
-				<p class="exhibit__claim">
-					Networking at the top, compute and storage below it, empty rails in the middle for the next thing, and
-					the UPS at the bottom. Every service on this site is served by something in this cabinet.
-				</p>
-				<div class="cluster exhibit__meta">
-					{exhibit.stack.map((item) => <Chip>{item}</Chip>)}
-					<a class="btn btn--small btn--ghost" href={sourceUrl(exhibit.source)} target="_blank" rel="noopener noreferrer">
-						Source for this exhibit
-					</a>
-				</div>
-				<div class="cluster exhibit__actions">
-					<a class="btn btn--primary" href="#contents">What is in it</a>
-					<a class="btn" href="#network">How it is segmented</a>
-				</div>
-				<ul class="show-hero__facts">
-					<li><strong>20U</strong> cabinet height</li>
-					<li><strong>7</strong> devices in service</li>
-					<li><strong>50 TB</strong> of storage</li>
-					<li><strong>8U</strong> left for the next build</li>
-				</ul>
-				<p class="show-scroll-cue">Scroll</p>
-			</div>
+	<ExhibitHead
+		exhibit={exhibit}
+		title="Everything I run, in one 20U cabinet."
+		claim="Networking at the top, compute and storage below it, empty rails in the middle for the next thing, and the UPS at the bottom. Every service on this site is served by something in this cabinet."
+	>
+		<SignalGraphic variant="infra" label="Animated diagram of the segmented network this cabinet runs" />
+	</ExhibitHead>
 
-			<figure class="show-figure" data-reveal>
-				<div class="rack-stage">
-					<canvas
-						class="rack-stage__canvas"
-						data-rack-canvas
-						tabindex="0"
-						role="img"
-						aria-label="A 3D render of a 20U server rack: patch panel, switch and firewall at the top, NAS, hypervisor and an inference node below, empty rails in the middle, and a UPS at the bottom."
-					></canvas>
+	<div class="show-feature" id="rack">
+		<figure class="show-figure" data-reveal>
+			<div class="rack-stage">
+				<canvas
+					class="rack-stage__canvas"
+					data-rack-canvas
+					tabindex="0"
+					role="img"
+					aria-label="A 3D render of a 20U server rack: patch panel, switch and firewall at the top, NAS, hypervisor and an inference node below, empty rails in the middle, and a UPS at the bottom."
+				></canvas>
+				<div class="rack-stage__panel">
+					<h3>Twenty units, one cabinet.</h3>
+					<p>
+						Three units of networking at the top: the patch panel, the switch and the firewall. Five units of
+						compute and storage below them, eight units of empty rails in the middle, and the UPS at the bottom.
+					</p>
 					<div class="rack-stage__views" role="group" aria-label="Camera views">
 						{
 							views.map((view, index) => (
@@ -84,12 +71,12 @@ const views = [
 						}
 					</div>
 				</div>
-				<figcaption class="show-figure__caption">
-					Drag to orbit, click a unit to inspect it, or use the views. The drive and switch lights are running.
-				</figcaption>
-			</figure>
-		</div>
-	</section>
+			</div>
+			<figcaption class="show-figure__caption">
+				Drag to orbit, click a unit to inspect it, or use the views. The drive and switch lights are running.
+			</figcaption>
+		</figure>
+	</div>
 
 	<section class="show-section" id="contents">
 		<div class="show-section__head" data-reveal>

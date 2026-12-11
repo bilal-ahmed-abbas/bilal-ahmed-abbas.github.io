@@ -132,11 +132,11 @@ export function createRack(canvas: HTMLCanvasElement): RackHandle | null {
 	const poster = posterMode();
 
 	const stage: Stage | null = createStage(canvas, {
-		radius: poster ? 2.45 : 2.05,
+		radius: poster ? 2.45 : 2.55,
 		azimuth: poster ? 0.44 : 0.42,
-		polar: poster ? 1.32 : 1.4,
-		target: poster ? [0, 0.52, 0] : [0, 0.6, 0],
-		fov: poster ? 40 : 42,
+		polar: poster ? 1.32 : 1.38,
+		target: poster ? [0, 0.52, 0] : [0, 0.58, 0],
+		fov: poster ? 40 : 40,
 		background: 0x081426,
 	});
 

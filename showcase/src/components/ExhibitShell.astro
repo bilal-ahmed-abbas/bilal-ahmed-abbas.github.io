@@ -1,9 +1,8 @@
 ---
 import Breadcrumb from './Breadcrumb.astro';
-import Chip from './Chip.astro';
+import ExhibitHead from './ExhibitHead.astro';
 import SignalGraphic, { type GraphicVariant } from './SignalGraphic.astro';
 import { url } from '../lib/urls';
-import { sourceUrl } from '../data/site';
 import type { ExhibitMeta } from '../data/exhibits';
 
 interface Props {
@@ -37,22 +36,9 @@ const variant = variants[exhibit.slug] ?? 'infra';
 	<a href="#safety">Safety</a>
 </nav>
 
-<header class="exhibit__head page">
-	<div class="exhibit__head-text">
-		<span class="eyebrow">Exhibit — {exhibit.navLabel}</span>
-		<h1>{exhibit.title}</h1>
-		<p class="exhibit__claim">{exhibit.claim}</p>
-		<div class="cluster exhibit__meta">
-			{exhibit.stack.map((item) => <Chip>{item}</Chip>)}
-			<a class="btn btn--small btn--ghost" href={sourceUrl(exhibit.source)} target="_blank" rel="noopener noreferrer">
-				Source for this exhibit
-			</a>
-		</div>
-	</div>
-	<div class="exhibit__head-graphic">
-		<SignalGraphic variant={variant} label={`Animated diagram for the ${exhibit.title} exhibit`} />
-	</div>
-</header>
+<ExhibitHead exhibit={exhibit}>
+	<SignalGraphic variant={variant} label={`Animated diagram for the ${exhibit.title} exhibit`} />
+</ExhibitHead>
 
 <div class="page">
 	<section class="exhibit__demo" id="demo" aria-label="Interactive demonstration">
