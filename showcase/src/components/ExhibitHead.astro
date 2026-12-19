@@ -1,4 +1,12 @@
 ---
+/*
+	The head every exhibit opens with: the label, the headline, the claim and
+	the stack it is built on. It runs the width of the page.
+
+	The explanation lives here rather than in the template on purpose: the
+	build strips comments from the output, and an HTML comment would fail the
+	comment check.
+*/
 import Chip from './Chip.astro';
 import { sourceUrl } from '../data/site';
 import type { ExhibitMeta } from '../data/exhibits';
@@ -14,10 +22,6 @@ interface Props {
 const { exhibit, title = exhibit.title, claim = exhibit.claim } = Astro.props;
 ---
 
-<!--
-	The head every exhibit opens with: the label, the headline, the claim and
-	the stack it is built on. It runs the width of the page.
--->
 <header class="exhibit__head page">
 	<div class="exhibit__head-text">
 		<span class="eyebrow">Exhibit — {exhibit.navLabel}</span>
