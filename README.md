@@ -2,9 +2,9 @@
 
 The source for two things that live at [bilal-ahmed-abbas.github.io](https://bilal-ahmed-abbas.github.io/):
 
-1. **The main site** — a personal portfolio and blog. Hand-written HTML on the
-   [HTML5 UP Stellar](https://html5up.com/stellar/) template, with one
-   stylesheet of customisations and no build step.
+1. **The main site** — a personal portfolio and blog. Hand-written HTML, CSS
+   and JavaScript with no build step: a Canvas-animated hero, live code-drawn
+   exhibit previews, scroll reveals, self-hosted fonts and a matching blog.
 2. **The showcase** — an interactive skills showcase under
    [`/showcase/`](https://bilal-ahmed-abbas.github.io/showcase/), built with
    Astro, TypeScript and Three.js.
@@ -85,15 +85,17 @@ and publishes it to GitHub Pages. The repository's Pages source must be set to
   figure cannot be checked, it does not appear.
 - **Exhibits demonstrate techniques with generic content.** No client markup,
   assets, internal screens or code.
-- **`assets/css/main.css` is not regenerated from `assets/sass/`.** The compiled
-  CSS carries hand-edits the SCSS source does not, and rebuilding it would
-  silently revert them. All new styling for the main site goes into
-  `assets/css/custom.css`.
+- **Main site styling lives in `assets/css/site.css`** (with scripts in
+  `assets/js/site.js`). The legacy template files `main.css`, `custom.css` and
+  the jQuery scripts are no longer loaded by the homepage or blog; in
+  particular, do not regenerate `main.css` from `assets/sass/`, which is out of
+  sync with the compiled CSS.
 - **Quote YAML values that contain a colon**, or the content schema will fail.
 
 ## Credits
 
-The main site uses the [HTML5 UP Stellar](https://html5up.com/stellar/) template
-(CC BY 3.0), [Font Awesome](https://fontawesome.com/) icons and jQuery. The
-showcase uses [Astro](https://astro.build/), [Three.js](https://threejs.org/)
-and nothing else at runtime.
+The main site is built by hand, with **Inter Tight** and **Instrument Serif**
+(SIL Open Font License) self-hosted under `assets/fonts/`, and originally
+started from the [HTML5 UP Stellar](https://html5up.com/stellar/) template
+(CC BY 3.0). The showcase uses [Astro](https://astro.build/),
+[Three.js](https://threejs.org/) and nothing else at runtime.

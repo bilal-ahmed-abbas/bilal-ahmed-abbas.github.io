@@ -1,7 +1,8 @@
 # Blog
 
 The blog is plain, hand-written HTML. There is no build step and no
-dependencies — every file here is served exactly as it appears on disk.
+dependencies — every file here is served exactly as it appears on disk. It
+shares `assets/css/site.css` and `assets/js/site.js` with the homepage.
 
 ```
 blog/
@@ -25,8 +26,8 @@ They differ by depth, and this is the one thing that is easy to get wrong:
 
 | Page location | Stylesheet | Script |
 |---|---|---|
-| `/blog/index.html` | `../assets/css/custom.css` | `../assets/js/nav.js` |
-| `/blog/<slug>/index.html` | `../../assets/css/custom.css` | `../../assets/js/nav.js` |
+| `/blog/index.html` | `../assets/css/site.css` | `../assets/js/site.js` |
+| `/blog/<slug>/index.html` | `../../assets/css/site.css` | `../../assets/js/site.js` |
 
 **3. Add the post to the index.**
 
