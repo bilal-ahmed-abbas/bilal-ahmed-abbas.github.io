@@ -1,94 +1,138 @@
-<!DOCTYPE HTML>
-
+<!DOCTYPE html>
 <html lang="en-GB">
-	<head>
-		<title>Blog — Bilal Ahmed Abbas</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Writing by Bilal Ahmed Abbas on software engineering, web development, the LAMP and MEVN stacks, and the accessibility and compliance work behind public-sector websites." />
-		<meta name="author" content="Bilal Ahmed Abbas" />
-		<meta name="theme-color" content="#061324" />
-		<meta name="google-site-verification" content="WV2R5iLmpaWeFyuN5ptsKOeWM1AZ0q7DnAiMQwZCNfI" />
-		<link rel="canonical" href="https://bilal-ahmed-abbas.github.io/blog/" />
-		<link rel="stylesheet" href="../assets/css/main.css" />
-		<link rel="stylesheet" href="../assets/css/custom.css" />
-		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-dark page-blog">
+<head>
+	<title>Blog — Bilal Ahmed Abbas</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="Writing by Bilal Ahmed Abbas on software engineering, web development, the LAMP and MEVN stacks, and the accessibility and compliance work behind public-sector websites." />
+	<meta name="author" content="Bilal Ahmed Abbas" />
+	<meta name="theme-color" content="#07060d" />
+	<meta name="color-scheme" content="dark" />
+	<meta name="google-site-verification" content="WV2R5iLmpaWeFyuN5ptsKOeWM1AZ0q7DnAiMQwZCNfI" />
+	<link rel="canonical" href="https://bilal-ahmed-abbas.github.io/blog/" />
+	<script>
+		document.documentElement.classList.add('js');
+	</script>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+	<link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body class="page-blog">
 
-		<a class="skip-link" href="#main">Skip to content</a>
+	<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+	<div class="grain" aria-hidden="true"></div>
+	<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+	<a class="skip-link" href="#main">Skip to content</a>
 
-					<nav id="nav">
-						<a class="nav-brand" href="../index.html">Bilal Ahmed Abbas</a>
-						<button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu">
-							<span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-							<span class="nav-toggle-text">Menu</span>
-						</button>
-						<ul id="nav-list">
-							<li><a href="../index.html">Home</a></li>
-							<li><a href="index.html" class="active">Blog</a></li>
-						</ul>
-					</nav>
+	<header class="nav-wrap" id="top">
+		<a class="brand" href="../index.html" aria-label="Bilal Ahmed Abbas — home">
+			<span class="brand-mark" aria-hidden="true">B</span>
+			<span class="brand-text">Bilal<span class="brand-accent">.</span></span>
+		</a>
+		<nav class="nav-pill" id="primary-nav" aria-label="Primary">
+			<ul class="nav-links">
+				<li><a href="../index.html#about">About</a></li>
+				<li><a href="../index.html#showcase">Showcase</a></li>
+				<li><a href="../index.html#experience">Experience</a></li>
+				<li><a href="../index.html#work">Work</a></li>
+				<li><a href="../index.html#writing">Writing</a></li>
+				<li><a href="index.html" class="is-active" aria-current="page">Blog</a></li>
+			</ul>
+		</nav>
+		<a class="nav-cta" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+		<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+			<span></span><span></span>
+		</button>
+	</header>
 
-				<!-- Main -->
-					<div id="main">
+	<div class="mobile-menu" id="mobile-menu" inert>
+		<nav aria-label="Mobile">
+			<a href="../index.html#about"><span>01</span> About</a>
+			<a href="../index.html#showcase"><span>02</span> Showcase</a>
+			<a href="../index.html#experience"><span>03</span> Experience</a>
+			<a href="../index.html#work"><span>04</span> Work</a>
+			<a href="../index.html#writing"><span>05</span> Writing</a>
+			<a href="index.html"><span>06</span> Blog</a>
+			<a href="../index.html#contact"><span>07</span> Contact</a>
+		</nav>
+		<p class="mobile-menu-foot">IET accredited computer engineer · Based in the UK</p>
+	</div>
 
-						<div class="page-header">
-							<h1>Blog</h1>
-							<p>Notes on the work, the stack and the things I learn along the way.</p>
-						</div>
+	<main id="main" class="blog-main">
+		<section class="container blog-hero">
+			<span class="eyebrow" data-reveal><i>Blog</i> Notes &amp; ideas</span>
+			<h1 data-reveal style="--delay: 60ms">Writing from the <em>workbench</em>.</h1>
+			<p data-reveal style="--delay: 140ms">Notes on the work, the stack and the things I learn along the way.</p>
+		</section>
 
-						<section class="main special">
-							<ul class="post-list">
-								<li class="post-card">
-									<div class="post-meta">
-										<time datetime="2026-11-28">28 November 2026</time>
-										<span class="post-tag">Engineering</span>
-									</div>
-									<h3><a href="from-arduino-to-production/">From an Arduino neural network to production</a></h3>
-									<p>What my final-year AGV project taught me about shipping software that real people depend on.</p>
-									<a class="post-more" href="from-arduino-to-production/">Read the post &rarr;</a>
-								</li>
-								<li class="post-card">
-									<div class="post-meta">
-										<time datetime="2026-11-28">28 November 2026</time>
-										<span class="post-tag">Homelab</span>
-									</div>
-									<h3><a href="homelab/01/">Homelab series</a></h3>
-									<p>Recording my journey of home networking, servers and AI projects.</p>
-									<a class="post-more" href="homelab/01/">Read the post &rarr;</a>
-								</li>								
-							</ul>
-						</section>
-
+		<section class="container" aria-label="Posts">
+			<div class="blog-list">
+				<a class="post-card spotlight" href="from-arduino-to-production/" style="--accent: #ff7a59; --accent-2: #7c5cff;" data-reveal>
+					<div class="post-visual" aria-hidden="true">
+						<canvas data-scene="post-arduino"></canvas>
 					</div>
+					<div class="post-body">
+						<div class="post-meta">
+							<time datetime="2026-11-28">28 November 2026</time>
+							<span class="post-tag">Engineering</span>
+						</div>
+						<h2 style="font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.12;">From an Arduino neural network to production</h2>
+						<p>What my final-year AGV project taught me about shipping software that real people depend on.</p>
+						<span class="text-link">Read the post
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+						</span>
+					</div>
+				</a>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<section>
-							<h2>Important information</h2>
-							<p>I am based in the UK 🇬🇧.</p>
-							<p>Please note that all copyrights to any used images belong to the relevant company(s). This website is fully compliant with GDPR and Accessible to WCAG 2.2 standards.</p>
-						</section>
-						<section>
-							<h2>Connect with me</h2>
-							<ul class="icons">
-								<li><a href="https://www.linkedin.com/in/bilalahmedabbas/" class="icon brands fa-linkedin alt" target="_blank" rel="noopener noreferrer"><span class="label">LinkedIn</span></a></li>
-								<li><a href="https://github.com/bilibilal1" class="icon brands fa-github alt" target="_blank" rel="noopener noreferrer"><span class="label">GitHub</span></a></li>
-								<li><a href="mailto:bilibilal@proton.me" class="icon solid fa-envelope alt"><span class="label">Email</span></a></li>
-								<li><a href="../index.html" class="icon solid fa-home alt"><span class="label">Home</span></a></li>
-							</ul>
-						</section>
-						<p class="copyright">&copy; Bilal Ahmed Abbas.</p>
-					</footer>
-
+				<a class="post-card spotlight" href="homelab/01/" style="--accent: #34e0c4; --accent-2: #5aa7ff; --delay: 100ms" data-reveal>
+					<div class="post-visual" aria-hidden="true">
+						<canvas data-scene="post-homelab"></canvas>
+					</div>
+					<div class="post-body">
+						<div class="post-meta">
+							<time datetime="2026-11-28">28 November 2026</time>
+							<span class="post-tag">Homelab</span>
+						</div>
+						<h2 style="font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.12;">Homelab series — 01</h2>
+						<p>Recording my journey of home networking, servers and AI projects.</p>
+						<span class="text-link">Read the post
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+						</span>
+					</div>
+				</a>
 			</div>
+		</section>
+	</main>
 
-		<!-- Scripts -->
-			<script src="../assets/js/nav.js"></script>
+	<footer class="site-footer">
+		<div class="container footer-grid">
+			<div class="footer-brand">
+				<a class="brand" href="../index.html" aria-label="Bilal Ahmed Abbas — home">
+					<span class="brand-mark" aria-hidden="true">B</span>
+					<span class="brand-text">Bilal<span class="brand-accent">.</span></span>
+				</a>
+				<p>Computer engineer &amp; full-stack developer.<br />Designing and building for the web from the UK.</p>
+			</div>
+			<div class="footer-col">
+				<h4>Explore</h4>
+				<a href="../index.html">Home</a>
+				<a href="../index.html#showcase">Showcase</a>
+				<a href="../index.html#work">Selected work</a>
+				<a href="index.html">Writing</a>
+			</div>
+			<div class="footer-col">
+				<h4>Connect</h4>
+				<a href="https://www.linkedin.com/in/bilalahmedabbas/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+				<a href="https://github.com/bilibilal1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+				<a href="mailto:bilibilal@proton.me">Email</a>
+			</div>
+		</div>
+		<div class="container footer-bottom">
+			<p>&copy; <span id="year">2026</span> Bilal Ahmed Abbas. All rights reserved.</p>
+			<p class="footer-note">Logos and company names belong to their respective owners. Built with accessibility and GDPR-conscious design in mind.</p>
+		</div>
+	</footer>
 
-	</body>
+	<script src="../assets/js/site.js"></script>
+</body>
 </html>

@@ -44,7 +44,7 @@ export const exhibits: ExhibitMeta[] = [
 			'A console that asks its questions as you scroll and answers on the same screen: what runs, what was trained, and where it lands at work.',
 		stack: ['llama.cpp', 'Quantisation', 'TypeScript', 'Evaluation', 'Console UI'],
 		source: 'src/exhibits/ai/',
-		caseStudies: ['ai-systems'],
+		caseStudies: [],
 	},
 	{
 		slug: 'infra',
@@ -56,7 +56,7 @@ export const exhibits: ExhibitMeta[] = [
 			'Six VLANs around a firewall, with traffic that has to cross it. Change a rule, switch prevention off, connect the VPN, stop a VM or fill the storage and watch what happens.',
 		stack: ['Three.js', 'WebGL', 'TypeScript', 'State machines', 'Accessibility'],
 		source: 'src/exhibits/infra/',
-		caseStudies: ['private-cloud'],
+		caseStudies: [],
 	},
 ];
 

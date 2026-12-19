@@ -73,7 +73,7 @@
 
 /* On a very narrow screen the suffix is the first thing to go. */
 @media (max-width: 26rem) {
-	.site-brand span {
+	.site-brand__suffix {
 		display: none;
 	}
 }

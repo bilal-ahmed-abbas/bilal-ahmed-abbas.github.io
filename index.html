@@ -1,317 +1,748 @@
-<!DOCTYPE HTML>
-
+<!DOCTYPE html>
 <html lang="en-GB">
-	<head>
-		<title>Bilal Ahmed Abbas — Computer Engineer &amp; Full-stack Developer</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Portfolio of Bilal Ahmed Abbas, an IET accredited computer engineer and full stack developer (LAMP and MEVN) working across web development, CMS and CRM platforms, APIs and AI migration." />
-		<meta name="author" content="Bilal Ahmed Abbas" />
-		<meta name="theme-color" content="#061324" />
-		<meta name="google-site-verification" content="WV2R5iLmpaWeFyuN5ptsKOeWM1AZ0q7DnAiMQwZCNfI" />
-		<script>
-			// Marks that scripting is available, so the reveal animation can be
-			// treated as an enhancement rather than a requirement.
-			document.documentElement.classList.add('js');
-		</script>
-		<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/custom.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload is-dark">
+<head>
+	<title>Bilal Ahmed Abbas — Computer Engineer &amp; Full-stack Developer</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="Portfolio of Bilal Ahmed Abbas, an IET accredited computer engineer and full-stack developer (LAMP and MEVN) working across web development, CMS and CRM platforms, APIs and AI migration." />
+	<meta name="author" content="Bilal Ahmed Abbas" />
+	<meta name="theme-color" content="#07060d" />
+	<meta name="color-scheme" content="dark" />
+	<meta name="google-site-verification" content="WV2R5iLmpaWeFyuN5ptsKOeWM1AZ0q7DnAiMQwZCNfI" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Bilal Ahmed Abbas — Computer Engineer &amp; Full-stack Developer" />
+	<meta property="og:description" content="Ideas, engineered into remarkable digital experiences. Interactive showcase, selected work and writing by Bilal Ahmed Abbas." />
+	<meta property="og:url" content="https://bilal-ahmed-abbas.github.io/" />
+	<meta property="og:image" content="https://bilal-ahmed-abbas.github.io/showcase/og/showcase.png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script>
+		// Marks scripting as available before first paint, so entrance
+		// animations can start hidden and still settle without JavaScript.
+		document.documentElement.classList.add('js');
+	</script>
+	<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+	<link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
 
-		<!-- A slow field of light behind the page. -->
-		<div class="aurora" aria-hidden="true">
-			<span></span><span></span><span></span>
-		</div>
+	<!-- Reading progress bar -->
+	<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
 
-		<a class="skip-link" href="#main">Skip to content</a>
+	<!-- Film grain overlay -->
+	<div class="grain" aria-hidden="true"></div>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+	<!-- Ambient cursor light (desktop) -->
+	<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
-					<nav id="nav">
-						<a class="nav-brand" href="index.html">Bilal Ahmed Abbas</a>
-						<button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu">
-							<span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-							<span class="nav-toggle-text">Menu</span>
-						</button>
-						<ul id="nav-list">
-							<li><a href="#intro" class="active">Introduction</a></li>
-							<li><a href="#first">Experience</a></li>
-							<li><a href="#work">Work</a></li>
-							<li><a href="#second">Education</a></li>
-							<li><a href="#recommend">Recommendations</a></li>
-							<li><a href="showcase/" class="nav-external">Showcase</a></li>
-							<li><a href="blog/" class="nav-external">Blog</a></li>
-						</ul>
-					</nav>
+	<a class="skip-link" href="#main">Skip to content</a>
 
-				<!-- Main -->
-					<div id="main">
+	<!-- Navigation -->
+	<header class="nav-wrap" id="top">
+		<a class="brand" href="#top" aria-label="Bilal Ahmed Abbas — home">
+			<span class="brand-mark" aria-hidden="true">B</span>
+			<span class="brand-text">Bilal<span class="brand-accent">.</span></span>
+		</a>
+		<nav class="nav-pill" id="primary-nav" aria-label="Primary">
+			<ul class="nav-links">
+				<li><a href="#about">About</a></li>
+				<li><a href="#showcase">Showcase</a></li>
+				<li><a href="#experience">Experience</a></li>
+				<li><a href="#work">Work</a></li>
+				<li><a href="#writing">Writing</a></li>
+				<li><a href="blog/" class="nav-external">Blog <span aria-hidden="true">↗</span></a></li>
+			</ul>
+		</nav>
+		<a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+		<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+			<span></span><span></span>
+		</button>
+	</header>
 
-					<header id="header" class="alt">
-						<h1>Bilal Ahmed Abbas</h1>
-						<p>Computer Engineer | Full-stack (LAMP &amp; MEVN) developer | SCRUM &amp; Agile experienced </p>
-					</header>
+	<!-- Mobile menu overlay -->
+	<div class="mobile-menu" id="mobile-menu" inert>
+		<nav aria-label="Mobile">
+			<a href="#about"><span>01</span> About</a>
+			<a href="#showcase"><span>02</span> Showcase</a>
+			<a href="#experience"><span>03</span> Experience</a>
+			<a href="#work"><span>04</span> Work</a>
+			<a href="#writing"><span>05</span> Writing</a>
+			<a href="blog/"><span>06</span> Blog ↗</a>
+			<a href="#contact"><span>07</span> Contact</a>
+		</nav>
+		<p class="mobile-menu-foot">IET accredited computer engineer · Based in the UK</p>
+	</div>
 
+	<main id="main">
 
-					<!-- Introduction -->
-						<section id="intro" class="main special">
-							<div class="spotlight">
-								<div class="content">
-									<header class="major">
-										<h2>Summary</h2>
-									</header>
-									<p>An IET accredited computer engineer, full stack developer (LAMP and MEVN) and digital professional looking to grow within the industry and work with inspiring projects and people. Experienced with SCRUM and Agile methodologies.</p>
-								</div>
-							</div>
-						</section>
+		<!-- ============================================================
+		     HERO
+		     ============================================================ -->
+		<section class="hero" id="home" aria-labelledby="hero-title">
+			<canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+			<div class="hero-vignette" aria-hidden="true"></div>
 
-					<!-- Showcase -->
-						<section id="showcase" class="main special">
-							<div class="showcase-band">
-								<div class="showcase-band__glow" aria-hidden="true"></div>
-								<header class="showcase-band__head">
-									<span class="showcase-band__kicker">Interactive showcase</span>
-									<h2>Three working exhibits, not a list of technologies.</h2>
-									<p>
-										A neural network from my final-year project driving the vehicle it was written for,
-										the graphics card the models run on, and a private cloud rendered as the rack it
-										actually lives in. All of it running, all of it keyboard operable.
-									</p>
-									<a class="button primary" href="showcase/">Open the showcase</a>
-								</header>
+			<div class="container hero-inner">
+				<p class="hero-status" data-reveal>
+					<span class="status-dot" aria-hidden="true"></span>
+					IET accredited computer engineer
+					<span class="status-sep" aria-hidden="true"></span>
+					Based in the UK
+				</p>
 
-								<ul class="showcase-band__grid">
-									<li class="showcase-card">
-										<a href="showcase/exhibits/agv/">
-											<span class="showcase-card__kicker">AGV</span>
-											<h3>The AGV, rebuilt in WebGL</h3>
-											<p>
-												A real neural network, ported line for line and trained live in your browser,
-												drive a 3D model of the vehicle it was written for.
-											</p>
-											<span class="showcase-card__tags">
-												<span>Three.js</span><span>WebGL</span><span>Training</span>
-											</span>
-										</a>
-									</li>
-									<li class="showcase-card">
-										<a href="showcase/exhibits/ai/">
-											<span class="showcase-card__kicker">AI</span>
-											<h3>Models I run, and models I train</h3>
-											<p>
-												The card the models run on, drawn in detail, and a console that asks its own
-												questions and answers them as you scroll.
-											</p>
-											<span class="showcase-card__tags">
-												<span>llama.cpp</span><span>Quantisation</span><span>Console UI</span>
-											</span>
-										</a>
-									</li>
-									<li class="showcase-card">
-										<a href="showcase/exhibits/infra/">
-											<span class="showcase-card__kicker">Private cloud</span>
-											<h3>A 20U rack, rendered</h3>
-											<p>
-												Networking at the top, compute and storage below it, empty rails in the middle
-												and the UPS at the bottom.
-											</p>
-											<span class="showcase-card__tags">
-												<span>Proxmox</span><span>OPNsense</span><span>VLANs</span>
-											</span>
-										</a>
-									</li>
-								</ul>
-							</div>
-						</section>
+				<h1 class="hero-title" id="hero-title" data-reveal style="--delay: 80ms">
+					Ideas, engineered<br />
+					into <em>remarkable</em><br />
+					digital experiences.
+				</h1>
 
-					<!-- First Section -->
-						<section id="first" class="main special">
-							<header class="major">
-								<h2>Professional Career</h2>
-							</header>
-							<ul class="features">
-								<li>
-									<span class="icon solid major style1 fa-code"></span>
-									<div class="img-wrapper">
-									<img src="images/logo-enfield-white.svg" alt="Enfield Council Logo" loading="lazy" decoding="async" />
-									</div>
-									<h3>Senior Digital Developer (Present)</h3>
-									<p>Design and develop cross-team solutions to improve customer experience. Triage issues, provide UX/UI guidance, manage CMS/CRM platforms. Lead AI and website migration projects, ensuring GDPR and accessibility compliance.</p>
-								</li>
-								<li>
-									<span class="icon major style3 fa-copy"></span>
-									<div class="img-wrapper">
-										<img src="images/LSBU-Logo_2023-v2.svg" alt="LSBU Logo" loading="lazy" decoding="async" />
-									</div>
-									<h3>Front End Developer</h3>
-									<p>Website administrator, author of several modules, widgets and web applications. Lead integrated APIs projects and facilitated CMS migration.</p>
-								</li>
-								<li>
-									<span class="icon major style5 fa-gem"></span>
-									<div class="img-wrapper">
-										<img src="images/unison-logo-black-and-white.png" style="max-height: 100%;" alt="Unison logo" loading="lazy" decoding="async" />
-									</div>
-									<h3>Elected Trade Union Rep</h3>
-									<p>Skilled in Employment Law, first point of contact for employee–employer disputes. Attend and facilitate HR meetings including disciplinaries, grievances and investigations.</p>
-								</li>
-							</ul>
-						</section>
+				<p class="hero-lead" data-reveal style="--delay: 180ms">
+					I'm <strong>Bilal Ahmed Abbas</strong> — a full-stack developer and computer engineer
+					crafting fast, accessible products from the interface down to the infrastructure.
+				</p>
 
-					<!-- Selected Work -->
-						<section id="work" class="main special">
-							<header class="major">
-								<h2>Selected Work</h2>
-								<p>A few things I have built, migrated and shipped.</p>
-							</header>
-
-							<ul class="project-grid">
-								<li class="project-card">
-									<h3>AI &amp; Website Migration Programme</h3>
-									<p class="project-role">Enfield Council</p>
-									<p>Lead the council's AI and website migration programme, delivering cross-team solutions that improve customer experience. Manage the CMS and CRM platforms, triage issues across teams and provide UX/UI guidance, with GDPR and accessibility compliance built in from the start.</p>
-									<ul class="chip-row">
-										<li class="chip">AI migration</li>
-										<li class="chip">CMS &amp; CRM</li>
-										<li class="chip">UX / UI</li>
-										<li class="chip">GDPR</li>
-										<li class="chip">WCAG 2.2</li>
-									</ul>
-									<p class="project-links"></p>
-								</li>
-								<li class="project-card">
-									<h3>Integrated API Platform &amp; CMS Migration</h3>
-									<p class="project-role">London South Bank University</p>
-									<p>Led the delivery of integrated API projects and facilitated the CMS migration for the university website. Authored a set of production modules, widgets and web applications, and administered the live site through its launch.</p>
-									<ul class="chip-row">
-										<li class="chip">APIs</li>
-										<li class="chip">CMS migration</li>
-										<li class="chip">Modules &amp; widgets</li>
-										<li class="chip">Web applications</li>
-									</ul>
-									<p class="project-links"></p>
-								</li>
-								<li class="project-card">
-									<h3>Automated Guided Vehicle with Neural Network</h3>
-									<p class="project-role">BEng (Hons) Computer Engineering — final year project</p>
-									<p>A GPS-guided vehicle driven by a neural network, built on Arduino. First Class. The repository holds the Arduino firmware, the training dataset, the companion Android app and the project Gantt chart.</p>
-									<ul class="chip-row">
-										<li class="chip">Arduino</li>
-										<li class="chip">C++</li>
-										<li class="chip">Neural networks</li>
-										<li class="chip">GPS</li>
-										<li class="chip">Android</li>
-									</ul>
-									<p class="project-links">
-										<a href="https://github.com/bilibilal1/AGV" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-									</p>
-								</li>
-								<li class="project-card">
-									<h3>This website</h3>
-									<p class="project-role">Portfolio — open source</p>
-									<p>The site you are reading. A dependency-free static build on the HTML5 UP Stellar template, with an accessible custom stylesheet, a keyboard and screen-reader friendly mobile navigation, and a hand-written blog.</p>
-									<ul class="chip-row">
-										<li class="chip">HTML</li>
-										<li class="chip">CSS</li>
-										<li class="chip">JavaScript</li>
-										<li class="chip">Accessibility</li>
-										<li class="chip">GitHub Pages</li>
-									</ul>
-									<p class="project-links">
-										<a href="https://github.com/bilal-ahmed-abbas/bilal-ahmed-abbas.github.io" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-									</p>
-								</li>
-							</ul>
-						</section>
-
-					<!-- Second Section -->
-						<section id="second" class="main special">
-							<header class="major">
-								<h2>Education &amp; Certifications</h2>
-							</header>
-							<div class="accordion">
-								<details>
-									<summary><strong>BEng (Hons) Computer Engineering</strong> — London South Bank University (2019–2021)</summary>
-									<div>
-										<p>First Class. Project: neural networks AI and GPS-guided vehicle. Optional Agile &amp; Cisco courses.</p>
-									</div>
-								</details>
-								<details>
-									<summary><strong>Undergraduate Foundation Programme</strong> — ONCAMPUS Cambridge (2018–2019)</summary>
-									<div>
-										<p>Physics (B), Pure Mathematics (A), Skills for Sciences (A).</p>
-									</div>
-								</details>
-								<details>
-									<summary><strong>Certifications &amp; Awards</strong></summary>
-									<div>
-										<ul>
-											<li>Agile Project Management — Google / Coursera (2022) — <a href="https://www.coursera.org/account/accomplishments/certificate/H73KLWGCPP7F" target="_blank" rel="noopener noreferrer">Certificate</a></li>
-											<li>Data Analytics Professional Certificate — Google (2021) — <a href="https://www.credly.com/badges/3da1a79d-e5a1-46d4-878c-a9d66c3a8aab" target="_blank" rel="noopener noreferrer">Badge</a></li>
-											<li>Highly Commended for Excellence — Engineers Without Borders (2019)</li>
-										</ul>
-									</div>
-								</details>
-							</div>
-						</section>
-
-						<section id="recommend" class="main special">
-							<header class="major">
-								<h2>Recommendations</h2>
-								<p>Trusted colleagues and project feedback.</p>
-							</header>
-							<div class="testimonials">
-								<article class="testimonial">
-									<p>"I worked with Bilal as his manager on the Enfield Council Web Team for nearly 5 years. Bilal and I shared many successes over these years. Throughout all my interactions with Bilal, he has always demonstrated integrity, common sense, critical and creative thinking and a commitment to delivering excellence in his code and professional relationships. Bilal is an excellent all-around technologist who is able to contribute on nearly every level of the stack. He's also personally a nice guy who is a great team member. I count myself as fortunate to have been Bilal's manager during our time together at Enfield."</p>
-									<cite>— Josh Somma, Web Manager</cite>
-								</article>
-								<article class="testimonial">
-									<p>"Bilal joined my team at London South Bank University when I was on a 12-month maternity cover contract. He is an exceptional person: extremely intelligent, hardworking, collaborative, and an absolute pleasure to work with. Bilal has a superb mix of advanced technical knowledge and a passion for the importance of the user experience at the front end of a website. He was a real asset to my team and I would have no hesitation in recommending him to future employers."</p>
-									<cite>— Barbara Grehs, Senior Digital Marketing Manager</cite>
-								</article>
-								<article class="testimonial">
-									<p>"Great to have Bilal in the Web team. Highly innovative and always approached projects with positive intent to enhance web content and improve user experience."</p>
-									<cite>— Sukh Chonk, Director of Marketing and Recruitmant</cite>
-								</article>
-							</div>
-						</section>
-
+				<div class="hero-actions" data-reveal style="--delay: 280ms">
+					<a class="btn btn-primary magnetic" href="#showcase">
+						<span class="btn-label">Explore the showcase</span>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+					</a>
+					<a class="btn btn-glass magnetic" href="#work">
+						<span class="btn-label">View selected work</span>
+					</a>
 				</div>
 
-			<!-- Footer -->
-				<footer id="footer">
-					<section>
-						<h2>Important information</h2>
-						<p>I am based in the UK 🇬🇧.</p>
-						<p>Please note that all copyrights to any used images belong to the relevant company(s). This website is fully compliant with GDPR and Accessible to WCAG 2.2 standards.</p>
-					</section>
-					<section>
-						<h2>Connect with me</h2>
-						<ul class="icons">
-							<li><a href="https://www.linkedin.com/in/bilalahmedabbas/" class="icon brands fa-linkedin alt" target="_blank" rel="noopener noreferrer"><span class="label">LinkedIn</span></a></li>
-							<li><a href="https://github.com/bilibilal1" class="icon brands fa-github alt" target="_blank" rel="noopener noreferrer"><span class="label">GitHub</span></a></li>
-							<li><a href="mailto:bilibilal@proton.me" class="icon solid fa-envelope alt"><span class="label">Email</span></a></li>
-							<li><a href="blog/" class="icon solid fa-newspaper alt"><span class="label">Blog</span></a></li>
-						</ul>
-					</section>
-					<p class="copyright">&copy; Bilal Ahmed Abbas.</p>
-				</footer>
+				<div class="hero-meta" data-reveal style="--delay: 380ms">
+					<div><span class="hero-meta-k">Focus</span><span class="hero-meta-v">Full-stack · AI · 3D Web</span></div>
+					<div><span class="hero-meta-k">Stack</span><span class="hero-meta-v">LAMP · MEVN · TypeScript</span></div>
+					<div><span class="hero-meta-k">Currently</span><span class="hero-meta-v">Senior Digital Developer</span></div>
+				</div>
+			</div>
 
+			<a class="scroll-cue" href="#about" aria-label="Scroll to about">
+				<span class="scroll-cue-line" aria-hidden="true"></span>
+				<span>Scroll to explore</span>
+			</a>
+		</section>
+
+		<!-- ============================================================
+		     MARQUEE
+		     ============================================================ -->
+		<div class="ticker" aria-hidden="true">
+			<div class="ticker-track">
+				<div class="ticker-group">
+					<span>Full-stack Development</span><i></i>
+					<span>Three.js &amp; WebGL</span><i></i>
+					<span>Neural Networks</span><i></i>
+					<span>LAMP &amp; MEVN</span><i></i>
+					<span>Private Cloud</span><i></i>
+					<span>CMS &amp; CRM</span><i></i>
+					<span>API Integration</span><i></i>
+					<span>Canvas &amp; Motion</span><i></i>
+					<span>AI Systems</span><i></i>
+					<span>Design Systems</span><i></i>
+				</div>
+				<div class="ticker-group">
+					<span>Full-stack Development</span><i></i>
+					<span>Three.js &amp; WebGL</span><i></i>
+					<span>Neural Networks</span><i></i>
+					<span>LAMP &amp; MEVN</span><i></i>
+					<span>Private Cloud</span><i></i>
+					<span>CMS &amp; CRM</span><i></i>
+					<span>API Integration</span><i></i>
+					<span>Canvas &amp; Motion</span><i></i>
+					<span>AI Systems</span><i></i>
+					<span>Design Systems</span><i></i>
+				</div>
+			</div>
 		</div>
 
-	<!-- Scripts -->
-		<script src="assets/js/jquery.min.js"></script>
-		<script src="assets/js/jquery.scrollex.min.js"></script>
-		<script src="assets/js/jquery.scrolly.min.js"></script>
-		<script src="assets/js/browser.min.js"></script>
-		<script src="assets/js/breakpoints.min.js"></script>
-		<script src="assets/js/util.js"></script>
-		<script src="assets/js/main.js"></script>
-		<script src="assets/js/nav.js"></script>
-		<script src="assets/js/showcase.js"></script>
+		<!-- ============================================================
+		     ABOUT
+		     ============================================================ -->
+		<section class="section about" id="about" aria-labelledby="about-title">
+			<div class="container about-grid">
+				<div class="about-art" data-reveal>
+					<div class="orb orb-back" aria-hidden="true"></div>
+					<div class="orb orb-front" aria-hidden="true"></div>
+					<div class="about-card glass">
+						<div class="about-card-top">
+							<span class="mono-tag">~/bilal</span>
+							<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+						</div>
+						<p class="about-code"><span class="c-pink">const</span> engineer <span class="c-dim">=</span> {</p>
+						<p class="about-code indent"><span class="c-aqua">mindset</span>: <span class="c-amber">'curious'</span>,</p>
+						<p class="about-code indent"><span class="c-aqua">craft</span>: <span class="c-amber">'detail-obsessed'</span>,</p>
+						<p class="about-code indent"><span class="c-aqua">stack</span>: [<span class="c-amber">'LAMP'</span>, <span class="c-amber">'MEVN'</span>],</p>
+						<p class="about-code indent"><span class="c-aqua">shipping</span>: <span class="c-violet">true</span>,</p>
+						<p class="about-code">};</p>
+						<p class="about-code about-cursor"><span class="c-dim">▍</span></p>
+					</div>
+					<div class="float-chip chip-a">IET accredited</div>
+					<div class="float-chip chip-b">First Class BEng</div>
+					<div class="float-chip chip-c">SCRUM &amp; Agile</div>
+				</div>
 
-	</body>
+				<div class="about-copy">
+					<span class="eyebrow" data-reveal><i>01</i> About</span>
+					<h2 class="section-title" id="about-title" data-reveal>
+						Engineer by training.<br /><em>Maker</em> by instinct.
+					</h2>
+					<p class="lead" data-reveal>
+						An IET accredited computer engineer, full stack developer (LAMP and MEVN) and digital
+						professional looking to grow within the industry and work with inspiring projects and
+						people. Experienced with SCRUM and Agile methodologies.
+					</p>
+					<p class="muted" data-reveal>
+						From leading a council's AI and website migration programme to rendering a private cloud
+						in the browser, I care about the whole picture: the interface, the systems beneath it,
+						and the people who depend on both.
+					</p>
+
+					<div class="fact-grid">
+						<div class="fact" data-reveal style="--delay: 40ms">
+							<span class="fact-value grad-text">IET</span>
+							<span class="fact-label">Accredited computer engineer</span>
+						</div>
+						<div class="fact" data-reveal style="--delay: 100ms">
+							<span class="fact-value grad-text">First</span>
+							<span class="fact-label">Class BEng (Hons), LSBU</span>
+						</div>
+						<div class="fact" data-reveal style="--delay: 160ms">
+							<span class="fact-value grad-text">Full-stack</span>
+							<span class="fact-label">LAMP &amp; MEVN ecosystems</span>
+						</div>
+						<div class="fact" data-reveal style="--delay: 220ms">
+							<span class="fact-value grad-text">Agile</span>
+							<span class="fact-label">SCRUM experienced</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================
+		     SHOWCASE
+		     ============================================================ -->
+		<section class="section showcase" id="showcase" aria-labelledby="showcase-title">
+			<div class="showcase-glow" aria-hidden="true"></div>
+			<div class="container">
+				<div class="section-head">
+					<span class="eyebrow" data-reveal><i>02</i> Interactive Showcase</span>
+					<h2 class="section-title" id="showcase-title" data-reveal>
+						Three working exhibits.<br /><em>Running</em>, not merely shown.
+					</h2>
+					<p class="lead section-head-side" data-reveal>
+						Not screenshots. Not videos. Real neural networks, graphics hardware and private cloud
+						infrastructure, rendered live in your browser.
+					</p>
+				</div>
+
+				<div class="exhibit-grid">
+					<article class="exhibit-card exhibit-card--feature tilt" style="--accent: #34e0c4; --accent-2: #7c5cff;" data-reveal>
+						<a class="exhibit-link" href="showcase/exhibits/agv/">
+							<div class="exhibit-visual">
+								<canvas data-scene="agv" aria-hidden="true"></canvas>
+								<div class="visual-top">
+									<span class="badge">01 · AGV</span>
+									<span class="live-pill"><i></i> Live simulation</span>
+								</div>
+							</div>
+							<div class="exhibit-body">
+								<h3>The AGV, rebuilt in WebGL</h3>
+								<p>
+									A real neural network from my final-year project, ported line for line and
+									trained live in your browser, driving a 3D model of the vehicle it was written for.
+								</p>
+								<ul class="tag-row">
+									<li>Three.js</li><li>WebGL</li><li>Web Workers</li><li>TypeScript</li>
+								</ul>
+								<span class="text-link">Open the exhibit
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+								</span>
+							</div>
+						</a>
+					</article>
+
+					<article class="exhibit-card tilt" style="--accent: #ff7a59; --accent-2: #ffc857; --delay: 100ms" data-reveal>
+						<a class="exhibit-link" href="showcase/exhibits/ai/">
+							<div class="exhibit-visual">
+								<canvas data-scene="ai" aria-hidden="true"></canvas>
+								<div class="visual-top">
+									<span class="badge">02 · AI</span>
+									<span class="live-pill"><i></i> Live console</span>
+								</div>
+							</div>
+							<div class="exhibit-body">
+								<h3>Models I run, and models I train</h3>
+								<p>
+									The graphics card the models run on, and a console that asks its own questions
+									and answers them as you scroll.
+								</p>
+								<ul class="tag-row">
+									<li>llama.cpp</li><li>Quantisation</li><li>Console UI</li>
+								</ul>
+								<span class="text-link">Open the exhibit
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+								</span>
+							</div>
+						</a>
+					</article>
+
+					<article class="exhibit-card tilt" style="--accent: #a3e635; --accent-2: #5aa7ff; --delay: 180ms" data-reveal>
+						<a class="exhibit-link" href="showcase/exhibits/infra/">
+							<div class="exhibit-visual">
+								<canvas data-scene="infra" aria-hidden="true"></canvas>
+								<div class="visual-top">
+									<span class="badge">03 · Private Cloud</span>
+									<span class="live-pill"><i></i> Live WebGL</span>
+								</div>
+							</div>
+							<div class="exhibit-body">
+								<h3>A private cloud, operated end to end</h3>
+								<p>
+									A 20U rack rendered in WebGL: networking at the top, compute and storage below
+									it, empty rails in the middle and the UPS at the bottom.
+								</p>
+								<ul class="tag-row">
+									<li>Proxmox</li><li>OPNsense</li><li>VLANs</li><li>WebGL</li>
+								</ul>
+								<span class="text-link">Open the exhibit
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+								</span>
+							</div>
+						</a>
+					</article>
+				</div>
+
+				<div class="showcase-foot" data-reveal>
+					<p>Case study, skills matrix and build colophon live inside the showcase.</p>
+					<a class="btn btn-glass magnetic" href="showcase/">
+						<span class="btn-label">Open the full showcase</span>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================
+		     EXPERIENCE
+		     ============================================================ -->
+		<section class="section experience" id="experience" aria-labelledby="experience-title">
+			<div class="container">
+				<div class="section-head">
+					<span class="eyebrow" data-reveal><i>03</i> Experience</span>
+					<h2 class="section-title" id="experience-title" data-reveal>
+						A career spent<br /><em>shipping</em> real things.
+					</h2>
+				</div>
+
+				<div class="exp-grid">
+					<article class="exp-card exp-card--feature" style="--accent: #7c5cff; --accent-2: #5aa7ff;" data-reveal>
+						<div class="exp-top">
+							<div class="logo-plate">
+								<img src="images/logo-enfield-white.svg" alt="Enfield Council" loading="lazy" decoding="async" width="185" height="92" />
+							</div>
+							<span class="exp-period">Present</span>
+						</div>
+						<div class="exp-content">
+							<h3>Senior Digital Developer</h3>
+							<p class="exp-org">Enfield Council</p>
+							<p>
+								Design and develop cross-team solutions to improve customer experience. Triage
+								issues, provide UX/UI guidance, manage CMS/CRM platforms. Lead AI and website
+								migration projects, ensuring GDPR and accessibility compliance.
+							</p>
+							<ul class="tag-row">
+								<li>AI migration</li><li>CMS &amp; CRM</li><li>UX / UI</li><li>GDPR</li>
+							</ul>
+						</div>
+					</article>
+
+					<article class="exp-card" style="--accent: #f472b6; --accent-2: #ff7a59; --delay: 100ms" data-reveal>
+						<div class="exp-top">
+							<div class="logo-plate logo-plate--wide">
+								<img src="images/LSBU-Logo_2023-v2.svg" alt="London South Bank University" loading="lazy" decoding="async" width="442" height="64" />
+							</div>
+						</div>
+						<div class="exp-content">
+							<h3>Front End Developer</h3>
+							<p class="exp-org">London South Bank University</p>
+							<p>
+								Website administrator, author of several modules, widgets and web applications.
+								Lead integrated API projects and facilitated CMS migration.
+							</p>
+							<ul class="tag-row">
+								<li>APIs</li><li>CMS migration</li><li>Web apps</li>
+							</ul>
+						</div>
+					</article>
+
+					<article class="exp-card" style="--accent: #34e0c4; --accent-2: #a3e635; --delay: 180ms" data-reveal>
+						<div class="exp-top">
+							<div class="logo-plate logo-plate--unison">
+								<img src="images/unison-logo-black-and-white.png" alt="Unison" loading="lazy" decoding="async" width="512" height="512" />
+							</div>
+						</div>
+						<div class="exp-content">
+							<h3>Elected Trade Union Rep</h3>
+							<p class="exp-org">Unison</p>
+							<p>
+								Skilled in Employment Law, first point of contact for employee–employer disputes.
+								Attend and facilitate HR meetings including disciplinaries, grievances and
+								investigations.
+							</p>
+							<ul class="tag-row">
+								<li>Employment Law</li><li>Advocacy</li><li>Facilitation</li>
+							</ul>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================
+		     SELECTED WORK
+		     ============================================================ -->
+		<section class="section work" id="work" aria-labelledby="work-title">
+			<div class="container">
+				<div class="section-head">
+					<span class="eyebrow" data-reveal><i>04</i> Selected Work</span>
+					<h2 class="section-title" id="work-title" data-reveal>
+						Built, migrated<br />and <em>shipped</em>.
+					</h2>
+					<p class="lead section-head-side" data-reveal>
+						A few things I have built, migrated and shipped — from public-sector platforms to
+						open-source experiments.
+					</p>
+				</div>
+
+				<div class="work-grid">
+					<article class="work-card work-card--wide spotlight" style="--accent: #7c5cff; --accent-2: #f472b6;" data-reveal>
+						<div class="work-top">
+							<span class="work-num">01</span>
+							<span class="work-role">Enfield Council</span>
+						</div>
+						<h3>AI &amp; Website Migration Programme</h3>
+						<p>
+							Lead the council's AI and website migration programme, delivering cross-team solutions
+							that improve customer experience. Manage the CMS and CRM platforms, triage issues across
+							teams and provide UX/UI guidance, with GDPR and accessibility compliance built in from
+							the start.
+						</p>
+						<ul class="tag-row">
+							<li>AI migration</li><li>CMS &amp; CRM</li><li>UX / UI</li><li>GDPR</li><li>WCAG 2.2</li>
+						</ul>
+					</article>
+
+					<article class="work-card spotlight" style="--accent: #f472b6; --accent-2: #ff7a59; --delay: 80ms" data-reveal>
+						<div class="work-top">
+							<span class="work-num">02</span>
+							<span class="work-role">London South Bank University</span>
+						</div>
+						<h3>Integrated API Platform &amp; CMS Migration</h3>
+						<p>
+							Led the delivery of integrated API projects and facilitated the CMS migration for the
+							university website. Authored a set of production modules, widgets and web applications,
+							and administered the live site through its launch.
+						</p>
+						<ul class="tag-row">
+							<li>APIs</li><li>CMS migration</li><li>Modules &amp; widgets</li><li>Web applications</li>
+						</ul>
+					</article>
+
+					<article class="work-card spotlight" style="--accent: #34e0c4; --accent-2: #5aa7ff; --delay: 120ms" data-reveal>
+						<div class="work-top">
+							<span class="work-num">03</span>
+							<span class="work-role">BEng (Hons) Final Year Project</span>
+						</div>
+						<h3>Automated Guided Vehicle with Neural Network</h3>
+						<p>
+							A GPS-guided vehicle driven by a neural network, built on Arduino. First Class. The
+							repository holds the Arduino firmware, the training dataset, the companion Android app
+							and the project Gantt chart.
+						</p>
+						<ul class="tag-row">
+							<li>Arduino</li><li>C++</li><li>Neural networks</li><li>GPS</li><li>Android</li>
+						</ul>
+						<a class="work-link" href="https://github.com/bilibilal1/AGV" target="_blank" rel="noopener noreferrer">
+							View on GitHub <span aria-hidden="true">↗</span>
+						</a>
+					</article>
+
+					<article class="work-card work-card--wide spotlight" style="--accent: #ffc857; --accent-2: #ff7a59; --delay: 160ms" data-reveal>
+						<div class="work-top">
+							<span class="work-num">04</span>
+							<span class="work-role">Portfolio — open source</span>
+						</div>
+						<h3>This website</h3>
+						<p>
+							The site you are reading. A hand-built static portfolio with a Canvas-animated hero,
+							live code-drawn exhibit previews and a WebGL-powered showcase — no framework, just
+							crafted HTML, CSS and JavaScript on GitHub Pages.
+						</p>
+						<ul class="tag-row">
+							<li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas</li><li>Astro</li><li>GitHub Pages</li>
+						</ul>
+						<a class="work-link" href="https://github.com/bilal-ahmed-abbas/bilal-ahmed-abbas.github.io" target="_blank" rel="noopener noreferrer">
+							View on GitHub <span aria-hidden="true">↗</span>
+						</a>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================
+		     WRITING
+		     ============================================================ -->
+		<section class="section writing" id="writing" aria-labelledby="writing-title">
+			<div class="container">
+				<div class="section-head">
+					<span class="eyebrow" data-reveal><i>05</i> Writing</span>
+					<h2 class="section-title" id="writing-title" data-reveal>
+						Notes from the <em>workbench</em>.
+					</h2>
+				</div>
+
+				<div class="post-grid">
+					<a class="post-card spotlight" href="blog/from-arduino-to-production/" style="--accent: #ff7a59; --accent-2: #7c5cff;" data-reveal>
+						<div class="post-visual post-visual--a" aria-hidden="true">
+							<canvas data-scene="post-arduino"></canvas>
+						</div>
+						<div class="post-body">
+							<div class="post-meta">
+								<time datetime="2026-11-28">28 November 2026</time>
+								<span class="post-tag">Engineering</span>
+							</div>
+							<h3>From an Arduino neural network to production</h3>
+							<p>
+								What my final-year AGV project taught me about shipping software that real people
+								depend on.
+							</p>
+							<span class="text-link">Read the post
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+							</span>
+						</div>
+					</a>
+
+					<a class="post-card spotlight" href="blog/homelab/01/" style="--accent: #34e0c4; --accent-2: #5aa7ff; --delay: 100ms" data-reveal>
+						<div class="post-visual post-visual--b" aria-hidden="true">
+							<canvas data-scene="post-homelab"></canvas>
+						</div>
+						<div class="post-body">
+							<div class="post-meta">
+								<time datetime="2026-11-28">28 November 2026</time>
+								<span class="post-tag">Homelab</span>
+							</div>
+							<h3>Homelab series — 01</h3>
+							<p>Recording my journey of home networking, servers and AI projects.</p>
+							<span class="text-link">Read the post
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+							</span>
+						</div>
+					</a>
+				</div>
+
+				<div class="writing-foot" data-reveal>
+					<a class="text-link" href="blog/">Browse all writing
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================
+		     EDUCATION
+		     ============================================================ -->
+		<section class="section education" id="education" aria-labelledby="education-title">
+			<div class="container edu-grid">
+				<div class="edu-intro">
+					<span class="eyebrow" data-reveal><i>06</i> Education &amp; Certifications</span>
+					<h2 class="section-title" id="education-title" data-reveal>
+						Foundations,<br /><em>continued</em>.
+					</h2>
+					<p class="muted" data-reveal>
+						Formal grounding in computer engineering, followed by a habit of learning whatever the
+						next problem asks for.
+					</p>
+				</div>
+
+				<div class="accordion" data-reveal>
+					<details class="acc-item" open>
+						<summary>
+							<span class="acc-year">2019 — 2021</span>
+							<span class="acc-title"><strong>BEng (Hons) Computer Engineering</strong><span>London South Bank University</span></span>
+							<span class="acc-icon" aria-hidden="true"></span>
+						</summary>
+						<div class="acc-body">
+							<div>
+								<p>First Class. Project: neural networks AI and GPS-guided vehicle. Optional Agile &amp; Cisco courses.</p>
+							</div>
+						</div>
+					</details>
+
+					<details class="acc-item">
+						<summary>
+							<span class="acc-year">2018 — 2019</span>
+							<span class="acc-title"><strong>Undergraduate Foundation Programme</strong><span>ONCAMPUS Cambridge</span></span>
+							<span class="acc-icon" aria-hidden="true"></span>
+						</summary>
+						<div class="acc-body">
+							<div>
+								<p>Physics (B), Pure Mathematics (A), Skills for Sciences (A).</p>
+							</div>
+						</div>
+					</details>
+
+					<details class="acc-item">
+						<summary>
+							<span class="acc-year">Certifications</span>
+							<span class="acc-title"><strong>Certifications &amp; Awards</strong><span>Continuous learning</span></span>
+							<span class="acc-icon" aria-hidden="true"></span>
+						</summary>
+						<div class="acc-body">
+							<div>
+								<ul class="cert-list">
+									<li>Agile Project Management — Google / Coursera (2022) — <a href="https://www.coursera.org/account/accomplishments/certificate/H73KLWGCPP7F" target="_blank" rel="noopener noreferrer">Certificate ↗</a></li>
+									<li>Data Analytics Professional Certificate — Google (2021) — <a href="https://www.credly.com/badges/3da1a79d-e5a1-46d4-878c-a9d66c3a8aab" target="_blank" rel="noopener noreferrer">Badge ↗</a></li>
+									<li>Highly Commended for Excellence — Engineers Without Borders (2019)</li>
+								</ul>
+							</div>
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================
+		     RECOMMENDATIONS
+		     ============================================================ -->
+		<section class="section recommend" id="recommend" aria-labelledby="recommend-title">
+			<div class="container">
+				<div class="section-head">
+					<span class="eyebrow" data-reveal><i>07</i> Recommendations</span>
+					<h2 class="section-title" id="recommend-title" data-reveal>
+						Trusted by the people<br />I've <em>worked</em> with.
+					</h2>
+				</div>
+
+				<div class="quote-grid">
+					<figure class="quote-card spotlight" style="--accent: #7c5cff; --accent-2: #5aa7ff;" data-reveal>
+						<span class="quote-mark" aria-hidden="true">“</span>
+						<blockquote>
+							I worked with Bilal as his manager on the Enfield Council Web Team for nearly 5 years.
+							Bilal and I shared many successes over these years. Throughout all my interactions with
+							Bilal, he has always demonstrated integrity, common sense, critical and creative thinking
+							and a commitment to delivering excellence in his code and professional relationships.
+							Bilal is an excellent all-around technologist who is able to contribute on nearly every
+							level of the stack. He's also personally a nice guy who is a great team member. I count
+							myself as fortunate to have been Bilal's manager during our time together at Enfield.
+						</blockquote>
+						<figcaption>
+							<span class="avatar" aria-hidden="true">JS</span>
+							<span><strong>Josh Somma</strong><small>Web Manager</small></span>
+						</figcaption>
+					</figure>
+
+					<figure class="quote-card quote-card--offset spotlight" style="--accent: #f472b6; --accent-2: #ff7a59; --delay: 100ms" data-reveal>
+						<span class="quote-mark" aria-hidden="true">“</span>
+						<blockquote>
+							Bilal joined my team at London South Bank University when I was on a 12-month maternity
+							cover contract. He is an exceptional person: extremely intelligent, hardworking,
+							collaborative, and an absolute pleasure to work with. Bilal has a superb mix of advanced
+							technical knowledge and a passion for the importance of the user experience at the front
+							end of a website. He was a real asset to my team and I would have no hesitation in
+							recommending him to future employers.
+						</blockquote>
+						<figcaption>
+							<span class="avatar" aria-hidden="true">BG</span>
+							<span><strong>Barbara Grehs</strong><small>Senior Digital Marketing Manager</small></span>
+						</figcaption>
+					</figure>
+
+					<figure class="quote-card spotlight" style="--accent: #34e0c4; --accent-2: #a3e635; --delay: 200ms" data-reveal>
+						<span class="quote-mark" aria-hidden="true">“</span>
+						<blockquote>
+							Great to have Bilal in the Web team. Highly innovative and always approached projects
+							with positive intent to enhance web content and improve user experience.
+						</blockquote>
+						<figcaption>
+							<span class="avatar" aria-hidden="true">SC</span>
+							<span><strong>Sukh Chonk</strong><small>Director of Marketing and Recruitment</small></span>
+						</figcaption>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================
+		     CONTACT
+		     ============================================================ -->
+		<section class="section contact" id="contact" aria-labelledby="contact-title">
+			<div class="container">
+				<div class="contact-panel" data-reveal>
+					<div class="contact-glow" aria-hidden="true"></div>
+					<span class="eyebrow eyebrow--center"><i>08</i> Get in touch</span>
+					<h2 class="contact-title" id="contact-title">
+						Have an idea worth<br /><em>building?</em>
+					</h2>
+					<p class="contact-lead">
+						I'm based in the UK and always open to ambitious projects, collaborations and good
+						conversations about the web.
+					</p>
+					<div class="contact-actions">
+						<a class="btn btn-primary btn-lg magnetic" href="mailto:bilibilal@proton.me">
+							<span class="btn-label">Start a conversation</span>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+						</a>
+						<button class="btn btn-glass btn-lg copy-btn" type="button" data-copy="bilibilal@proton.me">
+							<span class="btn-label">Copy email</span>
+						</button>
+					</div>
+					<div class="contact-socials">
+						<a href="https://www.linkedin.com/in/bilalahmedabbas/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+						<a href="https://github.com/bilibilal1" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+						<a href="showcase/">Showcase <span aria-hidden="true">↗</span></a>
+						<a href="blog/">Blog <span aria-hidden="true">↗</span></a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-grid">
+			<div class="footer-brand">
+				<a class="brand" href="#top" aria-label="Back to top">
+					<span class="brand-mark" aria-hidden="true">B</span>
+					<span class="brand-text">Bilal<span class="brand-accent">.</span></span>
+				</a>
+				<p>Computer engineer &amp; full-stack developer.<br />Designing and building for the web from the UK.</p>
+			</div>
+			<div class="footer-col">
+				<h4>Explore</h4>
+				<a href="#about">About</a>
+				<a href="#showcase">Showcase</a>
+				<a href="#work">Selected work</a>
+				<a href="blog/">Writing</a>
+			</div>
+			<div class="footer-col">
+				<h4>Connect</h4>
+				<a href="https://www.linkedin.com/in/bilalahmedabbas/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+				<a href="https://github.com/bilibilal1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+				<a href="mailto:bilibilal@proton.me">Email</a>
+			</div>
+		</div>
+		<div class="container footer-bottom">
+			<p>&copy; <span id="year">2026</span> Bilal Ahmed Abbas. All rights reserved.</p>
+			<p class="footer-note">
+				Logos and company names belong to their respective owners. Built with accessibility and
+				GDPR-conscious design in mind.
+			</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/site.js"></script>
+</body>
 </html>

@@ -3,8 +3,8 @@
 export const SITE = {
 	name: 'Bilal Ahmed Abbas — Showcase',
 	shortName: 'Showcase',
-	/** Change this if the repository is not named `showcase`. */
-	repo: 'https://github.com/bilal-ahmed-abbas/showcase',
+	/** The showcase lives inside the main portfolio repository. */
+	repo: 'https://github.com/bilal-ahmed-abbas/bilal-ahmed-abbas.github.io',
 	mainSite: 'https://bilal-ahmed-abbas.github.io/',
 	linkedIn: 'https://www.linkedin.com/in/bilalahmedabbas/',
 	github: 'https://github.com/bilibilal1',
@@ -13,5 +13,5 @@ export const SITE = {
 } as const;
 
 export function sourceUrl(pathInRepo: string): string {
-	return `${SITE.repo}/blob/main/${pathInRepo.replace(/^\/+/, '')}`;
+	return `${SITE.repo}/blob/main/showcase/${pathInRepo.replace(/^\/+/, '')}`;
 }

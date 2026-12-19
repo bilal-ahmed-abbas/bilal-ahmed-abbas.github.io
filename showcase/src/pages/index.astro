@@ -17,10 +17,12 @@ const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order
 	description="Working demonstrations of 3D, animation, HTML, CSS, JavaScript and a modern static pipeline, built by Bilal Ahmed Abbas."
 	path=""
 >
-	<section class="hero page">
+	<section class="hero hero--landing page">
+		<canvas id="landing-canvas" class="landing-canvas" aria-hidden="true"></canvas>
+
 		<div class="hero__text">
 			<span class="eyebrow">Skill showcase</span>
-			<h1>Things I can build, running in your browser.</h1>
+			<h1>Things I can build, <em>running</em> in your browser.</h1>
 			<p class="hero__lead">
 				Three working exhibits rather than a list of technologies: a neural network from my final-year project
 				driving a 3D model of the vehicle it was written for, a private cloud rendered as the rack it actually
@@ -37,10 +39,11 @@ const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order
 		</div>
 
 		<figure class="hero__figure">
+			<div class="hero__figure-glow" aria-hidden="true"></div>
 			<SignalGraphic
-					variant="agv"
-					label="Animated diagram of a neural network: two inputs, five hidden neurons and five outputs, with signals travelling between them."
-				/>
+				variant="agv"
+				label="Animated diagram of a neural network: two inputs, five hidden neurons and five outputs, with signals travelling between them."
+			/>
 			<figcaption>
 				The subject of the <a href={url('exhibits/agv/')}>3D exhibit</a>: my final-year automated guided vehicle,
 				rebuilt as a live WebGL scene.
@@ -48,13 +51,13 @@ const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order
 		</figure>
 	</section>
 
-	<section class="section page" aria-labelledby="exhibits-heading">
+	<section class="section page section--exhibits" aria-labelledby="exhibits-heading">
 		<div class="section__head">
 			<span class="eyebrow">Exhibits</span>
-			<h2 id="exhibits-heading">Three things, each one running</h2>
+			<h2 id="exhibits-heading">Three things, <em>each one running</em></h2>
 			<p>
-				Every exhibit is a working 3D scene with the source beside it. Nothing here is a screenshot or a video,
-				and the two built from client work are reconstructions that use placeholder data.
+				Every exhibit is a working scene with the source beside it. Nothing here is a screenshot or a video —
+				it is all live, inspectable and built by hand.
 			</p>
 		</div>
 		<div class="grid grid--3">
@@ -62,26 +65,24 @@ const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order
 		</div>
 	</section>
 
-	<section class="section section--tight page" aria-labelledby="studies-heading">
+	<section class="section section--tight page section--studies" aria-labelledby="studies-heading">
 		<div class="section__head">
 			<span class="eyebrow">Case studies</span>
-			<h2 id="studies-heading">Where the work came from</h2>
+			<h2 id="studies-heading">Where the work <em>came from</em></h2>
 			<p>
-				The exhibits are built from real work. These are the engagements behind them, written as narrative with
+				The exhibits are built from real work. This is the engagement behind the AGV, written as narrative with
 				the numbers that can be published.
 			</p>
 		</div>
 		<div class="grid grid--3">
 			{studies.map((study) => <CaseStudyCard study={study} />)}
 		</div>
-		{
-		}
 	</section>
 
 	<section class="section section--tight page" aria-labelledby="skills-heading">
 		<div class="section__head">
 			<span class="eyebrow">Skills matrix</span>
-			<h2 id="skills-heading">What each exhibit is evidence of</h2>
+			<h2 id="skills-heading">What each exhibit is <em>evidence of</em></h2>
 			<p>
 				The matrix maps every skill to the exhibit or case study that demonstrates it, and can be filtered by the
 				kind of role you are hiring for.
@@ -91,8 +92,10 @@ const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order
 	</section>
 
 	<section class="section section--tight page" aria-labelledby="contact-heading">
-		<div class="card">
-			<h2 id="contact-heading">Hiring, or just curious?</h2>
+		<div class="card card--contact">
+			<div class="card--contact__glow" aria-hidden="true"></div>
+			<span class="eyebrow">Get in touch</span>
+			<h2 id="contact-heading">Hiring, or just <em>curious?</em></h2>
 			<p class="card__body">
 				I am a computer engineer and full-stack developer working with LAMP and MEVN stacks, CMS and CRM
 				platforms, and public-sector accessibility and GDPR requirements. I am based in the UK.
@@ -104,58 +107,8 @@ const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order
 			</div>
 		</div>
 	</section>
+
+	<script>
+		import '../scripts/landing';
+	</script>
 </BaseLayout>
-
-<style>
-	.hero {
-		display: grid;
-		gap: var(--space-7);
-		padding-block: var(--space-8) var(--space-7);
-		align-items: center;
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	@media (min-width: 60rem) {
-		.hero {
-			grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-		}
-	}
-
-	.hero__lead {
-		max-width: var(--measure);
-		margin-top: var(--space-4);
-		color: var(--muted);
-		font-size: var(--step-1);
-	}
-
-	.hero__actions {
-		margin-top: var(--space-5);
-	}
-
-	.hero__chips {
-		margin-top: var(--space-5);
-		padding: 0;
-		list-style: none;
-	}
-
-	.hero__figure {
-		padding: var(--space-5);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-lg);
-		background: var(--bg-2);
-	}
-
-	.hero__figure figcaption {
-		margin-top: var(--space-3);
-		color: var(--muted);
-		font-size: var(--step--2);
-	}
-
-
-
-
-
-
-
-	}
-</style>

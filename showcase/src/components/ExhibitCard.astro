@@ -12,11 +12,17 @@ interface Props {
 const { exhibit, compact = false } = Astro.props;
 ---
 
-<a class="card" href={url(`exhibits/${exhibit.slug}/`)}>
-	<span class="eyebrow">{exhibit.navLabel}</span>
-	<h3 class="card__title">{exhibit.title}</h3>
-	<p class="card__body">{compact ? exhibit.claim : exhibit.summary}</p>
-	<div class="card__footer cluster">
-		{exhibit.stack.slice(0, 3).map((item) => <Chip>{item}</Chip>)}
+<a class="card card--exhibit" href={url(`exhibits/${exhibit.slug}/`)}>
+	<div class="card__media" aria-hidden="true">
+		<img src={url(`og/${exhibit.slug}.png`)} alt="" loading="lazy" decoding="async" width="1200" height="630" />
+		<span class="card__label">{exhibit.navLabel}</span>
+	</div>
+	<div class="card__content">
+		<h3 class="card__title">{exhibit.title}</h3>
+		<p class="card__body">{compact ? exhibit.claim : exhibit.summary}</p>
+		<div class="card__footer cluster">
+			{exhibit.stack.slice(0, 3).map((item) => <Chip>{item}</Chip>)}
+			<span class="card__arrow" aria-hidden="true">↗</span>
+		</div>
 	</div>
 </a>
